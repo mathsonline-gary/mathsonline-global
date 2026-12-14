@@ -27,6 +27,24 @@ indirection cost more than it saved. Whatever genuinely converges can be extract
 two real call sites to design against. Do not reintroduce a shared package for a component that has
 one caller.
 
+## Storefronts
+
+A storefront (`apps/www-<market slug>`, see `CONTEXT.md`) is one brand's marketing pages and
+checkout, in Astro with React components. Membership v2 (`apps/api-v2`) is the only service behind
+it. Issue #14 holds the architecture; these rules bind every storefront:
+
+1. **A storefront holds no business data.** No database, no queue. Anything that needs persistence
+   or business rules belongs to membership, or to whichever system owns that data.
+2. **Only membership talks to the learning platform (`au`).** A storefront never calls it.
+3. **The API key decides the brand.** A storefront never sends a brand code or id; a key issued to
+   `MOL_UK` can only act as `MOL_UK`.
+4. **Membership computes every price.** A storefront sends a pricing code and optional promotion or
+   renewal coupon codes, never an amount.
+5. **No member area.** Payment methods and invoices go to the Stripe Customer Portal, the learning
+   account to `au`.
+6. **A storefront holds only its own pages, layouts and content.** Anything a second storefront
+   needs moves to `packages/` when that storefront arrives, not before.
+
 ## The description leads the implementation
 
 **The description is written first, and the implementation follows it.** A route, controller or
@@ -72,8 +90,10 @@ in. Add the CI commands here when a workflow lands (issue #1).
 and each of those packages declares it as `catalog:`, so one change upgrades every package. So
 does one that must resolve to a single copy once a second app arrives (`react`, `react-dom`, their
 types, `typescript`, `tailwindcss`: two Reacts break hooks at runtime), and one that must move in
-step with another package's dependency (`next` with `eslint-config-next`). Any other dependency one
-package uses stays in that package's `package.json`.
+step with another package's dependency (`next` with `eslint-config-next`), and one every storefront
+will use (`astro` and its integrations): it enters the catalog with the first storefront, so the
+next one starts on the same version. Any other dependency one package uses stays in that package's
+`package.json`.
 
 **Every version is exact**, in the catalog and in each `package.json`: no `^` or `~`. The lockfile
 already makes installs reproducible; exact versions make the manifest say what runs, and make each
@@ -87,7 +107,8 @@ support and say why in a comment beside the catalog entry.
 ## Tests
 
 Vitest in `@workspace/api-client` and `apps/purchase`; Pest in `apps/api-v2`.
-`@workspace/openapi-v2` has none: it is YAML, and `redocly lint` is what checks it.
+`@workspace/openapi-v2` has none: it is YAML, and `redocly lint` is what checks it `apps/www-uk` has none yet,
+so it has no `test` script; it gains both with its first test.
 
 - **TypeScript.** A test sits beside the module it covers, as `<module>.test.ts` — no `__tests__/`
   or `tests/` directory. `describe`/`it`/`expect` are imported from `vitest` rather than made

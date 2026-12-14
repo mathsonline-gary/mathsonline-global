@@ -24,6 +24,13 @@ minimumReleaseAge: 1440
 # Which dependencies belong here: see "Dependencies" in .claude/CLAUDE.md.
 # `next` and `eslint-config-next` live in different packages but must move together.
 catalog:
+  # Every storefront uses these, so they enter with the first one (see "Dependencies").
+  # Astro's integrations follow Astro's major.
+  "@astrojs/check": 0.9.12
+  "@astrojs/node": 11.2.0
+  "@astrojs/react": 7.1.10
+  "@tailwindcss/vite": 4.3.5
+  astro: 7.5.1
   # Matches engines.node in the root package.json.
   "@types/node": 26.6.12
   "@types/react": 19.3.3
