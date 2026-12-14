@@ -55,7 +55,7 @@ pnpm turbo run lint check-types test build   # the gate
 pnpm mock                                    # Prism mock server over the description, on :4010
 ```
 
-`pnpm install` bootstraps (pnpm workspaces, Node >= 22); the rest are `package.json` scripts.
+`pnpm install` bootstraps (pnpm workspaces, Node 26); the rest are `package.json` scripts.
 
 `mock` is deliberately not part of `dev`: an app pointed at a real back end should not also spin up
 a mock. Point an app at it with `API_URL=http://127.0.0.1:4010` — no `/api/v2` prefix, because

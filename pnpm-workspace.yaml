@@ -4,6 +4,15 @@ packages:
 
 strictPeerDependencies: false
 
+# ESLint 9 is end of life since 2026-08-06 (eslint.org/version-support). eslint-config-next's
+# react, import and jsx-a11y plugins have not declared ESLint 10 yet, but every rule it enables
+# runs clean on 10. Drop each entry once that plugin's peer range includes ^10.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-react>eslint: "10"
+    eslint-plugin-import>eslint: "10"
+    eslint-plugin-jsx-a11y>eslint: "10"
+
 # Every version is exact: the manifest says what runs, and a version moves only in a PR that moves it.
 savePrefix: ""
 # `pnpm add` of a dependency the catalog already holds writes `catalog:`; others stay per-package.
@@ -15,11 +24,11 @@ minimumReleaseAge: 1440
 # Which dependencies belong here: see "Dependencies" in .claude/CLAUDE.md.
 # `next` and `eslint-config-next` live in different packages but must move together.
 catalog:
-  "@types/node": 22.20.8
+  # Matches engines.node in the root package.json.
+  "@types/node": 26.6.12
   "@types/react": 19.3.3
   "@types/react-dom": 19.3.0
-  # 9.x until eslint-config-next's plugins (react, import, jsx-a11y) support ESLint 10.
-  eslint: 9.39.5
+  eslint: 10.17.0
   eslint-config-next: 16.5.1
   next: 16.5.1
   react: 19.3.1
