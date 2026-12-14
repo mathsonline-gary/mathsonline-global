@@ -20,10 +20,10 @@ Where this file says "membership" without a version, the statement holds for bot
 
 ## Brand
 
-A **brand** is one country-specific business a customer buys from. Everything a customer can buy is bought from exactly
-one brand, and the brand decides the currency, the contact points and which flows are available. One
-brand is one row in membership's `brands` table, and this is membership's own word for it — both
-versions name the thing the same way on purpose.
+A **brand** is one country-specific business a customer buys from. Everything a customer can buy
+is bought from exactly one brand, and the brand decides the currency, the contact points and which
+flows are available. One brand is one row in membership's `brands` table, and this is membership's
+own word for it — both versions name the thing the same way on purpose.
 
 A brand's **code** is its identity: `MOL_AU`, `MOL_UK`, `MOL_US`. Upper-case, stable, and
 membership's, taken verbatim from `brands.code`. `BrandCode` in the `/api/v2` description enumerates
