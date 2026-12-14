@@ -27,6 +27,7 @@ packages/
 apps/
   api-v2/              Laravel back end serving /api/v2
   purchase/            Next.js — the customer purchase flows
+  www-uk/              Astro — the MathsOnline UK storefront
 ```
 
 The description sits under `packages/` because it is a workspace package like any other. Its name
@@ -54,7 +55,7 @@ pnpm turbo run lint check-types test build
 | `pnpm dev`         | every application's dev server                       |
 | `pnpm mock`        | Prism mock server over the description, on port 4010 |
 | `pnpm lint`        | ESLint, Redocly and Pint                             |
-| `pnpm check-types` | `tsc --noEmit`                                       |
+| `pnpm check-types` | `tsc --noEmit`, and `astro check` in the storefronts |
 | `pnpm test`        | Vitest and Pest, once                                |
 | `pnpm build`       | bundle the description, build the applications       |
 | `pnpm format`      | Prettier                                             |

@@ -288,3 +288,7 @@ $RECYCLE.BIN/
 
 # Claude Code worktrees (local scratch checkouts)
 .claude/worktrees/
+
+# Astro generated types and build output
+.astro/
+/apps/*/dist

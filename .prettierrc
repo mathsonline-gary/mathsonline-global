@@ -11,6 +11,12 @@
         "tailwindStylesheet": "./apps/purchase/src/app/globals.css",
         "tailwindFunctions": ["cn", "cva"]
       }
+    },
+    {
+      "files": "apps/www-uk/**",
+      "options": {
+        "tailwindStylesheet": "./apps/www-uk/src/styles/global.css"
+      }
     }
   ]
 }

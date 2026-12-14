@@ -4,14 +4,26 @@ The project's vocabulary. A glossary and nothing else — no implementation deta
 spec. When a term here conflicts with how a name is used in code or in a conversation, this file is
 what the conversation has to resolve against.
 
-Today it covers one family of terms: the brand. It grows a section when a second family needs one.
+## Membership
+
+**Membership** is the service that owns brands, pricings, promotions, renewal coupons and orders. It
+exists in two versions, and every brand is served by exactly one of them at a time:
+
+- **membership v1** is the established application behind `/api/v1`. It also renders the sites and
+  checkouts of every brand that has not moved.
+- **membership v2** is the one in this repository, behind `/api/v2`. It has no customer-facing UI;
+  customers reach it only through a storefront.
+
+Where this file says "membership" without a version, the statement holds for both.
+
+> Avoid **Commerce** for membership v2. It named the same service in earlier work.
 
 ## Brand
 
-A **brand** is one country-specific storefront. Everything a customer can buy is bought from exactly
-one brand, and the brand decides the currency, the contact points and which flows are available. One
-brand is one row in membership's `brands` table, and this is membership's own word for it — the two
-systems name the thing the same way on purpose.
+A **brand** is one country-specific business a customer buys from. Everything a customer can buy
+is bought from exactly one brand, and the brand decides the currency, the contact points and which
+flows are available. One brand is one row in membership's `brands` table, and this is membership's
+own word for it — both versions name the thing the same way on purpose.
 
 A brand's **code** is its identity: `MOL_AU`, `MOL_UK`, `MOL_US`. Upper-case, stable, and
 membership's, taken verbatim from `brands.code`. `BrandCode` in the `/api/v2` description enumerates
@@ -29,9 +41,17 @@ brand to brand — membership also serves "MathsBuddy", "MathOnline" and "CTCMat
 configuration, it crosses the wire as `Brand.name`, and copy interpolates it rather than spelling it
 out.
 
-A **market slug** is the first path segment of a purchase URL: `au`, `uk`, `us`. Lower-case, and the
-only market vocabulary that survives — it is what a customer reads in the address bar, not an
-identity. Each slug maps to exactly one brand code through a static table in `apps/purchase`. The
+A **storefront** is the customer-facing site one brand sells through: its marketing pages and its
+checkout together, on the brand's own domain. A brand has at most one storefront, and a storefront
+belongs to exactly one brand. The storefront is not the brand: the brand is who sells, the
+storefront is where.
+
+> Avoid **www app** and **brand app** for this; they name the same thing. One name for one concept.
+
+A **market slug** is a lower-case country label: `au`, `uk`, `us`. It is the first path segment of
+a purchase URL, and the name a storefront is known by (the UK storefront is `uk`). It is the only
+market vocabulary that survives — what a customer reads in the address bar, not an identity. Each
+slug maps to exactly one brand code through a static table in `apps/purchase`. The
 mapping is a decision rather than a derivation, because more than one brand can serve one country:
 membership's `MOL_US` and `CTC_US` both sell into the United States.
 
