@@ -48,15 +48,15 @@ storefront is where.
 
 > Avoid **www app** and **brand app** for this; they name the same thing. One name for one concept.
 
-A **market slug** is a lower-case country label: `au`, `uk`, `us`. It is the first path segment of
-a purchase URL, and the name a storefront is known by (the UK storefront is `uk`). It is the only
-market vocabulary that survives — what a customer reads in the address bar, not an identity. Each
-slug maps to exactly one brand code through a static table in `apps/purchase`. The
-mapping is a decision rather than a derivation, because more than one brand can serve one country:
+A **market slug** is a lower-case country label: `au`, `uk`, `us`. It is the name a storefront is
+known by (the UK storefront is `uk`), and the path segment a single storefront serving several
+brands would route by. It is the only market vocabulary that survives — what a customer reads, not
+an identity. Where a slug stands for a brand, it maps to exactly one brand code, and the mapping is
+a decision rather than a derivation, because more than one brand can serve one country:
 membership's `MOL_US` and `CTC_US` both sell into the United States.
 
-> ⚠️ A slug is not a code. `/au` is a URL, `MOL_AU` is the brand. Nothing outside that one mapping
-> table takes a slug as a brand's identity, and `/api/v2` never sees one.
+> ⚠️ A slug is not a code. `uk` is a label, `MOL_UK` is the brand. Nothing takes a slug as a
+> brand's identity, and `/api/v2` never sees one.
 
 > Avoid **region**. The earlier marketing site used it for both the brand (who sells) and the
 > market slug (the path segment); say whichever one is meant.

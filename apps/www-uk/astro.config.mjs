@@ -14,7 +14,8 @@ const DEV_ASSETS_URL =
 export default defineConfig({
   integrations: [react()],
 
-  // purchase runs on 3000; each app keeps its own port so they can run side by side.
+  // 3000 + MOL_UK's brand id (2), so storefronts run side by side (see "Storefronts" in
+  // .claude/CLAUDE.md). `astro dev`, `astro preview` and the built server without PORT use it.
   server: { port: 3002 },
 
   adapter: node({
@@ -23,16 +24,23 @@ export default defineConfig({
 
   env: {
     schema: {
+      // The /api/v2 root, read at runtime so one build serves every environment.
+      API_URL: envField.string({
+        context: "server",
+        access: "secret",
+        url: true,
+      }),
+      // Inlined at build time (client context) so prerendered pages never load the server secrets.
       // Where the brand's marketing images live, without a trailing slash.
       PUBLIC_ASSETS_URL: envField.string({
-        context: "server",
+        context: "client",
         access: "public",
         url: true,
         default: DEV_ASSETS_URL,
       }),
       // The learning platform's origin, for the login links.
       MATHSONLINE_AU_URL: envField.string({
-        context: "server",
+        context: "client",
         access: "public",
         url: true,
         default: "https://www.mathsonline.com.au",

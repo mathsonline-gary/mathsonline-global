@@ -25,7 +25,8 @@ because an unversioned `api` would invite the question of which version it serve
 `packages/ui` existed and was removed, because one consumer's shape is not a design system and the
 indirection cost more than it saved. Whatever genuinely converges can be extracted once there are
 two real call sites to design against. Do not reintroduce a shared package for a component that has
-one caller.
+one caller. The one exception is `packages/purchase`: the flow forms and the shadcn pieces they
+use live there, internal to it, from the first storefront.
 
 ## Storefronts
 
@@ -37,14 +38,19 @@ it. Issue #14 holds the architecture; these rules bind every storefront:
    or business rules belongs to membership, or to whichever system owns that data.
 2. **Only membership talks to the learning platform** (the application named `au`, not the market
    slug). A storefront never calls it.
-3. **The API key decides the brand.** A storefront never sends a brand code or id; a key issued to
-   `MOL_UK` can only act as `MOL_UK`.
+3. **A storefront names its brand.** It sends its brand code on every request to membership. No
+   credential ties a caller to one brand, so one storefront can later serve several brands.
 4. **Membership computes every price.** A storefront sends a pricing code and optional promotion or
    renewal coupon codes, never an amount.
 5. **No member area.** Payment methods and invoices go to the Stripe Customer Portal, the learning
    account to the learning platform.
-6. **A storefront holds only its own pages, layouts and content.** Anything a second storefront
-   needs moves to `packages/` when that storefront arrives, not before.
+6. **A storefront holds only its own pages, layouts and content.** The flow forms are the
+   exception: they live in `packages/purchase` from the first storefront (#18). Anything else a
+   second storefront needs moves to `packages/` when that storefront arrives, not before.
+
+**A storefront's port is 3000 plus its brand's id** in membership: `www-uk` (`MOL_UK`, id 2) is
+3002, `www-us` (`MOL_US`, id 4) will be 3004. Every storefront can then run at once without
+clashing. Set it as `server.port` in the app's `astro.config.mjs`.
 
 ## The description leads the implementation
 
@@ -91,7 +97,7 @@ in. Add the CI commands here when a workflow lands (issue #1).
 and each of those packages declares it as `catalog:`, so one change upgrades every package. So
 does one that must resolve to a single copy once a second app arrives (`react`, `react-dom`, their
 types, `typescript`, `tailwindcss`: two Reacts break hooks at runtime), and one that must move in
-step with another package's dependency (`next` with `eslint-config-next`), and one every storefront
+step with another package's dependency, and one every storefront
 will use (`astro` and its integrations): it enters the catalog with the first storefront, so the
 next one starts on the same version. Any other dependency one package uses stays in that package's
 `package.json`.
@@ -107,7 +113,7 @@ support and say why in a comment beside the catalog entry.
 
 ## Tests
 
-Vitest in `@workspace/api-client` and `apps/purchase`; Pest in `apps/api-v2`.
+Vitest in `@workspace/api-client` and `@workspace/purchase`; Pest in `apps/api-v2`.
 `@workspace/openapi-v2` has none: it is YAML, and `redocly lint` is what checks it.
 `apps/www-uk` has none yet, so it has no `test` script; it gains both with its first test.
 
