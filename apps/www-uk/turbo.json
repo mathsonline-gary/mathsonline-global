@@ -3,7 +3,7 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "env": ["PUBLIC_ASSETS_URL"]
+      "env": ["PUBLIC_ASSETS_URL", "MATHSONLINE_AU_URL"]
     }
   }
 }
