@@ -48,6 +48,10 @@ it. Issue #14 holds the architecture; these rules bind every storefront:
    exception: they live in `packages/purchase` from the first storefront (#18). Anything else a
    second storefront needs moves to `packages/` when that storefront arrives, not before.
 
+**A storefront's port is 3000 plus its brand's id** in membership: `www-uk` (`MOL_UK`, id 2) is
+3002, `www-us` (`MOL_US`, id 4) will be 3004. Every storefront can then run at once without
+clashing. Set it as `server.port` in the app's `astro.config.mjs`.
+
 ## The description leads the implementation
 
 **The description is written first, and the implementation follows it.** A route, controller or

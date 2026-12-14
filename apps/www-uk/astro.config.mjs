@@ -9,8 +9,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   integrations: [react()],
 
-  // Instead of Astro's default 4321. `astro dev` and `astro preview` use it, and so does the
-  // built server when PORT is not set.
+  // 3000 + MOL_UK's brand id (2), so storefronts run side by side (see "Storefronts" in
+  // .claude/CLAUDE.md). `astro dev`, `astro preview` and the built server without PORT use it.
   server: { port: 3002 },
 
   env: {
