@@ -27,12 +27,6 @@ packages/
 apps/
   api-v2/              Laravel back end serving /api/v2
   purchase/            Next.js — the customer purchase flows
-  www/                 marketing site        — placeholder
-  cms/                 content management    — placeholder
-  admin/               internal staff tools  — placeholder
-  student/             signed-in student     — placeholder
-  teacher/             signed-in teacher     — placeholder
-  parent/              signed-in parent      — placeholder
 ```
 
 The description sits under `packages/` because it is a workspace package like any other. Its name
