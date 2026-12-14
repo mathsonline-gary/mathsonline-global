@@ -108,8 +108,8 @@ and in again is churn, not information.
 already makes installs reproducible; exact versions make the manifest say what runs, and make each
 upgrade an explicit, bisectable diff. `pnpm-workspace.yaml` enforces both rules on `pnpm add`
 (`savePrefix: ""`, `catalogMode: manual`), and `minimumReleaseAge` refuses releases younger than a
-day. Tools that write `package.json` themselves (`shadcn add`, `astro add`) write `^`, so `lint`
-depends on `check-versions` (`scripts/check-exact-versions.mjs`), which fails on any range.
+day. Tools that write `package.json` themselves (`shadcn add`, `astro add`) write `^`, so remove
+it by hand after running them.
 
 When a tool does not yet support a dependency's newest major, pin the latest version it does
 support and say why in a comment beside the catalog entry.

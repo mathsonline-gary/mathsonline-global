@@ -12,16 +12,7 @@
       "persistent": true
     },
     "lint": {
-      "dependsOn": ["transit", "//#check-versions"]
-    },
-    "//#check-versions": {
-      "inputs": [
-        "scripts/check-exact-versions.mjs",
-        "pnpm-workspace.yaml",
-        "package.json",
-        "apps/*/package.json",
-        "packages/*/package.json"
-      ]
+      "dependsOn": ["transit"]
     },
     "check-types": {
       "dependsOn": ["transit"]

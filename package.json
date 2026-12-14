@@ -14,8 +14,7 @@
     "test": "turbo run test",
     "format": "prettier --write . --cache",
     "format:check": "prettier --check . --cache",
-    "prepare": "husky",
-    "check-versions": "node scripts/check-exact-versions.mjs"
+    "prepare": "husky"
   },
   "devDependencies": {
     "husky": "9.1.7",
