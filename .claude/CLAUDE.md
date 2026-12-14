@@ -25,7 +25,8 @@ because an unversioned `api` would invite the question of which version it serve
 `packages/ui` existed and was removed, because one consumer's shape is not a design system and the
 indirection cost more than it saved. Whatever genuinely converges can be extracted once there are
 two real call sites to design against. Do not reintroduce a shared package for a component that has
-one caller.
+one caller. The one exception is `packages/purchase`: the flow forms and the shadcn pieces they
+use live there, internal to it, from the first storefront.
 
 ## Storefronts
 
@@ -43,8 +44,9 @@ it. Issue #14 holds the architecture; these rules bind every storefront:
    renewal coupon codes, never an amount.
 5. **No member area.** Payment methods and invoices go to the Stripe Customer Portal, the learning
    account to the learning platform.
-6. **A storefront holds only its own pages, layouts and content.** Anything a second storefront
-   needs moves to `packages/` when that storefront arrives, not before.
+6. **A storefront holds only its own pages, layouts and content.** The flow forms are the
+   exception: they live in `packages/purchase` from the first storefront (#18). Anything else a
+   second storefront needs moves to `packages/` when that storefront arrives, not before.
 
 ## The description leads the implementation
 
