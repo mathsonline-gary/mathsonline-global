@@ -93,7 +93,7 @@ in. Add the CI commands here when a workflow lands (issue #1).
 and each of those packages declares it as `catalog:`, so one change upgrades every package. So
 does one that must resolve to a single copy once a second app arrives (`react`, `react-dom`, their
 types, `typescript`, `tailwindcss`: two Reacts break hooks at runtime), and one that must move in
-step with another package's dependency (`next` with `eslint-config-next`), and one every storefront
+step with another package's dependency, and one every storefront
 will use (`astro` and its integrations): it enters the catalog with the first storefront, so the
 next one starts on the same version. Any other dependency one package uses stays in that package's
 `package.json`.
@@ -109,7 +109,7 @@ support and say why in a comment beside the catalog entry.
 
 ## Tests
 
-Vitest in `@workspace/api-client` and `apps/purchase`; Pest in `apps/api-v2`.
+Vitest in `@workspace/api-client` and `@workspace/purchase`; Pest in `apps/api-v2`.
 `@workspace/openapi-v2` has none: it is YAML, and `redocly lint` is what checks it.
 `apps/www-uk` has none yet, so it has no `test` script; it gains both with its first test.
 
