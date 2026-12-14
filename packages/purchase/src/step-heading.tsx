@@ -15,7 +15,7 @@ export function StepHeading({
 }) {
   return (
     <h2 className="mb-6 flex items-center text-xl font-bold">
-      <span className="bg-primary text-primary-foreground mr-2 flex size-8 items-center justify-center rounded-full">
+      <span className="mr-2 flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
         {step}
       </span>
       {children}

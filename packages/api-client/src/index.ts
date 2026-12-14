@@ -22,7 +22,7 @@ export interface ApiClientConfig {
   token?: () => string | undefined | Promise<string | undefined>;
   /** Extra headers on every request. Anything set here loses to `token`. */
   headers?: Record<string, string>;
-  /** Injection point for tests, and for Next.js fetch options on the server. */
+  /** Injection point for tests, and for per-call fetch options on the server. */
   fetch?: typeof globalThis.fetch;
 }
 

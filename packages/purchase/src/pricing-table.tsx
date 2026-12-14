@@ -119,7 +119,7 @@ export function PricingTable({
 
                       {/* Shown as priced, never recomputed from the two above. */}
                       {option.price_saved > 0 ? (
-                        <p className="text-destructive text-lg">
+                        <p className="text-lg text-destructive">
                           Save{" "}
                           {formatPrice(option.price_saved, option.currency)}
                         </p>
