@@ -23,6 +23,7 @@ packages/
   openapi-v2/          the OpenAPI 3.1 description of /api/v2  (@workspace/openapi-v2)
   api-client/          typed HTTP client over it               (@workspace/api-client)
   purchase/            React flow forms for the storefronts     (@workspace/purchase)
+  ui/                  shadcn primitives and base styles        (@workspace/ui)
   typescript-config/   shared tsconfig bases
   eslint-config/       shared ESLint config
 apps/
@@ -37,9 +38,8 @@ repository.
 A placeholder is a directory with a README and no `package.json`, so pnpm and Turborepo skip it
 until there is something to build.
 
-**Each application carries its own UI components.** There is no shared component package — one
-consumer's shape is not a design system. Whatever genuinely converges gets extracted once there
-are two real call sites to design against.
+**The shadcn primitives live in `packages/ui`**, shared by every front end and the flow forms.
+What an application composes from them stays in that application until a second caller needs it.
 
 ## Getting started
 
@@ -91,5 +91,6 @@ There is no CI workflow yet ([#1](https://github.com/mathsonline-gary/mathsonlin
 | `packages/openapi-v2/README.md` | the description's layout and conventions          |
 | `packages/api-client/README.md` | the client                                        |
 | `packages/purchase/README.md`   | the flow forms                                    |
+| `packages/ui/README.md`         | the shadcn primitives and how brands share them   |
 | `apps/*/README.md`              | each application                                  |
 | `.claude/CLAUDE.md`             | conventions for agents working in this repository |

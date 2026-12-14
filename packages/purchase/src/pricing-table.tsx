@@ -1,5 +1,13 @@
-import { Field, FieldContent, FieldDescription, FieldLabel } from "./ui/field";
-import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+} from "@workspace/ui/components/field";
+import {
+  RadioGroup,
+  RadioGroupItem,
+} from "@workspace/ui/components/radio-group";
 
 import type { Pricing, PricingTable as Table } from "./types";
 import { formatPrice } from "./format-price";

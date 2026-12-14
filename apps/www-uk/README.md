@@ -1,11 +1,13 @@
 # apps/www-uk
 
 The storefront of the `MOL_UK` brand: MathsOnline's UK marketing pages and checkout, in Astro with
-React components. Today it has a placeholder home page and the new-order form at `/purchase`, rendered from
-`@workspace/purchase`; the marketing pages port from the existing UK marketing site in their own
-issues. The architecture is in issue #14.
+React components. Today it holds the site's layout (header, footer) ported from the earlier
+marketing site, one placeholder per marketing page, and the new-order form at `/purchase`, rendered
+from `@workspace/purchase`. Each marketing page's content ports in its own issue. The architecture
+is in issue #14.
 
-Copy `.env.example` to `.env`: `API_URL` is the `/api/v2` root, read at runtime on the server.
+Copy `.env.example` to `.env`: `API_URL` is the `/api/v2` root, read at runtime on the server. The
+image bucket and the learning platform's origin have defaults.
 
 ```bash
 pnpm --filter www-uk dev      # dev server on :3002

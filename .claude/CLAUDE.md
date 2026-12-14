@@ -21,12 +21,12 @@ The description is a workspace package like any other, so it lives under `packag
 picks it up from the `packages/*` glob. Both it and the back end carry the version in their name,
 because an unversioned `api` would invite the question of which version it serves.
 
-**Each application carries its own UI components.** There is no shared component package:
-`packages/ui` existed and was removed, because one consumer's shape is not a design system and the
-indirection cost more than it saved. Whatever genuinely converges can be extracted once there are
-two real call sites to design against. Do not reintroduce a shared package for a component that has
-one caller. The one exception is `packages/purchase`: the flow forms and the shadcn pieces they
-use live there, internal to it, from the first storefront.
+**`packages/ui` holds the shadcn primitives and nothing else.** Every front end and
+`packages/purchase` import them from `@workspace/ui`, and `shadcn add` run inside an app installs
+there (the monorepo layout in shadcn's docs). It ships the base styles every brand shares; each app
+owns its brand's tokens and fonts. What an app composes from the primitives (a header, a pricing
+table) stays in that app, or in `packages/purchase` for the flow forms, until a second caller
+exists. `packages/ui/README.md` says how brands that look different share it.
 
 ## Storefronts
 
@@ -44,9 +44,10 @@ it. Issue #14 holds the architecture; these rules bind every storefront:
    renewal coupon codes, never an amount.
 5. **No member area.** Payment methods and invoices go to the Stripe Customer Portal, the learning
    account to the learning platform.
-6. **A storefront holds only its own pages, layouts and content.** The flow forms are the
-   exception: they live in `packages/purchase` from the first storefront (#18). Anything else a
-   second storefront needs moves to `packages/` when that storefront arrives, not before.
+6. **A storefront holds only its own pages, layouts and content.** The flow forms and the shadcn
+   primitives are the exceptions: they live in `packages/purchase` (#18) and `packages/ui` from the
+   first storefront. Anything else a second storefront needs moves to `packages/` when that
+   storefront arrives, not before.
 
 **A storefront's port is 3000 plus its brand's id** in membership: `www-uk` (`MOL_UK`, id 2) is
 3002, `www-us` (`MOL_US`, id 4) will be 3004. Every storefront can then run at once without
@@ -100,13 +101,15 @@ types, `typescript`, `tailwindcss`: two Reacts break hooks at runtime), and one 
 step with another package's dependency, and one every storefront
 will use (`astro` and its integrations): it enters the catalog with the first storefront, so the
 next one starts on the same version. Any other dependency one package uses stays in that package's
-`package.json`.
+`package.json`. An entry stays in the catalog when its use drops back to one package: moving it out
+and in again is churn, not information.
 
 **Every version is exact**, in the catalog and in each `package.json`: no `^` or `~`. The lockfile
 already makes installs reproducible; exact versions make the manifest say what runs, and make each
 upgrade an explicit, bisectable diff. `pnpm-workspace.yaml` enforces both rules on `pnpm add`
 (`savePrefix: ""`, `catalogMode: manual`), and `minimumReleaseAge` refuses releases younger than a
-day.
+day. Tools that write `package.json` themselves (`shadcn add`, `astro add`) write `^`, so remove
+it by hand after running them.
 
 When a tool does not yet support a dependency's newest major, pin the latest version it does
 support and say why in a comment beside the catalog entry.
@@ -115,7 +118,8 @@ support and say why in a comment beside the catalog entry.
 
 Vitest in `@workspace/api-client` and `@workspace/purchase`; Pest in `apps/api-v2`.
 `@workspace/openapi-v2` has none: it is YAML, and `redocly lint` is what checks it.
-`apps/www-uk` has none yet, so it has no `test` script; it gains both with its first test.
+`apps/www-uk` and `@workspace/ui` have none yet, so they have no `test` script; each gains both with
+its first test.
 
 - **TypeScript.** A test sits beside the module it covers, as `<module>.test.ts` — no `__tests__/`
   or `tests/` directory. `describe`/`it`/`expect` are imported from `vitest` rather than made

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "env": ["PUBLIC_ASSETS_URL", "MATHSONLINE_AU_URL"]
+    },
+    "dev": {
+      "env": ["PUBLIC_ASSETS_URL", "MATHSONLINE_AU_URL"]
+    }
+  }
+}

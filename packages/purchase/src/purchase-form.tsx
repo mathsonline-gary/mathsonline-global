@@ -2,9 +2,9 @@ import { PricingTable } from "./pricing-table";
 import { Recaptcha } from "./recaptcha";
 import { StepHeading } from "./step-heading";
 import { TermsAgreementField } from "./terms-agreement-field";
-import { Button } from "./ui/button";
-import { Field, FieldGroup, FieldLabel } from "./ui/field";
-import { Input } from "./ui/input";
+import { Button } from "@workspace/ui/components/button";
+import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field";
+import { Input } from "@workspace/ui/components/input";
 import type { Brand, PricingTable as Table } from "./types";
 
 /**

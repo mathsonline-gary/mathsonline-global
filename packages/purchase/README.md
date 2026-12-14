@@ -21,8 +21,8 @@ mapping layer between the wire and these props.
 - **No CSS.** The components use Tailwind token classes (`bg-primary`, …). The consuming app owns
   the token values, so each brand themes the same form, and its CSS must scan this package:
   `@source "<path to>/packages/purchase/src";`.
-- **`src/ui/` is internal.** The shadcn pieces the forms are built from are not exported. This is
-  not a design system; a storefront that wants a button keeps its own.
+- **Built from `@workspace/ui`.** The shadcn primitives come from there; this package holds only
+  what the flows compose from them.
 - Source is the export (`src/index.ts`); there is no build step.
 
 ```bash
