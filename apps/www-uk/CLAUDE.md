@@ -6,7 +6,7 @@ The `MOL_UK` storefront. The rules every storefront follows are under "Storefron
 `../../.claude/CLAUDE.md`; the vocabulary is in `../../CONTEXT.md`. What follows holds for this app.
 
 - **It owns** the UK brand's pages, layouts and content, and nothing else.
-- **It must not** hold a brand code. The brand comes from the API key membership v2 issued it.
+- **It holds its brand code**, `MOL_UK`, and sends it on every request to membership v2.
 - **Components are React** (`.tsx`); `.astro` files only compose pages and layouts.
 - **ESLint does not read `.astro` files** (base config only); `astro check` type-checks them. Add
   `eslint-plugin-astro` with the first ported page.

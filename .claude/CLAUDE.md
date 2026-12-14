@@ -38,8 +38,8 @@ it. Issue #14 holds the architecture; these rules bind every storefront:
    or business rules belongs to membership, or to whichever system owns that data.
 2. **Only membership talks to the learning platform** (the application named `au`, not the market
    slug). A storefront never calls it.
-3. **The API key decides the brand.** A storefront never sends a brand code or id; a key issued to
-   `MOL_UK` can only act as `MOL_UK`.
+3. **A storefront names its brand.** It sends its brand code on every request to membership. No
+   credential ties a caller to one brand, so one storefront can later serve several brands.
 4. **Membership computes every price.** A storefront sends a pricing code and optional promotion or
    renewal coupon codes, never an amount.
 5. **No member area.** Payment methods and invoices go to the Stripe Customer Portal, the learning
