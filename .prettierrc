@@ -6,9 +6,9 @@
   "plugins": ["prettier-plugin-tailwindcss"],
   "overrides": [
     {
-      "files": "packages/purchase/**",
+      "files": ["packages/purchase/**", "packages/ui/**"],
       "options": {
-        "tailwindStylesheet": "./apps/www-uk/src/styles/global.css",
+        "tailwindStylesheet": "./packages/ui/src/styles/globals.css",
         "tailwindFunctions": ["cn", "cva"]
       }
     },

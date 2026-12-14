@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { MenuIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@workspace/ui/components/button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -10,15 +10,15 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
+} from "@workspace/ui/components/navigation-menu";
 import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/ui/sheet";
-import { cn } from "@/lib/utils/cn";
+} from "@workspace/ui/components/sheet";
+import { cn } from "@workspace/ui/lib/utils";
 
 interface HeaderProps {
   /** The current page's path, so its link can be marked as the current page. */

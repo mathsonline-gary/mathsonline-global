@@ -1,5 +1,5 @@
-import { Checkbox } from "./ui/checkbox";
-import { Field, FieldLabel } from "./ui/field";
+import { Checkbox } from "@workspace/ui/components/checkbox";
+import { Field, FieldLabel } from "@workspace/ui/components/field";
 
 /**
  * The terms checkbox every flow ends with.
