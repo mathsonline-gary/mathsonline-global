@@ -58,6 +58,9 @@ membership's `MOL_US` and `CTC_US` both sell into the United States.
 > ⚠️ A slug is not a code. `/au` is a URL, `MOL_AU` is the brand. Nothing outside that one mapping
 > table takes a slug as a brand's identity, and `/api/v2` never sees one.
 
+> Avoid **region**. The earlier marketing site used it for both the brand (who sells) and the
+> market slug (the path segment); say whichever one is meant.
+
 ## Flow
 
 A **flow** is one purchase journey a customer can complete, from its first form to the success page:
