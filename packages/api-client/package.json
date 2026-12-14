@@ -13,14 +13,14 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "openapi-fetch": "^0.17.0"
+    "openapi-fetch": "0.17.0"
   },
   "devDependencies": {
     "@workspace/eslint-config": "workspace:*",
     "@workspace/openapi-v2": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
-    "eslint": "^9.39.5",
-    "typescript": "^5.9.3",
-    "vitest": "^4.1.11"
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }

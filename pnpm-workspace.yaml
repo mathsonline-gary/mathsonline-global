@@ -4,6 +4,31 @@ packages:
 
 strictPeerDependencies: false
 
+# Every version is exact: the manifest says what runs, and a version moves only in a PR that moves it.
+savePrefix: ""
+# `pnpm add` of a dependency the catalog already holds writes `catalog:`; others stay per-package.
+# Not `prefer`: in pnpm 11 that adds every new dependency to the catalog, even one package's.
+catalogMode: manual
+# Refuse releases younger than a day: a hijacked or broken release is usually pulled within hours.
+minimumReleaseAge: 1440
+
+# Which dependencies belong here: see "Dependencies" in .claude/CLAUDE.md.
+# `next` and `eslint-config-next` live in different packages but must move together.
+catalog:
+  "@types/node": 22.20.8
+  "@types/react": 19.3.3
+  "@types/react-dom": 19.3.0
+  # 9.x until eslint-config-next's plugins (react, import, jsx-a11y) support ESLint 10.
+  eslint: 9.39.5
+  eslint-config-next: 16.5.1
+  next: 16.5.1
+  react: 19.3.1
+  react-dom: 19.3.1
+  tailwindcss: 4.3.5
+  # 6.0.x: typescript-eslint and eslint-config-next cap typescript below 6.1.
+  typescript: 6.0.3
+  vitest: 5.1.2
+
 allowBuilds:
   # Install-time analytics, pulled in transitively by Prism. Declined — but the entry is required,
   # not decorative: pnpm fails the install outright (ERR_PNPM_IGNORED_BUILDS) for any dependency

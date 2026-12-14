@@ -66,6 +66,24 @@ Scope to one package with `--filter`, e.g. `pnpm turbo run build --filter=@works
 Every package joins the graph through its `package.json` scripts, whatever language it is written
 in. Add the CI commands here when a workflow lands (issue #1).
 
+## Dependencies
+
+**A dependency used by two or more packages goes through the catalog** in `pnpm-workspace.yaml`,
+and each of those packages declares it as `catalog:`, so one change upgrades every package. So
+does one that must resolve to a single copy once a second app arrives (`react`, `react-dom`, their
+types, `typescript`, `tailwindcss`: two Reacts break hooks at runtime), and one that must move in
+step with another package's dependency (`next` with `eslint-config-next`). Any other dependency one
+package uses stays in that package's `package.json`.
+
+**Every version is exact**, in the catalog and in each `package.json`: no `^` or `~`. The lockfile
+already makes installs reproducible; exact versions make the manifest say what runs, and make each
+upgrade an explicit, bisectable diff. `pnpm-workspace.yaml` enforces both rules on `pnpm add`
+(`savePrefix: ""`, `catalogMode: manual`), and `minimumReleaseAge` refuses releases younger than a
+day.
+
+When a tool does not yet support a dependency's newest major, pin the latest version it does
+support and say why in a comment beside the catalog entry.
+
 ## Tests
 
 Vitest in `@workspace/api-client` and `apps/purchase`; Pest in `apps/api-v2`.
