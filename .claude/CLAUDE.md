@@ -109,7 +109,7 @@ support and say why in a comment beside the catalog entry.
 
 ## Tests
 
-Vitest in `@workspace/api-client` and `apps/purchase`; Pest in `apps/api-v2`.
+Vitest in `@workspace/api-client` and `@workspace/purchase`; Pest in `apps/api-v2`.
 `@workspace/openapi-v2` has none: it is YAML, and `redocly lint` is what checks it.
 `apps/www-uk` has none yet, so it has no `test` script; it gains both with its first test.
 

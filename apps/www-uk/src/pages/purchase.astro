@@ -1,0 +1,50 @@
+---
+import { unwrap } from "@workspace/api-client";
+import { PurchaseForm } from "@workspace/purchase";
+
+import { BRAND_CODE } from "../config/brand";
+import { api } from "../lib/api";
+import "../styles/global.css";
+
+/**
+ * New order, at membership's own `/purchase` URL (#14 rule 8). `plan_id` preselects a pricing by
+ * its code and `tr_id` is membership's name for a promotion code; both come from marketing links
+ * already out there, and an unknown one fails soft into the brand's default pricing.
+ */
+export const prerender = false;
+
+const params = Astro.url.searchParams;
+const client = api();
+const path = { brandCode: BRAND_CODE } as const;
+
+// Both payloads arrive in a `{ data }` envelope.
+const [{ data: brand }, { data: pricing }] = await Promise.all([
+  client.GET("/brands/{brandCode}", { params: { path } }).then(unwrap),
+  client
+    .GET("/brands/{brandCode}/pricing", {
+      params: { path, query: { promotion_code: params.get("tr_id") ?? undefined } },
+    })
+    .then(unwrap),
+]);
+---
+
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>Join {brand.name}</title>
+  </head>
+  <body>
+    <main class="mx-auto max-w-3xl p-4 md:p-8">
+      <PurchaseForm
+        client:load
+        brand={brand}
+        pricing={pricing}
+        preselectedPricingCode={params.get("plan_id") ?? undefined}
+      />
+    </main>
+  </body>
+</html>

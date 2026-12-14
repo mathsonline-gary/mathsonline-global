@@ -22,11 +22,11 @@ the client.
 packages/
   openapi-v2/          the OpenAPI 3.1 description of /api/v2  (@workspace/openapi-v2)
   api-client/          typed HTTP client over it               (@workspace/api-client)
+  purchase/            React flow forms for the storefronts     (@workspace/purchase)
   typescript-config/   shared tsconfig bases
   eslint-config/       shared ESLint config
 apps/
   api-v2/              Laravel back end serving /api/v2
-  purchase/            Next.js — the customer purchase flows
   www-uk/              Astro — the MathsOnline UK storefront
 ```
 
@@ -90,5 +90,6 @@ There is no CI workflow yet ([#1](https://github.com/mathsonline-gary/mathsonlin
 | `CONTEXT.md`                    | the project's vocabulary — read before naming     |
 | `packages/openapi-v2/README.md` | the description's layout and conventions          |
 | `packages/api-client/README.md` | the client                                        |
+| `packages/purchase/README.md`   | the flow forms                                    |
 | `apps/*/README.md`              | each application                                  |
 | `.claude/CLAUDE.md`             | conventions for agents working in this repository |
