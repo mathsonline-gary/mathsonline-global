@@ -96,7 +96,7 @@ export default function Header({
                       <NavigationMenuLink
                         href={audience.href}
                         active={isCurrent(audience.href)}
-                        className="group/audience flex-col items-start text-lg font-medium hover:bg-transparent focus:bg-transparent data-active:text-brand-blue"
+                        className="group/audience flex-col items-start text-lg font-medium hover:bg-transparent data-active:text-brand-blue"
                       >
                         <span
                           aria-hidden="true"
@@ -151,7 +151,7 @@ export default function Header({
                     >
                       <NavigationMenuLink
                         href={`${learningPlatformUrl}${login.path}`}
-                        className="rounded-none px-0 py-4 text-lg hover:bg-transparent hover:text-brand-blue focus:bg-transparent"
+                        className="rounded-none px-0 py-4 text-lg hover:bg-transparent hover:text-brand-blue"
                       >
                         {login.label}
                       </NavigationMenuLink>
