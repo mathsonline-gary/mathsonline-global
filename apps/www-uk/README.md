@@ -8,7 +8,7 @@ issues. The architecture is in issue #14.
 Copy `.env.example` to `.env`: `API_URL` is the `/api/v2` root, read at runtime on the server.
 
 ```bash
-pnpm --filter www-uk dev      # dev server on :4321
+pnpm --filter www-uk dev      # dev server on :3002
 pnpm --filter www-uk build    # prerendered pages plus a Node server entry in dist/server/entry.mjs
 ```
 

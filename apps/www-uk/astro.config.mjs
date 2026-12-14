@@ -9,6 +9,10 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   integrations: [react()],
 
+  // Instead of Astro's default 4321. `astro dev` and `astro preview` use it, and so does the
+  // built server when PORT is not set.
+  server: { port: 3002 },
+
   env: {
     schema: {
       // The /api/v2 root, read at runtime so one build serves every environment.
