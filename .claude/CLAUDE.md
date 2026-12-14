@@ -101,13 +101,15 @@ types, `typescript`, `tailwindcss`: two Reacts break hooks at runtime), and one 
 step with another package's dependency, and one every storefront
 will use (`astro` and its integrations): it enters the catalog with the first storefront, so the
 next one starts on the same version. Any other dependency one package uses stays in that package's
-`package.json`.
+`package.json`. An entry stays in the catalog when its use drops back to one package: moving it out
+and in again is churn, not information.
 
 **Every version is exact**, in the catalog and in each `package.json`: no `^` or `~`. The lockfile
 already makes installs reproducible; exact versions make the manifest say what runs, and make each
 upgrade an explicit, bisectable diff. `pnpm-workspace.yaml` enforces both rules on `pnpm add`
 (`savePrefix: ""`, `catalogMode: manual`), and `minimumReleaseAge` refuses releases younger than a
-day.
+day. Tools that write `package.json` themselves (`shadcn add`, `astro add`) write `^`, so `lint`
+depends on `check-versions` (`scripts/check-exact-versions.mjs`), which fails on any range.
 
 When a tool does not yet support a dependency's newest major, pin the latest version it does
 support and say why in a comment beside the catalog entry.

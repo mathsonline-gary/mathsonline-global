@@ -5,7 +5,7 @@ shares, laid out as in shadcn's [monorepo docs](https://ui.shadcn.com/docs/monor
 
 ```tsx
 import { Button } from "@workspace/ui/components/button";
-import { cn } from "@workspace/ui/lib/utils";
+import { cn } from "cn";
 ```
 
 ```css
@@ -15,6 +15,11 @@ import { cn } from "@workspace/ui/lib/utils";
 
 Add a component from an app, not from here: `cd apps/www-uk && pnpm dlx shadcn@latest add <component>`.
 The CLI writes it to `src/components/` and its CSS variables to `src/styles/globals.css`.
+
+`cn` is imported from shadcn's `cn` package, as everything the CLI generates does, in this package
+and in an app. The CLI adds that dependency to this package only, so an app that uses `cn` declares
+`"cn": "catalog:"` itself; pnpm does not let it borrow this package's. `lib/utils.ts` stays because
+`components.json` names it.
 
 ## Rules
 

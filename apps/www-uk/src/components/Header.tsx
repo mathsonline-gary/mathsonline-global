@@ -18,7 +18,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@workspace/ui/components/sheet";
-import { cn } from "@workspace/ui/lib/utils";
+import { cn } from "cn";
 
 interface HeaderProps {
   /** The current page's path, so its link can be marked as the current page. */
