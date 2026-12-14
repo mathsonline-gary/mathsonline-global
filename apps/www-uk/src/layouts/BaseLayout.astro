@@ -1,0 +1,79 @@
+---
+import { Font } from "astro:assets";
+import { MATHSONLINE_AU_URL, PUBLIC_ASSETS_URL } from "astro:env/server";
+import { ArrowUpIcon } from "lucide-react";
+
+import Header from "@/components/Header";
+import { Button } from "@/components/ui/button";
+import Footer from "@/layouts/Footer.astro";
+import "@/styles/global.css";
+
+interface Props {
+  /** The page's own title; the brand name is appended. Omit on the home page. */
+  title?: string;
+}
+
+const { title } = Astro.props;
+
+const imagesUrl = `${PUBLIC_ASSETS_URL.replace(/\/+$/, "")}/uk`;
+const learningPlatformUrl = MATHSONLINE_AU_URL.replace(/\/+$/, "");
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <!-- Until the content is the UK brand's own: see the content-review issue. -->
+    <meta name="robots" content="noindex" />
+    <meta
+      name="classification"
+      content="education, e-learning, tuition, tutorial"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <Font cssVariable="--font-caveat-brush" />
+    <title>{title ? `${title} | MathsOnline` : "MathsOnline"}</title>
+  </head>
+  <body>
+    <Header
+      client:load
+      currentPath={Astro.url.pathname}
+      imagesUrl={imagesUrl}
+      learningPlatformUrl={learningPlatformUrl}
+    />
+    <main>
+      <slot />
+    </main>
+    <Footer imagesUrl={imagesUrl} />
+
+    <Button
+      id="back-to-top"
+      aria-label="Back to top"
+      className="invisible fixed right-5 bottom-5 size-14 rounded-sm bg-black text-cyan-400 opacity-0 shadow-2xl transition-all duration-1000 hover:bg-black hover:text-cyan-300 data-visible:visible data-visible:opacity-100 [&_svg:not([class*='size-'])]:size-7"
+    >
+      <ArrowUpIcon />
+    </Button>
+
+    <script>
+      const button = document.getElementById("back-to-top");
+
+      if (button) {
+        // Shown once the reader is 85% of the way down the page.
+        const update = () => {
+          const scrollable =
+            document.documentElement.scrollHeight - window.innerHeight;
+          button.toggleAttribute(
+            "data-visible",
+            window.scrollY > scrollable * 0.85,
+          );
+        };
+        window.addEventListener("scroll", update, { passive: true });
+        button.addEventListener("click", () =>
+          window.scrollTo({ top: 0, behavior: "smooth" }),
+        );
+      }
+    </script>
+  </body>
+</html>
