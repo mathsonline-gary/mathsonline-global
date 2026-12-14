@@ -14,6 +14,9 @@ const DEV_ASSETS_URL =
 export default defineConfig({
   integrations: [react()],
 
+  // purchase runs on 3000; each app keeps its own port so they can run side by side.
+  server: { port: 3002 },
+
   adapter: node({
     mode: "standalone",
   }),
