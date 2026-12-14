@@ -42,7 +42,7 @@ are two real call sites to design against.
 
 ## Getting started
 
-Requires Node >= 22 and pnpm 11. The back end additionally needs PHP 8.5 and Composer.
+Requires Node 26 and pnpm 11. The back end additionally needs PHP 8.5 and Composer.
 
 ```bash
 pnpm install

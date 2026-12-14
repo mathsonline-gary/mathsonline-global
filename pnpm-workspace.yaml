@@ -4,6 +4,40 @@ packages:
 
 strictPeerDependencies: false
 
+# ESLint 9 is end of life since 2026-08-06 (eslint.org/version-support). eslint-config-next's
+# react, import and jsx-a11y plugins have not declared ESLint 10 yet, but every rule it enables
+# runs clean on 10. Drop each entry once that plugin's peer range includes ^10.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-react>eslint: "10"
+    eslint-plugin-import>eslint: "10"
+    eslint-plugin-jsx-a11y>eslint: "10"
+
+# Every version is exact: the manifest says what runs, and a version moves only in a PR that moves it.
+savePrefix: ""
+# `pnpm add` of a dependency the catalog already holds writes `catalog:`; others stay per-package.
+# Not `prefer`: in pnpm 11 that adds every new dependency to the catalog, even one package's.
+catalogMode: manual
+# Refuse releases younger than a day: a hijacked or broken release is usually pulled within hours.
+minimumReleaseAge: 1440
+
+# Which dependencies belong here: see "Dependencies" in .claude/CLAUDE.md.
+# `next` and `eslint-config-next` live in different packages but must move together.
+catalog:
+  # Matches engines.node in the root package.json.
+  "@types/node": 26.6.12
+  "@types/react": 19.3.3
+  "@types/react-dom": 19.3.0
+  eslint: 10.17.0
+  eslint-config-next: 16.5.1
+  next: 16.5.1
+  react: 19.3.1
+  react-dom: 19.3.1
+  tailwindcss: 4.3.5
+  # 6.0.x: typescript-eslint and eslint-config-next cap typescript below 6.1.
+  typescript: 6.0.3
+  vitest: 5.1.2
+
 allowBuilds:
   # Install-time analytics, pulled in transitively by Prism. Declined — but the entry is required,
   # not decorative: pnpm fails the install outright (ERR_PNPM_IGNORED_BUILDS) for any dependency
