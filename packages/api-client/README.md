@@ -18,11 +18,7 @@ const { data } = await api.GET("/brands/{brandCode}", {
 
 ## Rules
 
-- **`createApiClient` is a factory, and call sites must keep it one.** A module-level client on the
-  server carries one request's credentials into the next request — a cross-user token leak. Build a
-  client per request; `token` is a callback for the same reason.
-- **This package is the only importer of `@workspace/openapi-v2/types`.** Apps import from here. A
-  breaking description change then surfaces as one compile error rather than one per call site.
+- **`token` is a callback**, so a client built per request reads that request's credentials.
 - **`unwrap` turns `{data, error}` into the payload or an `ApiError`.** `openapi-fetch` throws only
   on transport failure, which suits call sites that branch on the error and not the ones that just
   want the payload.

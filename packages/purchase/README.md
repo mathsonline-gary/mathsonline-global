@@ -16,7 +16,6 @@ mapping layer between the wire and these props.
 
 ## Rules
 
-- **Framework-free.** No `next/*` and no `astro:*`: the app passes everything in as props.
 - **Markup only, for now.** No submission: that lands with the order path in the description.
 - **No CSS.** The components use Tailwind token classes (`bg-primary`, …). The consuming app owns
   the token values, so each brand themes the same form, and its CSS must scan this package:
