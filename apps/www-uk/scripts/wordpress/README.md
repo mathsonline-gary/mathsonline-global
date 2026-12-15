@@ -27,7 +27,7 @@ baseline comes from production; staging stands in only while production is not r
 
 ```bash
 pnpm exec playwright install chromium   # once
-node scripts/wordpress/snapshot.mjs https://www.mathsonline.co.uk baseline
+node scripts/wordpress/snapshot.mjs https://www.mathsonline.co baseline
 pnpm build && PORT=3002 node dist/server/entry.mjs &   # needs API_URL set; the demo pages never call it
 node scripts/wordpress/snapshot.mjs http://localhost:3002 local
 node scripts/wordpress/verify.mjs baseline local   # writes .wordpress/report.md

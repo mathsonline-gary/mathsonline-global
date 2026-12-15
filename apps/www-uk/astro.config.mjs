@@ -8,7 +8,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   integrations: [react()],
 
-  site: "https://www.mathsonline.co.uk",
+  site: "https://www.mathsonline.co",
 
   server: { port: 3002 },
 

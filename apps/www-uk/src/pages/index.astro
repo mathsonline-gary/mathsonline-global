@@ -34,15 +34,20 @@ import lessonsArrow from "@/assets/uploads/2023/08/math-online-home-s5-parrow.sv
 import trustBackground from "@/assets/uploads/2023/10/math-online-home-s6-hero-bg-img-104.jpg";
 import checkIcon from "@/assets/uploads/2023/09/Math-online-podcast-s4-icon-check.svg";
 import student from "@/assets/uploads/2025/06/math-online-home-s6-center-101-img.png";
-import speedSkills from "@/assets/uploads/2023/08/math-online-home-s9-inner-hero-bg-img.jpg";
-import speedSkillsMobile from "@/assets/uploads/2023/10/math-online-s2-homepage-mobile-s8-hero-103-bg-img.jpg";
 
 const stats = [
   { value: "33", label: "Years Helping Students Learn" },
   { value: "291,000", label: "Students Mastering Maths" },
   { value: "1,453", label: "Video Tutorials" },
   { value: "18,320", label: "Families Using MathsOnline at Home" },
-  { value: "1,392", label: "Schools Using MathsOnline Globally" },
+  {
+    value: "1,392",
+    label: "Schools Using MathsOnline Globally",
+    link: {
+      href: "/for-teachers",
+      label: "See how MathsOnline works in the classroom",
+    },
+  },
 ];
 
 const trialTypes = [
@@ -173,9 +178,21 @@ const reasonCard =
       >
         {
           stats.map((stat) => (
-            <div class="flex flex-col-reverse px-2 md:px-4">
-              <dt class="mt-3 text-lg">{stat.label}</dt>
-              <dd class="text-3xl font-bold md:text-4xl">{stat.value}</dd>
+            <div class="flex flex-col px-2 md:px-4">
+              <dt class="order-2 mt-3 text-lg">{stat.label}</dt>
+              <dd class="order-1 text-3xl font-bold md:text-4xl">
+                {stat.value}
+              </dd>
+              {stat.link && (
+                <dd class="order-3 mt-1">
+                  <a
+                    href={stat.link.href}
+                    class="underline hover:text-brand-teal"
+                  >
+                    {stat.link.label}
+                  </a>
+                </dd>
+              )}
             </div>
           ))
         }
@@ -584,38 +601,6 @@ const reasonCard =
             practising their new maths skills.
           </p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="px-5 py-16 md:py-24">
-    <div class="relative mx-auto max-w-6xl text-white">
-      <Image
-        src={speedSkills}
-        alt=""
-        width={1150}
-        densities={[1, 2]}
-        class="hidden w-full md:block"
-      />
-      <Image
-        src={speedSkillsMobile}
-        alt=""
-        width={400}
-        densities={[1, 2]}
-        class="absolute inset-0 -z-10 size-full rounded-3xl object-cover object-top md:hidden"
-      />
-      <div
-        class="px-6 pt-[85%] pb-10 md:absolute md:inset-y-0 md:left-[52%] md:flex md:flex-col md:justify-center md:p-0 md:pr-8"
-      >
-        <h2 class="text-4xl leading-tight font-bold lg:text-5xl">
-          Unlock your potential with Speed Skills.
-        </h2>
-        <p class="mt-4 text-xl">
-          Enhance the speed and accuracy of your arithmetic skills.
-        </p>
-        <CtaLink href="/speed-skills" class="mt-8 w-full md:w-fit">
-          Launch Speed Skills
-        </CtaLink>
       </div>
     </div>
   </section>

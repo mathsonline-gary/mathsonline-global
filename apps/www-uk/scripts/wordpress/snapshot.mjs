@@ -4,7 +4,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
-const [base = "https://www.mathsonline.co.uk", name = "baseline"] =
+const [base = "https://www.mathsonline.co", name = "baseline"] =
   process.argv.slice(2);
 const paths = ["/", "/about"];
 const widths = [1440, 768, 390];
@@ -26,7 +26,7 @@ for (const path of paths) {
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 400) {
         window.scrollTo(0, y);
-        await new Promise((resolve) => setTimeout(resolve, 100));
+        await new Promise((resolve) => setTimeout(resolve, 300));
       }
       window.scrollTo(0, 0);
     });
