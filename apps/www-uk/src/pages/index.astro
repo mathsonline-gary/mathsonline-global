@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { ArrowRightIcon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 
 import CtaBand from "@/components/CtaBand.astro";
 import CtaLink from "@/components/CtaLink.astro";
@@ -131,7 +131,7 @@ const benefits = [
 ];
 
 const reasonCard =
-  "relative rounded-3xl border-4 border-brand-blue bg-white p-8 pt-12";
+  "relative rounded-3xl border-4 border-brand-blue bg-white p-7 pt-12 md:p-8 md:pt-12";
 ---
 
 <BaseLayout
@@ -144,14 +144,14 @@ const reasonCard =
       alt=""
       layout="full-width"
       priority
-      class="aspect-4/3 w-full object-cover object-[85%_center] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:size-full md:object-right"
+      class="aspect-4/3 w-full object-cover object-[85%_center] md:hidden lg:absolute lg:inset-0 lg:-z-10 lg:block lg:aspect-auto lg:size-full lg:object-right"
     />
-    <div class="mx-auto max-w-screen-xl px-5 pb-12 md:px-8 md:pt-24 lg:px-36">
+    <div class="section-container pb-12 md:pt-16 lg:pt-24">
       <div class="max-w-xl lg:max-w-152">
         <p class="hidden font-display text-3xl text-brand-teal md:block">
           Build Confidence. Break Limits. Excel in Maths.
         </p>
-        <h1 class="mt-2 text-4xl leading-none font-bold md:text-[3.5rem]">
+        <h1 class="mt-2 text-[2.5rem] leading-none font-bold md:text-[3.5rem]">
           Helping your child unlock better grades
         </h1>
         <p class="mt-6 hidden max-w-xl text-xl md:block">
@@ -160,31 +160,31 @@ const reasonCard =
           stay on track, or get ahead, MathsOnline is the flexible, affordable
           solution they’ll actually want to use.
         </p>
-        <button
-          type="button"
+        <CtaLink
           commandfor="trial-type"
           command="show-modal"
-          class="mt-9 inline-flex h-16 w-full items-center justify-between gap-3 rounded-sm bg-brand-teal px-8 text-lg font-bold text-brand-navy hover:bg-brand-teal/80 md:w-auto md:px-14"
+          class="mt-8 w-full md:mt-9 md:w-auto md:px-14"
         >
           Start Your Free Trial Today
-          <ArrowRightIcon aria-hidden="true" className="size-6" />
-        </button>
-        <p class="mt-6 text-center font-display text-3xl md:text-left">
+        </CtaLink>
+        <p
+          class="mt-6 text-center font-display text-[1.75rem] leading-none md:text-left"
+        >
           let your kids try MathsOnline for themselves
         </p>
       </div>
       <dl
-        class="mt-14 grid grid-cols-3 gap-y-8 text-center md:grid-cols-5 md:divide-x md:divide-white/30"
+        class="mt-12 flex flex-wrap justify-center gap-y-8 text-center md:mt-14 md:flex-nowrap md:divide-x md:divide-white/30"
       >
         {
           stats.map((stat) => (
-            <div class="flex flex-col px-2 md:px-4">
-              <dt class="order-2 mt-3 text-lg">{stat.label}</dt>
-              <dd class="order-1 text-3xl font-bold md:text-4xl">
+            <div class="flex basis-1/3 flex-col px-1 md:flex-1 md:px-4">
+              <dt class="order-2 mt-2 md:mt-3 lg:text-lg">{stat.label}</dt>
+              <dd class="order-1 text-[1.75rem] font-bold md:text-4xl lg:text-[2.625rem]">
                 {stat.value}
               </dd>
               {stat.link && (
-                <dd class="order-3 mt-1">
+                <dd class="order-3 mt-1 text-sm md:text-base">
                   <a
                     href={stat.link.href}
                     class="underline hover:text-brand-teal"
@@ -204,7 +204,7 @@ const reasonCard =
     id="trial-type"
     aria-labelledby="trial-type-title"
     closedby="any"
-    class="m-auto w-[min(460px,calc(100%-2rem))] rounded-lg p-8 backdrop:bg-black/60"
+    class="m-auto w-[min(460px,calc(100%-2rem))] rounded-lg p-6 backdrop:bg-black/60 md:p-8"
   >
     <form method="dialog" class="absolute top-3 right-3">
       <button aria-label="Close" class="rounded-sm p-1 hover:bg-muted">
@@ -220,7 +220,7 @@ const reasonCard =
           <li>
             <a
               href={type.href}
-              class="group/type flex flex-col items-center gap-3 text-center text-lg font-semibold hover:text-brand-blue"
+              class="group/type flex flex-col items-center gap-3 text-center font-semibold hover:text-brand-blue md:text-lg"
             >
               <span class="relative block aspect-square w-full">
                 <Image
@@ -238,7 +238,7 @@ const reasonCard =
                   class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 group-hover/type:opacity-100"
                 />
               </span>
-              <h3>{type.label}</h3>
+              <h3 class="font-sans">{type.label}</h3>
             </a>
           </li>
         ))
@@ -246,67 +246,60 @@ const reasonCard =
     </ul>
   </dialog>
 
-  <section class="py-14 md:py-20">
+  <section class="py-12 md:py-20">
     <TrustedBy />
+    <div class="section-container mt-12 md:mt-20">
     <figure
-      class="mx-auto mt-16 flex max-w-4xl gap-8 px-5 md:mt-20 md:px-8 lg:px-0"
+      class="mx-auto grid max-w-4xl grid-cols-[auto_1fr] items-center gap-x-4 gap-y-6 md:items-start md:gap-x-8"
     >
-      <div class="relative hidden shrink-0 md:block">
+      <div class="relative row-start-2 md:row-span-2 md:row-start-1">
         <Image
           src={sarah}
           alt=""
           width={137}
           densities={[1, 2]}
-          class="size-34 rounded-full object-cover"
+          class="size-19 rounded-full object-cover md:size-34"
         />
         <Image
           src={quoteIcon}
           alt=""
-          class="absolute -top-1 left-1 h-11 w-auto"
+          class="absolute -top-1 left-1 hidden h-11 w-auto md:block"
         />
       </div>
-      <div>
-        <blockquote class="text-2xl leading-snug">
-          <p>
-            So far, MathsOnline is working miracles. My home-educated daughter,
-            who ‘hates maths’ (despite loving every other subject), is actually
-            enjoying the lessons. We do a little together each day, and so far,
-            she has understood all the concepts introduced and enjoyed the
-            worksheets. If things continue like this, I will be using your
-            service for many years to come.
-          </p>
-        </blockquote>
-        <figcaption class="mt-6 flex items-center gap-4 text-lg">
-          <Image
-            src={sarah}
-            alt=""
-            width={76}
-            densities={[1, 2]}
-            class="size-19 rounded-full object-cover md:hidden"
-          />
-          Sarah Sneddon
-        </figcaption>
-      </div>
+      <blockquote
+        class="col-span-2 text-xl leading-snug font-medium md:col-span-1 md:text-2xl"
+      >
+        <p>
+          So far, MathsOnline is working miracles. My home-educated daughter,
+          who ‘hates maths’ (despite loving every other subject), is actually
+          enjoying the lessons. We do a little together each day, and so far,
+          she has understood all the concepts introduced and enjoyed the
+          worksheets. If things continue like this, I will be using your service
+          for many years to come.
+        </p>
+      </blockquote>
+      <figcaption class="font-heading text-lg font-bold md:font-sans md:font-normal">
+        Sarah Sneddon
+      </figcaption>
     </figure>
+    </div>
   </section>
 
-  <section class="bg-sky-100 py-14">
-    <h2
-      class="mx-auto mb-8 max-w-3xl px-4 text-center text-4xl font-bold md:text-5xl"
-    >
+  <section class="bg-sky-100 py-12 md:py-20">
+    <h2 class="section-title mx-auto mb-8 max-w-3xl px-5 text-center">
       Real Stories. Real Results. Real Progress.
     </h2>
     <Testimonials />
   </section>
 
-  <section class="px-5 py-16 text-center md:py-20">
-    <h2 class="mx-auto max-w-4xl text-4xl font-bold md:text-5xl">
+  <section class="section-container py-12 text-center md:py-20">
+    <h2 class="section-title mx-auto max-w-4xl">
       Your Child Can Join 291,537 Students Who Use MathsOnline to Succeed!
     </h2>
-    <h3 class="mt-8 text-xl font-semibold text-brand-blue">
+    <h3 class="mt-6 font-sans text-lg font-bold text-brand-blue md:mt-8 md:text-xl">
       Tailored Support for Primary and Secondary Students
     </h3>
-    <div class="mx-auto mt-12 grid max-w-4xl gap-10 text-left md:grid-cols-2">
+    <div class="mx-auto mt-10 grid max-w-4xl gap-6 text-left md:mt-12 md:grid-cols-2 md:gap-10">
       {
         [
           {
@@ -330,8 +323,8 @@ const reasonCard =
               densities={[1, 2]}
               class="absolute inset-0 -z-10 size-full rounded-3xl"
             />
-            <h3 class="text-4xl font-bold">{card.title}</h3>
-            <p class="mt-8 max-w-[50%] text-lg">{card.text}</p>
+            <h3 class="text-[2rem] font-bold">{card.title}</h3>
+            <p class="mt-6 max-w-3/5 text-lg md:mt-8 md:max-w-1/2">{card.text}</p>
             <CtaLink
               href={card.href}
               class="mt-auto w-full after:absolute after:inset-0"
@@ -347,138 +340,133 @@ const reasonCard =
       alt="Primary: Key Stage 1 (Years 1-2) and Key Stage 2 (Years 3-6). Secondary: Key Stage 3 (Years 7-9), Key Stage 4 (Years 10-11) and Key Stage 5, optional (Years 12-13)."
       width={850}
       densities={[1, 2]}
-      class="mx-auto mt-12 w-full max-w-212.5"
+      class="mx-auto mt-10 w-full max-w-212.5 md:mt-12"
     />
   </section>
 
   <section
-    class="mx-auto grid max-w-screen-xl items-center gap-10 px-5 pb-20 md:grid-cols-2 md:px-8 lg:px-36"
+    class="section-container grid gap-x-10 gap-y-8 pb-12 md:pb-20 lg:grid-cols-[1.4fr_1fr] lg:grid-rows-[1fr_auto_1fr]"
   >
-    <div>
-      <h2 class="text-4xl font-bold md:text-5xl">
-        End the Maths Struggles and Help Your Child Start Thriving
-      </h2>
-      <Image
-        src={struggling}
-        alt=""
-        width={600}
-        densities={[1, 2]}
-        class="mt-8 w-full md:hidden"
-      />
-      <div class="mt-8 space-y-7 text-xl">
-        <p>
-          As a parent, there’s nothing worse than seeing your child lose
-          confidence at school, especially in maths. You want to see them
-          learning, achieving, and building skills that will set them up for
-          life.
-        </p>
-        <p>
-          But when they’re falling behind, dreading homework, and feeling lost,
-          it’s hard to know how to help.
-        </p>
-        <p>
-          That’s where MathsOnline comes in. We make maths click with clear,
-          structured lessons that build progress step by step. You’ll see better
-          results and a child who’s proud of how far they’ve come.
-        </p>
-      </div>
-      <CtaLink href="/trial" class="mt-10 w-full md:w-auto">
-        Get Started With a FREE Trial
-      </CtaLink>
-    </div>
+    <h2 class="section-title lg:self-end">
+      End the Maths Struggles and Help Your Child Start Thriving
+    </h2>
     <Image
       src={struggling}
       alt=""
       width={600}
       densities={[1, 2]}
-      class="hidden w-full md:block"
+      class="w-full md:max-w-lg md:justify-self-center lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:max-w-none lg:self-center"
     />
+    <div class="space-y-6 text-lg md:text-xl lg:col-start-1">
+      <p>
+        As a parent, there’s nothing worse than seeing your child lose
+        confidence at school, especially in maths. You want to see them
+        learning, achieving, and building skills that will set them up for life.
+      </p>
+      <p>
+        But when they’re falling behind, dreading homework, and feeling lost,
+        it’s hard to know how to help.
+      </p>
+      <p>
+        That’s where MathsOnline comes in. We make maths click with clear,
+        structured lessons that build progress step by step. You’ll see better
+        results and a child who’s proud of how far they’ve come.
+      </p>
+    </div>
+    <CtaLink href="/trial" class="w-full md:w-auto md:justify-self-start lg:col-start-1 lg:self-start">
+      Get Started With a FREE Trial
+    </CtaLink>
   </section>
 
   <section
-    class="relative isolate overflow-hidden bg-brand-navy px-5 py-14 text-white md:py-20"
+    class="relative isolate overflow-hidden bg-brand-navy py-12 text-white md:py-20"
   >
     <Image
       src={supportBackground}
       alt=""
       layout="full-width"
-      class="absolute inset-0 -z-10 hidden size-full object-cover object-bottom md:block"
+      class="absolute inset-0 -z-10 hidden size-full object-cover object-bottom lg:block"
     />
-    <div class="mx-auto max-w-6xl text-center">
-      <h2 class="text-3xl font-bold md:text-5xl">
-        Every Child Can Master Maths. They Just Need the Right Support!
-      </h2>
-      <p class="mt-4 text-xl">
-        If your child is struggling with maths, it might feel like this isn’t
-        possible right now.
-      </p>
-      <h3 class="mt-8 text-xl font-semibold text-sky-400">
-        Do any of these sound familiar to you and your child?
-      </h3>
-    </div>
-    <ul
-      class="mx-auto mt-12 grid max-w-6xl gap-8 text-left text-brand-navy md:grid-cols-2 md:gap-x-20"
-    >
-      {
-        worries.map((worry) => (
-          <li class="relative ml-5 rounded-3xl bg-white py-8 pr-8 pl-12 text-lg">
-            <Image
-              src={questionIcon}
-              alt=""
-              class="absolute top-7 -left-5 size-11"
-            />
-            <p class="text-xl font-semibold">{worry.question}</p>
-            <p class="mt-1">{worry.answer}</p>
-          </li>
-        ))
-      }
-    </ul>
-    <div class="mx-auto mt-20 max-w-6xl md:pl-[48%]">
-      <div class="space-y-7 text-xl">
-        <p>
-          And most of all, is your child struggling to thrive in their maths
-          classroom—and you want a resource they actually enjoy, to help them
-          catch up or move ahead with confidence?<br /><br />A resource that
-          removes the embarrassment of asking for help, cuts out classroom
-          distractions, and helps them clearly track their progress?
+    <div class="section-container">
+      <div class="text-center">
+        <h2 class="section-title">
+          Every Child Can Master Maths. They Just Need the Right Support!
+        </h2>
+        <p class="mt-4 text-lg md:text-xl">
+          If your child is struggling with maths, it might feel like this isn’t
+          possible right now.
         </p>
-        <p class="font-bold">
-          If any of the above sound familiar or you’re simply looking for an
-          affordable way to support your child’s maths—MathsOnline can help.
-        </p>
+        <h3 class="mt-6 font-sans text-lg font-bold text-sky-400 md:mt-8 md:text-xl">
+          Do any of these sound familiar to you and your child?
+        </h3>
       </div>
-      <div class="mt-9 flex items-center gap-4">
-        <CtaLink href="/trial" class="w-full md:w-auto md:px-16">
-          Start Your Free Trial Today
-        </CtaLink>
-        <Image
-          src={supportArrow}
-          alt=""
-          class="hidden h-12 w-auto lg:block"
-        />
+      <ul
+        class="mt-10 grid gap-6 text-left text-brand-navy md:mt-12 md:grid-cols-2 md:gap-8 md:gap-x-20"
+      >
+        {
+          worries.map((worry) => (
+            <li class="relative ml-5 rounded-3xl bg-white py-7 pr-7 pl-10 md:py-8 md:pr-8 md:pl-12 md:text-lg">
+              <Image
+                src={questionIcon}
+                alt=""
+                class="absolute top-7 -left-5 size-10 md:size-11"
+              />
+              <p class="text-lg font-bold md:text-xl">{worry.question}</p>
+              <p class="mt-1">{worry.answer}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-12 md:mt-20 lg:pl-[48%]">
+        <div class="space-y-6 text-lg md:text-xl">
+          <p>
+            And most of all, is your child struggling to thrive in their maths
+            classroom—and you want a resource they actually enjoy, to help them
+            catch up or move ahead with confidence?
+          </p>
+          <p>
+            A resource that removes the embarrassment of asking for help, cuts
+            out classroom distractions, and helps them clearly track their
+            progress?
+          </p>
+          <p class="font-bold">
+            If any of the above sound familiar or you’re simply looking for an
+            affordable way to support your child’s maths—MathsOnline can help.
+          </p>
+        </div>
+        <div class="mt-8 flex items-center gap-4 md:mt-9">
+          <CtaLink href="/trial" class="w-full md:w-auto md:px-16">
+            Start Your Free Trial Today
+          </CtaLink>
+          <Image
+            src={supportArrow}
+            alt=""
+            class="hidden h-12 w-auto lg:block"
+          />
+        </div>
       </div>
     </div>
   </section>
 
   <section
-    class="relative isolate overflow-hidden bg-indigo-50 pt-16 pb-14 md:pt-24"
+    class="relative isolate overflow-hidden bg-indigo-50 pt-12 pb-12 md:pt-24 md:pb-14"
   >
     <Image
       src={lessonsBackground}
       alt=""
       layout="full-width"
-      class="absolute top-0 left-1/2 -z-10 hidden h-auto w-[119%] max-w-none -translate-x-1/2 md:block"
+      class="absolute top-0 left-1/2 -z-10 hidden h-auto w-[119%] max-w-none -translate-x-1/2 lg:block"
     />
     <div
-      class="absolute inset-x-0 top-0 -z-10 h-120 bg-brand-blue md:hidden"
+      class="absolute inset-x-0 top-0 -z-10 h-120 bg-blue-600 lg:hidden"
       aria-hidden="true"
     >
     </div>
-    <div class="mx-auto max-w-4xl px-5 text-center text-white">
-      <h2 class="text-4xl font-bold md:text-5xl">
+    <div class="section-container text-center text-white">
+      <h2 class="section-title mx-auto max-w-4xl">
         Every Lesson Your Child Needs from Key Stage 1 to GCSE
       </h2>
-      <p class="mt-4 text-xl">
+      <p class="mx-auto mt-4 max-w-3xl text-lg md:text-xl">
         Whether your child needs to catch up in maths, stay on track with their
         year level, or move ahead for more of a challenge, MathsOnline fits
         their needs. Watch as they grow in confidence, improve their results in
@@ -486,120 +474,127 @@ const reasonCard =
         maths success.
       </p>
     </div>
-    <div
-      class="mx-4 mt-16 rounded-[3rem] bg-white px-5 py-12 md:mx-auto md:mt-24 md:max-w-6xl md:bg-white/90 md:px-8"
-    >
-      <h3 class="text-center text-3xl font-bold">
-        With MathsOnline, Your Child Can…
-      </h3>
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          benefits.map((benefit) => (
-            <li class="rounded-xl border border-sky-300 bg-white p-8 text-xl shadow-lg shadow-sky-200">
-              <Image src={benefit.icon} alt="" class="h-13 w-auto" />
-              <p class="mt-6">{benefit.text}</p>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="mt-12 px-5 md:px-8 lg:mt-24">
       <div
-        class="mt-12 flex flex-col items-center justify-center gap-4 md:flex-row"
+        class="mx-auto max-w-340 rounded-[2rem] bg-white py-10 md:rounded-[3rem] md:py-12 lg:bg-white/90"
       >
-        <CtaLink href="/trial" class="w-full md:w-auto">
-          I Want to Help My Child Master Maths
-        </CtaLink>
-        <div class="hidden text-center md:block">
-          <Image src={lessonsArrow} alt="" class="h-10 w-auto" />
-          <p class="font-display text-2xl text-brand-blue">
-            find out more about MathsOnline
-          </p>
+        <div class="section-container">
+        <h3 class="text-center text-[2rem] leading-tight font-bold">
+          With MathsOnline, Your Child Can…
+        </h3>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 lg:grid-cols-4">
+          {
+            benefits.map((benefit) => (
+              <li class="rounded-xl border border-sky-300 bg-white p-6 text-lg shadow-lg shadow-sky-200 md:p-8 md:text-xl">
+                <Image src={benefit.icon} alt="" class="h-13 w-auto" />
+                <p class="mt-4 md:mt-6">{benefit.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <div
+          class="mt-10 flex flex-col items-center justify-center gap-4 md:mt-12 md:flex-row"
+        >
+          <CtaLink href="/trial" class="w-full md:w-auto">
+            I Want to Help My Child Master Maths
+          </CtaLink>
+          <div class="hidden text-center md:block">
+            <Image src={lessonsArrow} alt="" class="h-10 w-auto" />
+            <p class="font-display text-[1.75rem] leading-none text-brand-blue">
+              find out more about MathsOnline
+            </p>
+          </div>
+        </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="relative isolate px-5 py-16 md:py-24">
+  <section class="relative isolate py-12 md:py-24">
     <Image
       src={trustBackground}
       alt=""
       layout="full-width"
       class="absolute inset-0 -z-10 size-full object-cover"
     />
-    <h2
-      class="mx-auto max-w-5xl text-center text-4xl font-bold md:text-5xl"
-    >
-      Why 291,537 Students Trust MathsOnline to Boost Their Maths Results and
-      Confidence
-    </h2>
-    <div
-      class="relative mx-auto mt-12 grid max-w-5xl items-start gap-16 md:grid-cols-2 md:gap-8 lg:gap-x-72"
-    >
-      <div class="grid gap-16 md:gap-8">
-        <div class={reasonCard}>
-          <Image
-            src={checkIcon}
-            alt=""
-            class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
-          />
-          <h3 class="text-xl font-bold">Combining Visual & Audio Teaching</h3>
-          <p class="mt-3 text-lg">
-            When your child can both see and hear a new concept, they learn
-            faster and remember more. That’s why every lesson includes clear
-            spoken explanations alongside simple visuals and animations. This
-            combination keeps them engaged and helps them absorb the material
-            more effectively so the learning really sticks.
-          </p>
+    <div class="section-container">
+      <h2 class="section-title mx-auto max-w-5xl text-center">
+        Why 291,537 Students Trust MathsOnline to Boost Their Maths Results and
+        Confidence
+      </h2>
+      <div
+        class="relative mx-auto mt-14 grid max-w-5xl items-start gap-14 md:mt-12 md:grid-cols-2 md:gap-8 lg:gap-x-72"
+      >
+        <div class="grid gap-14 md:gap-8">
+          <div class={reasonCard}>
+            <Image
+              src={checkIcon}
+              alt=""
+              class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
+            />
+            <h3 class="text-xl font-bold">Combining Visual & Audio Teaching</h3>
+            <p class="mt-3 text-lg">
+              When your child can both see and hear a new concept, they learn
+              faster and remember more. That’s why every lesson includes clear
+              spoken explanations alongside simple visuals and animations. This
+              combination keeps them engaged and helps them absorb the material
+              more effectively so the learning really sticks.
+            </p>
+          </div>
+          <div class={reasonCard}>
+            <Image
+              src={checkIcon}
+              alt=""
+              class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
+            />
+            <h3 class="text-xl font-bold">Affordable for All Families</h3>
+            <p class="mt-3 text-lg">
+              With MathsOnline, your child gets the benefits of a private tutor
+              at a fraction of the cost. While some tutors charge up to £80 an
+              hour, your child receives full access to structured lessons and
+              support from MathsOnline for as little as £4 a week.
+            </p>
+          </div>
         </div>
-        <div class={reasonCard}>
-          <Image
-            src={checkIcon}
-            alt=""
-            class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
-          />
-          <h3 class="text-xl font-bold">Affordable for All Families</h3>
-          <p class="mt-3 text-lg">
-            With MathsOnline, your child gets the benefits of a private tutor at
-            a fraction of the cost. While some tutors charge up to £80 an hour,
-            your child receives full access to structured lessons and support
-            from MathsOnline for as little as £4 a week.
-          </p>
-        </div>
-      </div>
-      <Image
-        src={student}
-        alt=""
-        width={540}
-        densities={[1, 2]}
-        class="absolute -bottom-24 left-1/2 -z-10 hidden w-135 -translate-x-1/2 lg:block"
-      />
-      <div class="grid gap-16 md:gap-8">
-        <div class={reasonCard}>
-          <Image
-            src={checkIcon}
-            alt=""
-            class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
-          />
-          <h3 class="text-xl font-bold">Easy for Parents to Understand</h3>
-          <p class="mt-3 text-lg">
-            As a parent, you want to know you can step in and help when your
-            child gets stuck. That’s why every lesson is designed with calm,
-            simple language that’s easy to follow. Your child can stay on track,
-            and you can feel confident offering support when they need it.
-          </p>
-        </div>
-        <div class={reasonCard}>
-          <Image
-            src={checkIcon}
-            alt=""
-            class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
-          />
-          <h3 class="text-xl font-bold">Bite-Sized Lessons to Keep it Simple</h3>
-          <p class="mt-3 text-lg">
-            To avoid information overload, every lesson is kept short and
-            focused on just one concept at a time. This helps your child stay
-            engaged, avoid feeling overwhelmed, and even enjoy learning and
-            practising their new maths skills.
-          </p>
+        <Image
+          src={student}
+          alt=""
+          width={540}
+          densities={[1, 2]}
+          class="absolute -bottom-24 left-1/2 -z-10 hidden w-135 -translate-x-1/2 lg:block"
+        />
+        <div class="grid gap-14 md:gap-8">
+          <div class={reasonCard}>
+            <Image
+              src={checkIcon}
+              alt=""
+              class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
+            />
+            <h3 class="text-xl font-bold">Easy for Parents to Understand</h3>
+            <p class="mt-3 text-lg">
+              As a parent, you want to know you can step in and help when your
+              child gets stuck. That’s why every lesson is designed with calm,
+              simple language that’s easy to follow. Your child can stay on
+              track, and you can feel confident offering support when they need
+              it.
+            </p>
+          </div>
+          <div class={reasonCard}>
+            <Image
+              src={checkIcon}
+              alt=""
+              class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
+            />
+            <h3 class="text-xl font-bold">
+              Bite-Sized Lessons to Keep it Simple
+            </h3>
+            <p class="mt-3 text-lg">
+              To avoid information overload, every lesson is kept short and
+              focused on just one concept at a time. This helps your child stay
+              engaged, avoid feeling overwhelmed, and even enjoy learning and
+              practising their new maths skills.
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -615,7 +610,9 @@ const reasonCard =
       helps your child build confidence and make real progress, without stress
       or pressure.
     </p>
-    <p><strong>Get started today and watch their results and confidence grow.</strong></p>
+    <p>
+      <strong>Get started today and watch their results and confidence grow.</strong>
+    </p>
     <CtaLink href="/trial" class="mt-10">Get Started With a FREE Trial</CtaLink>
   </CtaBand>
 </BaseLayout>

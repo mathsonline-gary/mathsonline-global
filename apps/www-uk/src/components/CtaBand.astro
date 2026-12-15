@@ -6,17 +6,19 @@ import background from "@/assets/uploads/2025/06/math-online-home-s9-hero-bg-img
 ---
 
 <section
-  class="relative isolate flex flex-col overflow-hidden bg-blue-700 text-white md:block"
+  class="relative isolate flex flex-col overflow-hidden bg-blue-700 text-white lg:block"
 >
   <Image
     src={background}
     alt=""
     layout="full-width"
-    class="order-last aspect-4/3 w-full object-cover object-right md:absolute md:object-center md:inset-0 md:-z-10 md:aspect-auto md:size-full"
+    class="order-last aspect-4/3 w-full object-cover object-right lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:size-full lg:object-center"
   />
-  <div
-    class="mx-auto max-w-screen-xl px-5 pt-14 pb-10 md:py-16 md:pr-[48%] md:pl-8 lg:py-20 [&_h2]:text-4xl [&_h2]:leading-tight [&_h2]:font-bold [&_p]:mt-6 [&_p]:max-w-sm [&_p]:text-lg"
-  >
-    <slot />
+  <div class="section-container pt-12 pb-10 md:pt-16 lg:py-20">
+    <div
+      class="lg:max-w-160 [&_h2]:text-[2rem] [&_h2]:leading-tight [&_h2]:font-bold lg:[&_h2]:text-[2.625rem] [&_p]:mt-6 [&_p]:max-w-sm [&_p]:text-lg lg:[&_p]:max-w-xs"
+    >
+      <slot />
+    </div>
   </div>
 </section>

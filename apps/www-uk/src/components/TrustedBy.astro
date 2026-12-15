@@ -20,13 +20,13 @@ const logos = [
 ];
 ---
 
-<div class="mx-auto max-w-screen-xl px-4 text-center">
-  <p class="text-xl font-semibold">
+<div class="section-container text-center">
+  <p class="text-lg font-bold md:text-xl">
     Trusted by <strong class="text-brand-blue">Families</strong>, Recognised by{" "}
     <strong class="text-brand-blue">Experts</strong>
   </p>
   <ul
-    class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:gap-x-10"
+    class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 md:gap-x-8"
   >
     {
       logos.map((logo) => (
@@ -36,7 +36,7 @@ const logos = [
             alt={logo.alt}
             height={96}
             densities={[1, 2]}
-            class="h-16 w-auto md:h-24"
+            class="h-14 w-auto md:h-20"
           />
         </li>
       ))

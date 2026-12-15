@@ -174,7 +174,7 @@ const timeline = [
     </div>
 
     <ol
-      class="relative mx-auto mt-16 grid max-w-screen-xl gap-12 px-5 before:absolute before:inset-y-0 before:left-1/2 before:hidden before:border-l-4 before:border-dashed before:border-brand-teal md:gap-y-16 md:px-10 md:before:block"
+      class="section-container relative mt-16 grid gap-12 before:absolute before:inset-y-0 before:left-1/2 before:hidden before:border-l-4 before:border-dashed before:border-brand-teal md:gap-y-16 md:before:block"
     >
       {
         timeline.map((entry, index) => (
@@ -226,13 +226,7 @@ const timeline = [
     </ol>
   </section>
 
-  <section class="relative isolate px-5 pb-16 text-center">
-    <Image
-      src={todayBackground}
-      alt=""
-      layout="full-width"
-      class="absolute inset-x-0 top-80 bottom-0 -z-10 size-auto object-cover md:top-112"
-    />
+  <section class="relative isolate px-5 text-center">
     <h3 class="font-display text-5xl text-brand-blue">Today</h3>
     <h4 class="mt-6 text-2xl font-semibold">Sydney Team</h4>
     <Image
@@ -242,16 +236,26 @@ const timeline = [
       densities={[1, 2]}
       class="mx-auto mt-6 w-full max-w-295 rounded-3xl"
     />
-    <p class="mx-auto mt-10 max-w-4xl text-2xl text-white">
-      Today, the team at MathsOnline is more committed than ever to our
-      mission: helping your child succeed in their maths studies, reduce
-      stress, and achieve lasting results both in and out of the classroom.
-      We’ve seen families just like yours experience real change, and we’d love
-      to help you do the same.
-    </p>
-    <CtaLink href="/trial" class="mt-10 w-full md:w-auto">
-      Get Started With a FREE Trial
-    </CtaLink>
+    <div class="relative -mx-5 -mt-24 px-5 pt-34 pb-16 md:-mt-40 md:pt-50">
+      <div class="absolute inset-0 -z-10 bg-[#1964f0]">
+        <Image
+          src={todayBackground}
+          alt=""
+          layout="full-width"
+          class="hidden size-full object-cover md:block"
+        />
+      </div>
+      <p class="mx-auto max-w-4xl text-2xl text-white">
+        Today, the team at MathsOnline is more committed than ever to our
+        mission: helping your child succeed in their maths studies, reduce
+        stress, and achieve lasting results both in and out of the classroom.
+        We’ve seen families just like yours experience real change, and we’d
+        love to help you do the same.
+      </p>
+      <CtaLink href="/trial" class="mt-10 w-full md:w-auto">
+        Get Started With a FREE Trial
+      </CtaLink>
+    </div>
   </section>
 
   <section class="relative isolate bg-indigo-50 py-14 md:py-20">
@@ -268,7 +272,7 @@ const timeline = [
   </section>
 
   <section
-    class="mx-auto grid max-w-screen-xl items-center gap-10 px-5 py-16 md:grid-cols-2 md:px-8 lg:px-36"
+    class="section-container grid items-center gap-10 py-16 md:grid-cols-2"
   >
     <div>
       <h2 class="text-4xl leading-tight font-bold md:text-5xl">

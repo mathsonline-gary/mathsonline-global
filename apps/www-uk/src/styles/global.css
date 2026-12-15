@@ -7,6 +7,16 @@
   --color-brand-blue: #2d57bf;
   --color-brand-teal: #6bfbce;
   --font-display: var(--font-caveat-brush), cursive;
+  --font-sans: var(--font-open-sans);
+  --font-heading: var(--font-golos-text);
+  /* Elementor's boxed content width on the WordPress site. */
+  --container-section: 71.25rem;
+}
+
+@layer base {
+  :is(h1, h2, h3, h4) {
+    @apply font-heading;
+  }
 }
 
 :root {
@@ -20,4 +30,20 @@
   --accent: var(--color-brand-teal);
   --accent-foreground: var(--color-brand-navy);
   --ring: var(--color-brand-blue);
+}
+
+/* The default width of a section's content: centred, with a gutter that never eats into it. */
+@utility section-container {
+  margin-inline: auto;
+  box-sizing: content-box;
+  max-width: var(--container-section);
+  padding-inline: --spacing(5);
+  @variant md {
+    padding-inline: --spacing(8);
+  }
+}
+
+/* A section's heading: production's 24px on phones, 48px from tablets up. */
+@utility section-title {
+  @apply font-heading text-2xl leading-tight font-bold md:text-5xl md:leading-[1.1];
 }
