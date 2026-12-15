@@ -525,18 +525,23 @@ const reasonCard =
           ))
         }
       </ul>
-      <div
-        class="mt-10 mb-10 flex flex-col items-center justify-center gap-4 md:mt-8 md:mb-12 md:flex-row"
-      >
-        <CtaLink href="/trial" class="w-full md:w-auto">
-          I Want to Help My Child Master Maths
-        </CtaLink>
-        <div class="hidden text-center md:block">
-          <Image src={lessonsArrow} alt="" class="h-10 w-auto" />
-          <p class="font-display text-[1.75rem] leading-none text-brand-blue">
-            find out more about MathsOnline
-          </p>
+      <div class="mt-10 mb-10 md:mt-8 md:mb-6 lg:mt-[66px] lg:mb-[85px]">
+        <div class="relative mx-auto mb-5 max-w-155 md:ml-0 lg:mx-auto">
+          <CtaLink href="/trial" class="flex w-full md:max-w-119.25 md:px-4 md:whitespace-nowrap lg:mx-auto">
+            I Want to Help My Child Master Maths
+          </CtaLink>
+          <Image
+            src={lessonsArrow}
+            alt=""
+            class="absolute -top-2.5 right-0 hidden md:block"
+          />
         </div>
+        <!-- Production's hand-written note: raised beside the button, 282px wide so it wraps; its row is 38px wider than ours from xl. -->
+        <p
+          class="relative ml-auto hidden max-w-70.5 rotate-4 text-center font-display text-[1.75rem] leading-none text-[#00a6ff] md:-right-10 md:-mt-[57px] md:block lg:right-auto lg:-left-18 lg:-mt-11 xl:-left-[53px]"
+        >
+          find out more about MathsOnline
+        </p>
       </div>
     </div>
   </section>
