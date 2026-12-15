@@ -24,6 +24,8 @@ import supportBackground from "@/assets/uploads/2025/06/math-online-home-s4-hero
 import questionIcon from "@/assets/uploads/2023/08/math-online-home-s4-circle-question-sign-icon-img.svg";
 import supportArrow from "@/assets/uploads/2023/08/math-online-home-s4-arrow.svg";
 import lessonsBackground from "@/assets/uploads/2025/06/math-online-home-s5-hero-bg-img.jpg";
+import lessonsTablet from "@/assets/uploads/2023/08/math-online-home-s5-hero-bg-img.jpg";
+import lessonsPhone from "@/assets/uploads/2023/10/math-online-s2-homepage-mobile-s4-hero-bg-img.jpg";
 import personIcon from "@/assets/uploads/2023/08/math-online-home-s5-person-icon-img.svg";
 import videoIcon from "@/assets/uploads/2023/08/math-online-home-s5-video-icon-img.svg";
 import laptopIcon from "@/assets/uploads/2023/08/math-online-home-s5-laptop-icon-img.svg";
@@ -467,24 +469,35 @@ const reasonCard =
   </section>
 
   <section
-    class="relative isolate overflow-hidden bg-indigo-50 pt-12 pb-12 md:pt-24 md:pb-14"
+    class="relative isolate mx-auto max-w-500 overflow-hidden bg-[#f6f6ff] px-4 pt-15 pb-14 md:px-7 md:pt-25 md:pb-5 lg:px-4"
   >
+    <!-- Production's backgrounds; from md the image draws the panel's top, so the panel itself is clear. -->
+    <Image
+      src={lessonsPhone}
+      alt=""
+      width={375}
+      densities={[1, 2]}
+      class="absolute inset-0 -z-10 size-full object-cover object-top min-[496px]:hidden"
+    />
+    <Image
+      src={lessonsTablet}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 hidden size-full object-cover object-top min-[496px]:block md:hidden"
+    />
     <Image
       src={lessonsBackground}
       alt=""
-      layout="full-width"
-      class="absolute top-0 left-1/2 -z-10 hidden h-auto w-[119%] max-w-none -translate-x-1/2 lg:block"
+      width={2000}
+      class="absolute top-0 left-1/2 -z-10 hidden w-500 max-w-none -translate-x-1/2 md:block"
     />
-    <div
-      class="absolute inset-x-0 top-0 -z-10 h-120 bg-blue-600 lg:hidden"
-      aria-hidden="true"
-    >
-    </div>
-    <div class="section-container text-center text-white">
-      <h2 class="section-title mx-auto max-w-4xl">
+    <div class="text-center text-white">
+      <h2 class="section-title mx-auto lg:max-w-247">
         Every Lesson Your Child Needs from Key Stage 1 to GCSE
       </h2>
-      <p class="mx-auto mt-4 max-w-3xl text-lg md:text-xl">
+      <p
+        class="mx-auto mt-4 mb-17.5 text-lg leading-[1.4] md:mb-32.5 md:text-xl lg:max-w-196"
+      >
         Whether your child needs to catch up in maths, stay on track with their
         year level, or move ahead for more of a challenge, MathsOnline fits
         their needs. Watch as they grow in confidence, improve their results in
@@ -492,37 +505,37 @@ const reasonCard =
         maths success.
       </p>
     </div>
-    <div class="mt-12 px-5 md:px-8 lg:mt-24">
-      <div
-        class="mx-auto max-w-340 rounded-[2rem] bg-white py-10 md:rounded-[3rem] md:py-12 lg:bg-white/90"
+    <div
+      class="mx-auto max-w-285 rounded-[30px] bg-white px-4 pt-10 pb-2.5 md:rounded-none md:bg-transparent md:p-0"
+    >
+      <h3
+        class="mb-9 text-center text-[2rem] leading-[1.0625] font-semibold tracking-[-0.01em]"
       >
-        <div class="section-container">
-        <h3 class="text-center text-[2rem] leading-tight font-bold">
-          With MathsOnline, Your Child Can…
-        </h3>
-        <ul class="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 lg:grid-cols-4">
-          {
-            benefits.map((benefit) => (
-              <li class="rounded-xl border border-sky-300 bg-white p-6 text-lg shadow-lg shadow-sky-200 md:p-8 md:text-xl">
-                <Image src={benefit.icon} alt="" class="h-13 w-auto" />
-                <p class="mt-4 md:mt-6">{benefit.text}</p>
-              </li>
-            ))
-          }
-        </ul>
-        <div
-          class="mt-10 flex flex-col items-center justify-center gap-4 md:mt-12 md:flex-row"
-        >
-          <CtaLink href="/trial" class="w-full md:w-auto">
-            I Want to Help My Child Master Maths
-          </CtaLink>
-          <div class="hidden text-center md:block">
-            <Image src={lessonsArrow} alt="" class="h-10 w-auto" />
-            <p class="font-display text-[1.75rem] leading-none text-brand-blue">
-              find out more about MathsOnline
-            </p>
-          </div>
-        </div>
+        With MathsOnline, Your Child Can…
+      </h3>
+      <ul
+        class="grid gap-6 px-5 py-2.5 md:grid-cols-2 md:gap-2.5 md:p-0 lg:grid-cols-4 lg:gap-3 xl:gap-[15px]"
+      >
+        {
+          benefits.map((benefit) => (
+            <li class="flex min-h-[259px] flex-col gap-[17px] rounded-[20px] border border-[#00a6ff] bg-white px-7.5 pt-10 pb-6 text-xl leading-[1.4] shadow-[0_0_60px_rgb(0_166_255/0.36)]">
+              <Image src={benefit.icon} alt="" class="h-13 w-auto self-start" />
+              <p>{benefit.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div
+        class="mt-10 mb-10 flex flex-col items-center justify-center gap-4 md:mt-8 md:mb-12 md:flex-row"
+      >
+        <CtaLink href="/trial" class="w-full md:w-auto">
+          I Want to Help My Child Master Maths
+        </CtaLink>
+        <div class="hidden text-center md:block">
+          <Image src={lessonsArrow} alt="" class="h-10 w-auto" />
+          <p class="font-display text-[1.75rem] leading-none text-brand-blue">
+            find out more about MathsOnline
+          </p>
         </div>
       </div>
     </div>
