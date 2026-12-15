@@ -6,13 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * Membership's 'promotions' without 'redemption_count': nothing gates on it, and showPricing
-     * never writes one. The brand+code index is unique here where membership's is plain, so
-     * resolving a code cannot pick arbitrarily between duplicates.
-     */
     public function up(): void
     {
         Schema::create('promotions', function (Blueprint $table) {
@@ -31,9 +24,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('promotions');

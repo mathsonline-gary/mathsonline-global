@@ -3,16 +3,10 @@ import type { components } from "@workspace/openapi-v2/types";
 type ErrorBody = components["schemas"]["Error"];
 type ValidationErrorBody = components["schemas"]["ValidationError"];
 
-/**
- * Every non-2xx response, normalised. The description guarantees a `{message}` envelope for any
- * error Laravel renders on a JSON request, so `message` is always populated — but a proxy or a
- * gateway can still answer with HTML, hence the fallbacks.
- */
 export class ApiError extends Error {
   readonly status: number;
   /** Field name (dot notation for nested and array fields) to its failure messages. 422 only. */
   readonly validationErrors?: Record<string, string[]>;
-  /** `Retry-After` in seconds, when the rate limiter set it. 429 only. */
   readonly retryAfterSeconds?: number;
   readonly body: unknown;
 
@@ -51,12 +45,10 @@ export class ApiError extends Error {
     );
   }
 
-  /** 422 — the request was well-formed but the payload failed validation. */
   get isValidationError(): boolean {
     return this.status === 422;
   }
 
-  /** 401 — no or expired credentials. Distinct from 403, which means authenticated but refused. */
   get isUnauthenticated(): boolean {
     return this.status === 401;
   }
@@ -69,7 +61,6 @@ export class ApiError extends Error {
     return this.status === 429;
   }
 
-  /** 5xx — retrying may succeed; nothing about the request needs to change. */
   get isServerError(): boolean {
     return this.status >= 500;
   }

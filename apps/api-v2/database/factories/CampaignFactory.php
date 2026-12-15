@@ -13,8 +13,6 @@ use Illuminate\Support\Str;
 class CampaignFactory extends Factory
 {
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -25,9 +23,6 @@ class CampaignFactory extends Factory
         ];
     }
 
-    /**
-     * Indicate that the campaign is the brand's default.
-     */
     public function default(): static
     {
         return $this->state(['code' => Campaign::DEFAULT_CODE]);

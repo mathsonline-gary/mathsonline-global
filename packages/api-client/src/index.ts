@@ -10,26 +10,18 @@ export type ApiClient = Client<paths>;
 
 export interface ApiClientConfig {
   /**
-   * Root of the API, including the `/api/v2` prefix — the description's `servers[].url`. Per brand
-   * host, so it is the caller's to decide, never this package's.
+   * Root of the API, including the `/api/v2` prefix — the description's `servers[].url`.
    */
   baseUrl: string;
   /**
-   * Resolved per request rather than captured once: a client is created per request on the server,
-   * and a token that was baked in at module load would outlive the session it belongs to.
    * Returning `undefined` sends the request unauthenticated.
    */
   token?: () => string | undefined | Promise<string | undefined>;
   /** Extra headers on every request. Anything set here loses to `token`. */
   headers?: Record<string, string>;
-  /** Injection point for tests, and for per-call fetch options on the server. */
   fetch?: typeof globalThis.fetch;
 }
 
-/**
- * A factory, never a shared instance. On the server a module-level client would carry one request's
- * credentials into the next request — a cross-user token leak — so each request builds its own.
- */
 export function createApiClient(config: ApiClientConfig): ApiClient {
   const client = createClient<paths>({
     baseUrl: config.baseUrl,
@@ -53,11 +45,6 @@ function bearerAuth(token: NonNullable<ApiClientConfig["token"]>): Middleware {
   };
 }
 
-/**
- * openapi-fetch returns `{data, error}` and throws only on transport failure, which is right for
- * call sites that branch on the error and wrong for the ones that just want the payload. Pass a
- * result through here to get the payload or an {@link ApiError}.
- */
 export function unwrap<T>(result: {
   data?: T;
   error?: unknown;

@@ -146,7 +146,7 @@ PricingTable:
   # replays whichever example sits closest to the schema being rendered, and per-property ones would
   # give both groups one item each — the same item, since `single` and `family` share `Pricing`. A
   # table of one identical pricing per group cannot be laid out, and laying the grid out is what the
-  # mock is for. Figures are membership's AUD defaults: a year costs twelve months less a discount.
+  # mock is for.
   examples:
     - promotion_code: null
       renewal_coupon_code: null

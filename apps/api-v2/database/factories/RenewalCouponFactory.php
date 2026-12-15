@@ -14,8 +14,6 @@ use Illuminate\Support\Str;
 class RenewalCouponFactory extends Factory
 {
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -29,17 +27,11 @@ class RenewalCouponFactory extends Factory
         ];
     }
 
-    /**
-     * Indicate that the coupon has expired.
-     */
     public function expired(): static
     {
         return $this->state(['expires_at' => now()->subDay()]);
     }
 
-    /**
-     * Indicate that the coupon has already been spent.
-     */
     public function redeemed(): static
     {
         return $this->state(['redeemed_at' => now()->subDay()]);

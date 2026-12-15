@@ -6,16 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * Membership's 'plans', keeping its name: a plan is what this side stores, and pricing is
-     * only what the wire calls it. The columns are membership's minus the ones only a checkout
-     * needs — 'stripe_id' and 'description' come back when a checkout endpoint asks for them.
-     *
-     * Five columns membership leaves nullable are NOT NULL here, because the Pricing schema has
-     * no null for any of them — coalescing once on the way in beats doing it on every read.
-     */
     public function up(): void
     {
         Schema::create('plans', function (Blueprint $table) {
@@ -24,8 +14,6 @@ return new class extends Migration
             $table->string('code', 15)
                 ->comment('Identifies this plan to a checkout. Nullable in membership; required on the wire, so NOT NULL here. Opaque — "M3" is a family plan for five students, so neither the letter nor the digit is a fact about it.');
 
-            // Money. Decimal amounts in 'currency', never minor units, because that is how
-            // membership stores them.
             $table->decimal('price', 10, 2)
                 ->comment('What the customer is charged, per billing period when recurring.');
             $table->decimal('price_original', 10, 2)
@@ -37,7 +25,6 @@ return new class extends Migration
                 ->default('usd')
                 ->comment('This plan\'s own currency, lower-case as membership stores it. Upper-cased by PricingResource, because the wire says ISO 4217 alpha-3 upper-case.');
 
-            // Billing.
             $table->boolean('is_recurring')
                 ->comment('Whether price is charged every billing period until cancelled.');
             $table->string('billing_period_interval')
@@ -69,9 +56,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('campaign_plan');

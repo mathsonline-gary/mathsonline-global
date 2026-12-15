@@ -12,11 +12,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 class BrandResource extends JsonResource
 {
     /**
-     * Transform the resource into an array.
-     *
-     * An allow-list: the table carries secrets and internal settings, the Brand schema in
-     * packages/openapi-v2 does not.
-     *
      * @return array<string, mixed>
      */
     public function toArray(Request $request): array
@@ -39,7 +34,6 @@ class BrandResource extends JsonResource
             'social_facebook' => $this->social_facebook,
             'social_instagram' => $this->social_instagram,
 
-            // An unconfigured integration is absent rather than null — see the Brand schema.
             ...($this->stripe_publishable_key === null ? [] : [
                 'stripe' => ['publishable_key' => $this->stripe_publishable_key],
             ]),

@@ -4,18 +4,10 @@ packages:
 
 strictPeerDependencies: false
 
-# Every version is exact: the manifest says what runs, and a version moves only in a PR that moves it.
 savePrefix: ""
-# `pnpm add` of a dependency the catalog already holds writes `catalog:`; others stay per-package.
-# Not `prefer`: in pnpm 11 that adds every new dependency to the catalog, even one package's.
-catalogMode: manual
-# Refuse releases younger than a day: a hijacked or broken release is usually pulled within hours.
 minimumReleaseAge: 1440
 
-# Which dependencies belong here: see "Dependencies" in .claude/CLAUDE.md.
 catalog:
-  # Every storefront uses these and `astro`, so they enter with the first one (see "Dependencies").
-  # Astro's integrations follow Astro's major.
   "@astrojs/check": 0.9.12
   "@astrojs/node": 11.2.0
   "@astrojs/react": 7.1.10

@@ -277,18 +277,14 @@ $RECYCLE.BIN/
 
 # End of https://www.toptal.com/developers/gitignore/api/windows,linux,macos,sublimetext,jetbrains+all,visualstudiocode,nextjs,laravel
 
-# Turborepo
 .turbo
 
-# API contract bundle and generated types
 /packages/openapi-v2/dist
 
 # pnpm keeps its store inside the repo when the project and $HOME are on different filesystems
 .pnpm-store
 
-# Claude Code worktrees (local scratch checkouts)
 .claude/worktrees/
 
-# Astro generated types and build output
 .astro/
 /apps/*/dist

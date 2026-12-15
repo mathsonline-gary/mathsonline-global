@@ -1,5 +1,3 @@
-# This repository serves exactly one API version, so there is a single `apis` entry. `redocly lint`
-# and `redocly bundle` with no positional argument operate on it; `build-docs` needs the name.
 apis:
   main:
     root: ./openapi.yaml
@@ -13,10 +11,5 @@ extends:
   - recommended
 
 rules:
-  # Shared components are added before the endpoints that reference them, while the description is
-  # still being filled in.
-  no-unused-components: off
-  # Internal API, not published under a licence.
   info-license: off
-  # A localhost entry in `servers` is the point: the docs and mock need a local back end target.
   no-server-example.com: off

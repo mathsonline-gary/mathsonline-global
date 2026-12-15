@@ -2,13 +2,6 @@
 
 namespace App\Enums;
 
-/**
- * Who a plan is offered to.
- *
- * The integers are membership's plans.type and must not drift. Standard, Homeschool and Testing
- * are the three showPricing serves; Custom and Deprecated are declared so a stored value always
- * casts, never because this API offers them.
- */
 enum PlanType: int
 {
     case Standard = 1;

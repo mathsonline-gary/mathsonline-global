@@ -1,7 +1,5 @@
-/* Tailwind, shadcn's base tokens and the components' classes; this file adds only the brand. */
 @import "@workspace/ui/globals.css";
 
-/* The flow forms ship no CSS; Tailwind only generates their classes if it scans them. */
 @source "../../../../packages/purchase/src";
 
 @theme {
@@ -11,7 +9,6 @@
   --font-display: var(--font-caveat-brush), cursive;
 }
 
-/* The brand's colours, over the neutral defaults. The site is light only: nothing sets .dark. */
 :root {
   --foreground: var(--color-brand-navy);
   --card-foreground: var(--color-brand-navy);

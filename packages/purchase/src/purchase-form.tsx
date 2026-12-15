@@ -7,22 +7,6 @@ import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
 import type { Brand, PricingTable as Table } from "./types";
 
-/**
- * The new-order form, ported from membership's `orders/create/new.blade.php`:
- * two numbered steps — choose a membership, then enter your details.
- *
- * Shared by the three flows membership serves from that same blade — plain new
- * order, homeschool half-price and AWE. What differs is the sidebar and the
- * plans, never the form.
- *
- * Both steps sit inside the `<form>`, where membership leaves its plan grid
- * outside and posts the choice through a hidden input, because the radio group
- * already is the field.
- *
- * Markup only: no `onSubmit`, no validation, no submission — those land with
- * the flow's logic. The reCAPTCHA widget is real and puts its token in the
- * form; nothing reads it yet.
- */
 export function PurchaseForm({
   brand,
   pricing,

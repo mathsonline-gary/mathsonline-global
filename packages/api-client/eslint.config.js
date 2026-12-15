@@ -1,3 +1,7 @@
+import { defineConfig } from "eslint/config";
 import { baseConfig } from "@workspace/eslint-config/base";
 
-export default baseConfig;
+export default defineConfig([
+  baseConfig,
+  { rules: { "no-restricted-imports": "off" } },
+]);

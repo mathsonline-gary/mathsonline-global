@@ -21,11 +21,8 @@ import {
 import { cn } from "cn";
 
 interface HeaderProps {
-  /** The current page's path, so its link can be marked as the current page. */
   currentPath: string;
-  /** Base URL of this brand's marketing images. */
   imagesUrl: string;
-  /** The learning platform's origin, where the login links go. */
   learningPlatformUrl: string;
 }
 

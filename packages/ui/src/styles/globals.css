@@ -3,7 +3,6 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
-/* Only its own components: each app scans itself, and one brand's build never reads another brand's files. */
 @source "../components";
 
 @theme inline {

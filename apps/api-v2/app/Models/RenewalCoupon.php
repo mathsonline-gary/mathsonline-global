@@ -21,8 +21,6 @@ class RenewalCoupon extends Model
     use HasFactory;
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -34,8 +32,6 @@ class RenewalCoupon extends Model
     }
 
     /**
-     * Get the campaign this coupon prices the table with.
-     *
      * @return BelongsTo<Campaign, $this>
      */
     public function campaign(): BelongsTo
@@ -43,21 +39,11 @@ class RenewalCoupon extends Model
         return $this->belongsTo(Campaign::class);
     }
 
-    /**
-     * Determine whether this coupon can still be spent.
-     */
     public function isRedeemable(): bool
     {
         return $this->expires_at->isFuture() && $this->redeemed_at === null;
     }
 
-    /**
-     * Find the renewal coupon a code names, or null when it does not apply.
-     *
-     * Only this brand's own table is consulted. Membership falls back to syncing the coupon from
-     * the MathsOnline core system; that read-through is not migrated, so a coupon which has never
-     * been synced simply does not apply — which the description permits, every code failing soft.
-     */
     public static function resolve(Brand $brand, ?string $code): ?self
     {
         $coupon = $code === null

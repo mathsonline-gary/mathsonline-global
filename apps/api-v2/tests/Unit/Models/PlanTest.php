@@ -2,8 +2,6 @@
 
 use App\Models\Plan;
 
-// No factory and no TestCase: tests/Pest.php binds those to Feature only, and the accessor under
-// test is arithmetic over three attributes, so it needs neither the container nor a database.
 test('a plan runs for its billing period count plus the free extra count', function (string $interval, int $count, int $extra, int $days) {
     $plan = new Plan([
         'billing_period_interval' => $interval,

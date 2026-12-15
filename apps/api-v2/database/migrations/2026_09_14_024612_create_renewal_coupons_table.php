@@ -6,14 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * Membership's 'renewal_coupons' without 'user_id' and 'external_id'. showPricing looks a
-     * coupon up by brand and code and asks whether it is redeemable, never who owns it: the owner
-     * is enforced at order creation, and the external id exists only for the read-through sync
-     * against the MathsOnline core system. Both return when authentication and that sync do.
-     */
     public function up(): void
     {
         Schema::create('renewal_coupons', function (Blueprint $table) {
@@ -34,9 +26,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('renewal_coupons');

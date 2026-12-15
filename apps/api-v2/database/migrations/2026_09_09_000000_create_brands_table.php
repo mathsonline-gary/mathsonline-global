@@ -6,11 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * Membership splits this across 'brands' and a 1:1 'brand_settings'; here it is one table.
-     */
     public function up(): void
     {
         Schema::create('brands', function (Blueprint $table) {
@@ -53,17 +48,14 @@ return new class extends Migration
                 ->nullable()
                 ->comment('The Instagram URL for the brand. e.g., "https://www.instagram.com/mathsonline"');
 
-            // Nonce code settings
             $table->string('nonce_secret')
                 ->nullable()
                 ->comment('The secret for the nonce code verification.');
 
-            // Purchase settings
             $table->boolean('testing_plans_enabled')
                 ->default(false)
                 ->comment('Whether the testing plans are enabled in the brand. This can be true only when doing testing.');
 
-            // Stripe settings
             $table->string('stripe_publishable_key')
                 ->nullable()
                 ->comment('The publishable key for the linked Stripe account.');
@@ -77,7 +69,6 @@ return new class extends Migration
                 ->nullable()
                 ->comment('Whether the brand is in test mode for Stripe.');
 
-            // PayPal settings
             $table->string('paypal_url')
                 ->nullable()
                 ->comment('The URL for the linked PayPal account.');
@@ -88,12 +79,10 @@ return new class extends Migration
                 ->nullable()
                 ->comment('The URL to send webhook to.');
 
-            // Keap settings
             $table->string('keap_account_key')
                 ->nullable()
                 ->comment('The account key for the linked Keap CRM account.');
 
-            // Google recaptcha settings
             $table->string('google_recaptcha_site_key')
                 ->nullable()
                 ->comment('The site key for the linked Google recaptcha account.');
@@ -101,39 +90,29 @@ return new class extends Migration
                 ->nullable()
                 ->comment('The secret key for the linked Google recaptcha account.');
 
-            // Google Maps settings
             $table->string('google_maps_api_key')
                 ->nullable();
 
-            // Google Tag Manager settings
             $table->string('google_tag_manager_container_id')
                 ->nullable();
 
-            // Google Analytics 4 settings
             $table->string('google_analytics_tag_id')
                 ->nullable();
 
-            // Google Ads settings
             $table->string('google_ads_tag_id')
                 ->nullable();
 
-            // Conversion pixel settings
             $table->string('conversion_pixel_id')
                 ->nullable();
 
-            // Hotjar settings
             $table->string('hotjar_id')
                 ->nullable();
 
-            // Facebook Pixel settings
             $table->string('facebook_pixel_id')
                 ->nullable();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('brands');

@@ -1,13 +1,6 @@
 import { Checkbox } from "@workspace/ui/components/checkbox";
 import { Field, FieldLabel } from "@workspace/ui/components/field";
 
-/**
- * The terms checkbox every flow ends with.
- *
- * Membership links `/termsconditions` relative, because the form is served from
- * the same host as the marketing site. This application is its own host, so the
- * link has to be absolute against the brand's marketing website.
- */
 export function TermsAgreementField({
   marketingWebsite,
 }: {
