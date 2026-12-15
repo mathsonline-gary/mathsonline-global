@@ -81,7 +81,8 @@ test breakage are cross-file. Turborepo restores unaffected packages from cache,
 A commit whose lint, type-check or tests fail is refused. `git commit --no-verify` skips the hook —
 for work-in-progress branch commits, not for a red `main`.
 
-There is no CI workflow yet ([#1](https://github.com/mathsonline-gary/mathsonline-global/issues/1)).
+CI (`.github/workflows/ci.yml`) runs the same gate plus `build` and `format:check` on every pull
+request to `develop` or `main`, scoped with `turbo --affected` to the packages the change touches.
 
 ## Where to look next
 
