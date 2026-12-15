@@ -11,12 +11,6 @@ class GenerateTestingToken extends Command
 
     protected $description = 'Mint a testing token for the pricing endpoint';
 
-    /**
-     * Print a token, in any environment.
-     *
-     * Deliberately unguarded: production is the environment worth minting one for, since a token
-     * is how production's own testing plans are reached.
-     */
     public function handle(): void
     {
         $this->line(TestingToken::generate((int) $this->option('ttl')));

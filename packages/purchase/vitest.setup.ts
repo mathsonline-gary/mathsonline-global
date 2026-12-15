@@ -1,4 +1,3 @@
-// `toBeInTheDocument`, `toHaveAccessibleName` and the rest, registered on vitest's `expect`.
 import "@testing-library/jest-dom/vitest";
 
 import { cleanup } from "@testing-library/react";

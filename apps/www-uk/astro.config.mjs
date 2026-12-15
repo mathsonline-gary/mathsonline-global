@@ -8,12 +8,9 @@ import tailwindcss from "@tailwindcss/vite";
 const DEV_ASSETS_URL =
   "https://maths-dev.s3.ap-southeast-2.amazonaws.com/assets/marketing";
 
-// https://astro.build/config
 export default defineConfig({
   integrations: [react()],
 
-  // 3000 + MOL_UK's brand id (2), so storefronts run side by side (see "Storefronts" in
-  // .claude/CLAUDE.md). `astro dev`, `astro preview` and the built server without PORT use it.
   server: { port: 3002 },
 
   adapter: node({
@@ -22,7 +19,6 @@ export default defineConfig({
 
   env: {
     schema: {
-      // The /api/v2 root, read at runtime so one build serves every environment.
       API_URL: envField.string({
         context: "server",
         access: "secret",

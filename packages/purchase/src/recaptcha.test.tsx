@@ -9,7 +9,6 @@ describe("Recaptcha", () => {
   it("marks up the widget with the brand's site key for Google to find", () => {
     const { container } = render(<Recaptcha siteKey="site-key" />);
 
-    // The class is the whole contract: it is what `enterprise.js` scans for.
     const widget = container.querySelector(".g-recaptcha");
     expect(widget).toHaveAttribute("data-sitekey", "site-key");
   });

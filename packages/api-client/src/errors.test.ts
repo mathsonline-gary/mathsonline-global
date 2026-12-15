@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import { ApiError } from "./errors";
 
-/** A response carrying only what {@link ApiError.from} reads off it. */
 function responseWith(
   status: number,
   statusText = "",

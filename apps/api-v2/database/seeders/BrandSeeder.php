@@ -8,11 +8,6 @@ use Illuminate\Database\Seeder;
 class BrandSeeder extends Seeder
 {
     /**
-     * Settings every seeded brand shares.
-     *
-     * Membership varies none of these across brands, so they are stated once. Every third-party
-     * key and secret is a placeholder — membership commits real-format ones, we do not.
-     *
      * @var array<string, string|bool>
      */
     private const SHARED = [
@@ -25,19 +20,6 @@ class BrandSeeder extends Seeder
         'google_maps_api_key' => 'placeholder-maps-api-key',
     ];
 
-    /**
-     * Seed the 'brands' table with the project's reference data.
-     *
-     * Membership's nine brands less its id 6, which repeats id 1's code MOL_AU — 'brands.code' is
-     * unique here because route binding needs it to be. Only three of the remaining codes are in
-     * BrandCode; the other five are seeded so a brand outside the enum exists to test against.
-     *
-     * Ported from membership's BrandSeeder and BrandSettingSeeder, which split across a 1:1 pair
-     * of tables this schema does not have. Columns membership leaves null for every brand
-     * (analytics, ads, pixels, hotjar) are omitted — the column default is already null.
-     *
-     * The ids are membership's, force-filled because 'id' is deliberately not fillable.
-     */
     public function run(): void
     {
         foreach ($this->brands() as $brand) {
@@ -52,8 +34,6 @@ class BrandSeeder extends Seeder
     }
 
     /**
-     * The placeholder payment configuration of a brand membership has set up to take money.
-     *
      * @return array<string, string>
      */
     private function paymentKeys(string $code, int $id): array
@@ -70,15 +50,6 @@ class BrandSeeder extends Seeder
     }
 
     /**
-     * Membership's brands, in its own ids, with its own copy and contact points.
-     *
-     * 'marketing_website' is the purchase app's market slug. The five brands outside BrandCode
-     * have no front end, so theirs is nominal — membership points each at a local port instead.
-     *
-     * The last element of each row says whether membership configures the brand for payments. It
-     * is positional rather than keyed to keep it out of the column list, and popped off before
-     * the row is written.
-     *
      * @return list<array<string, mixed>>
      */
     private function brands(): array
@@ -99,8 +70,6 @@ class BrandSeeder extends Seeder
                 'tech_emails' => ['tech.1@mathsonline.com.au'],
                 'sales_emails' => ['sales.1.1@mathsonline.com.au', 'sales.1.2@mathsonline.com.au'],
                 'support_phone' => '123-456-7890',
-                // Membership seeds both null for every brand. One brand carries its real public
-                // accounts so a non-null social link is visible in seeded data, not only in a test.
                 'social_facebook' => 'https://www.facebook.com/mathsonline',
                 'social_instagram' => 'https://www.instagram.com/mathsonline',
                 'google_tag_manager_container_id' => 'GTM-AU00000',

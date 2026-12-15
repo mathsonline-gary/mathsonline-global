@@ -13,11 +13,6 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class PlanFactory extends Factory
 {
     /**
-     * Define the model's default state.
-     *
-     * A standard single monthly plan with nothing discounted. Family, annual and installment
-     * variants are one attribute each, so they are set at the call site rather than given a state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -41,17 +36,11 @@ class PlanFactory extends Factory
         ];
     }
 
-    /**
-     * Indicate that the plan is offered to homeschoolers.
-     */
     public function homeschool(): static
     {
         return $this->state(['type' => PlanType::Homeschool]);
     }
 
-    /**
-     * Indicate that the plan exercises a real payment without a real charge.
-     */
     public function testing(): static
     {
         return $this->state(['type' => PlanType::Testing]);

@@ -25,7 +25,6 @@ describe("formatPrice", () => {
   });
 
   it("pins the locale, so the server and the client render the same string", () => {
-    // A grouping separator and a decimal comma would both differ under de-DE. Neither may appear.
     expect(formatPrice(1234.5, "AUD")).toBe("$1,234.50");
   });
 });

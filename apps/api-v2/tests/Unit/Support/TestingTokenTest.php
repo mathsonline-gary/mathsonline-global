@@ -5,13 +5,8 @@ use Illuminate\Encryption\Encrypter;
 use Illuminate\Support\Facades\Crypt;
 use Tests\TestCase;
 
-// A TestCase, but no RefreshDatabase: the encrypter comes from the container, so the application
-// has to boot, and nothing here touches the database. tests/Pest.php binds neither to Unit.
 uses(TestCase::class);
 
-/**
- * Encrypt an arbitrary payload the way a token is encrypted, to forge a shape verification rejects.
- */
 function tokenCarrying(string $payload): string
 {
     return Crypt::encryptString($payload);
@@ -51,6 +46,5 @@ test('anything that is not a token verifies false rather than throwing', functio
 ]);
 
 test('two tokens minted from the same ttl differ', function () {
-    // The encrypter carries a random IV, so a token is never a stable string to recognise or cache.
     expect(TestingToken::generate())->not->toBe(TestingToken::generate());
 });

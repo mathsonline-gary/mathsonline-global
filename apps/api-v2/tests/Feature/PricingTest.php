@@ -8,8 +8,6 @@ use App\Models\RenewalCoupon;
 use App\Support\TestingToken;
 
 /**
- * Create a campaign holding one single-student and one family plan, so it can fill a table.
- *
  * @param  array<string, mixed>  $attributes  applied to both plans
  */
 function campaignWith(Brand $brand, string $code, array $attributes = [], bool $homeschool = false): Campaign
@@ -31,9 +29,6 @@ function defaultCampaign(Brand $brand, array $attributes = [], bool $homeschool 
     return campaignWith($brand, Campaign::DEFAULT_CODE, $attributes, $homeschool);
 }
 
-/**
- * Create a brand whose default campaign fills the table and whose testing plans do too.
- */
 function brandWithTestingPlans(): Brand
 {
     $brand = Brand::factory()->create(['testing_plans_enabled' => true]);
@@ -121,7 +116,6 @@ test('a pricing covering one student is single and one covering more is family',
     $brand = Brand::factory()->create();
     $campaign = Campaign::create(['brand_id' => $brand->id, 'code' => Campaign::DEFAULT_CODE]);
 
-    // M3 is a family pricing: the group comes from student_limit, never from the code.
     $campaign->plans()->attach([
         Plan::factory()->create(['brand_id' => $brand->id, 'code' => 'M3', 'student_limit' => 5])->id,
         Plan::factory()->create(['brand_id' => $brand->id, 'code' => 'M1', 'student_limit' => 1])->id,
@@ -168,7 +162,6 @@ test('the extra billing period count counts toward the render order', function (
     $brand = Brand::factory()->create();
     $campaign = Campaign::create(['brand_id' => $brand->id, 'code' => Campaign::DEFAULT_CODE]);
 
-    // Twelve months plus six free runs longer than a plain twelve, so it renders after it.
     $campaign->plans()->attach([
         Plan::factory()->create(['brand_id' => $brand->id, 'code' => 'Y1_PLUS6', 'billing_period_count' => 12, 'billing_period_extra_count' => 6])->id,
         Plan::factory()->create(['brand_id' => $brand->id, 'code' => 'Y1', 'billing_period_count' => 12])->id,
@@ -200,7 +193,6 @@ test('a pricing with nothing discounted reports a saving of zero', function () {
 
 test('a saving that is not the difference between the prices crosses the wire untouched', function () {
     $brand = Brand::factory()->create();
-    // Membership stores the saving against paying monthly, so it is not price_original - price.
     defaultCampaign($brand, ['price' => 119.00, 'price_original' => 119.00, 'price_saved' => 108.40]);
 
     $this->getJson(pricing($brand))
@@ -310,7 +302,6 @@ test('another brand\'s promotion does not apply', function () {
     defaultCampaign($brand, ['code' => 'FULL']);
     $campaign = campaignWith($other, '50DISC', ['code' => 'HALF']);
 
-    // Never expires, which is what membership's ungrouped OR leaks across brands.
     Promotion::factory()->everlasting()->create([
         'brand_id' => $other->id,
         'campaign_id' => $campaign->id,
@@ -531,7 +522,6 @@ test('a campaign that cannot fill both groups falls back to the default pricing'
     $brand = Brand::factory()->create();
     defaultCampaign($brand, ['code' => 'FULL']);
 
-    // A single-only campaign, as membership's instalment campaigns are for homeschoolers.
     $campaign = Campaign::create(['brand_id' => $brand->id, 'code' => 'SINGLEONLY']);
     $campaign->plans()->attach(
         Plan::factory()->create(['brand_id' => $brand->id, 'code' => 'LONELY', 'student_limit' => 1])->id
@@ -570,7 +560,6 @@ test('a valid testing token serves the brand testing plans', function () {
 });
 
 test('a testing token that does not verify is ignored', function () {
-    // One case at this level: which tokens verify is TestingTokenTest's, this is the fall-through.
     $brand = brandWithTestingPlans();
 
     $this->getJson(pricing($brand).'?testing_token='.urlencode(TestingToken::generate(-1)))

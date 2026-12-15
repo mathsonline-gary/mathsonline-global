@@ -17,17 +17,11 @@ class Campaign extends Model
     /** @use HasFactory<CampaignFactory> */
     use HasFactory;
 
-    /**
-     * The code of the campaign a brand prices with when no promotion or renewal coupon applies.
-     * Membership carries no flag for it; the code is the convention.
-     */
     public const DEFAULT_CODE = 'DEFAULT';
 
     public $timestamps = false;
 
     /**
-     * Get the plans this campaign offers.
-     *
      * @return BelongsToMany<Plan, $this>
      */
     public function plans(): BelongsToMany

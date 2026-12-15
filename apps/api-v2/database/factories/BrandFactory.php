@@ -12,8 +12,6 @@ use Illuminate\Support\Str;
 class BrandFactory extends Factory
 {
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -38,7 +36,6 @@ class BrandFactory extends Factory
             'social_facebook' => 'https://www.facebook.com/'.fake()->userName(),
             'social_instagram' => 'https://www.instagram.com/'.fake()->userName(),
 
-            // Placeholders. Never copy a real key into a factory or a seeder.
             'stripe_publishable_key' => 'pk_test_'.Str::random(24),
             'google_recaptcha_site_key' => 'test-recaptcha-site-key',
             'google_maps_api_key' => 'test-maps-api-key',

@@ -6,12 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * A campaign is membership's only grouping of plans. Ported from membership's 'campaigns'
-     * without 'description' and 'tags', which nothing on this side reads.
-     */
     public function up(): void
     {
         Schema::create('campaigns', function (Blueprint $table) {
@@ -25,9 +19,6 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('campaigns');

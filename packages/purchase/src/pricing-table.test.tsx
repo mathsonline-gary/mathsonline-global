@@ -59,7 +59,6 @@ describe("PricingTable", () => {
               billing_period: { interval: "month", count: 12, extra_count: 0 },
             }),
           ],
-          // A yearly family pricing, so neither caption under test appears twice.
           [
             pricing({
               code: "Y3",
@@ -107,7 +106,7 @@ describe("PricingTable", () => {
     render(<PricingTable pricing={table([pricing()])} />);
 
     expect(screen.queryByText(/^Save/)).not.toBeInTheDocument();
-    expect(screen.getAllByText("$19.97")).toHaveLength(2); // the two groups' prices, no struck original
+    expect(screen.getAllByText("$19.97")).toHaveLength(2);
   });
 
   it("draws each pricing in its own currency, not one the table picked", () => {

@@ -4,10 +4,6 @@ import { ApiError, createApiClient, unwrap } from "./index";
 
 const BASE_URL = "https://www.mathsonline.co/api/v2";
 
-/**
- * A fetch that answers every call with the same response and keeps the requests, which is the only
- * way to see what the middleware did — openapi-fetch hands its `fetch` a built `Request`.
- */
 function stubFetch(body: unknown, init?: ResponseInit) {
   const requests: Request[] = [];
 

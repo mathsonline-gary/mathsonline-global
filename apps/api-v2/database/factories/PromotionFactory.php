@@ -14,8 +14,6 @@ use Illuminate\Support\Str;
 class PromotionFactory extends Factory
 {
     /**
-     * Define the model's default state.
-     *
      * @return array<string, mixed>
      */
     public function definition(): array
@@ -28,17 +26,11 @@ class PromotionFactory extends Factory
         ];
     }
 
-    /**
-     * Indicate that the promotion has expired.
-     */
     public function expired(): static
     {
         return $this->state(['expires_at' => now()->subDay()]);
     }
 
-    /**
-     * Indicate that the promotion never expires.
-     */
     public function everlasting(): static
     {
         return $this->state(['expires_at' => null]);

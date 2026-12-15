@@ -11,18 +11,11 @@ use Illuminate\Database\Seeder;
 class PlanSeeder extends Seeder
 {
     /**
-     * The currency each seeded brand prices in. Membership keeps it on the brand, not the plan.
-     *
      * @var array<int, string>
      */
     private const CURRENCIES = [1 => 'aud', 2 => 'gbp', 4 => 'usd'];
 
     /**
-     * The campaigns of the three seeded brands: membership's id => [brand, code].
-     *
-     * Every campaign membership gives brands 1, 2 and 4 except brand 4's 'ORIGINAL'. The ids are
-     * membership's, so a campaign keeps one identity across both repositories.
-     *
      * @var array<int, array{int, string}>
      */
     private const CAMPAIGNS = [
@@ -50,38 +43,17 @@ class PlanSeeder extends Seeder
     ];
 
     /**
-     * The promotion code that reaches each campaign: campaign code => promotion code.
-     *
-     * A campaign is not reachable by name — showPricing resolves a promotion, so a campaign with
-     * no promotion pointing at it can only be the brand's default.
-     *
      * @var array<string, string>
      */
     private const PROMOTIONS = [
-        // The code the description's own example uses.
         '50DISC' => 'XMAS',
-        // Membership's instalment link, '?tr_id=INST4X3'.
         'INSTALMENT4X3' => 'INST4X3',
-        // The rest reach their campaign under its own name.
         '10DISC' => '10DISC',
         '20DISC' => '20DISC',
         '12PLUS6' => '12PLUS6',
         '12PLUS3' => '12PLUS3',
     ];
 
-    /**
-     * Seed the campaigns, plans and promotions behind showPricing.
-     *
-     * Every row is membership's, id included, so the two databases agree on what a campaign or a
-     * plan is. The only value that differs: 'price_saved' is 0 where membership has NULL, because
-     * the Pricing schema on the wire has no null.
-     *
-     * Stripe price ids are not ported — nothing here takes a payment.
-     *
-     * The XMAS promotions are ours: membership seeds none, and showPricing needs a code to
-     * resolve. No renewal coupons either, since one is issued to one customer for one renewal.
-     * Tests use the factory.
-     */
     public function run(): void
     {
         foreach (self::CAMPAIGNS as $id => [$brandId, $code]) {
@@ -107,7 +79,6 @@ class PlanSeeder extends Seeder
                 'price_saved' => $priceSaved,
                 'currency' => self::CURRENCIES[$brandId],
                 'is_recurring' => $recurring,
-                // Membership sets no other interval on any of these plans.
                 'billing_period_interval' => 'month',
                 'billing_period_count' => $months,
                 'billing_period_extra_count' => $extraMonths,
@@ -123,12 +94,6 @@ class PlanSeeder extends Seeder
     }
 
     /**
-     * Membership's plans for the three seeded brands, in its ids.
-     *
-     * A code is not unique within a brand — membership prices the same plan differently per
-     * campaign under one code, so brand 1 has four rows coded 'M1'. The id identifies a plan; the
-     * campaign it hangs off makes it reachable.
-     *
      * @return array<int, array{int, string, float, float, float, bool, int, int, int, int, PlanType}>
      */
     private function plans(): array
@@ -242,11 +207,6 @@ class PlanSeeder extends Seeder
     }
 
     /**
-     * Which plans each campaign offers — membership's 'campaign_plan', for these campaigns.
-     *
-     * A plan may sit in several campaigns: the monthly plans are the same rows in a brand's
-     * DEFAULT, 12PLUS6 and 12PLUS3 campaigns, because only the annual plans differ between them.
-     *
      * @return array<int, list<int>>
      */
     private function campaignPlans(): array

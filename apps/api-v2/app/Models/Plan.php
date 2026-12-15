@@ -33,8 +33,6 @@ class Plan extends Model
     public $timestamps = false;
 
     /**
-     * Get the attributes that should be cast.
-     *
      * The three money columns cast to float, not decimal:2 — that cast returns a string, and the
      * Pricing schema says `type: number`.
      *
@@ -56,8 +54,6 @@ class Plan extends Model
     }
 
     /**
-     * Get the campaigns that offer this plan.
-     *
      * @return BelongsToMany<Campaign, $this>
      */
     public function campaigns(): BelongsToMany
@@ -66,12 +62,6 @@ class Plan extends Model
     }
 
     /**
-     * Interact with how long one membership runs, in days.
-     *
-     * The count plus the free extra count, because that is the length the customer compares.
-     * Days are a common denominator for ordering two plans against each other, not a claim
-     * about calendars — every row membership has is in months.
-     *
      * @return Attribute<int, never>
      */
     protected function periodInDays(): Attribute

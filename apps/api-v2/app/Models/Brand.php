@@ -53,8 +53,6 @@ class Brand extends Model
     public $timestamps = false;
 
     /**
-     * Get the attributes that should be cast.
-     *
      * @return array<string, string>
      */
     protected function casts(): array
@@ -68,8 +66,6 @@ class Brand extends Model
     }
 
     /**
-     * Get the campaigns this brand prices with.
-     *
      * @return HasMany<Campaign, $this>
      */
     public function campaigns(): HasMany
@@ -78,8 +74,6 @@ class Brand extends Model
     }
 
     /**
-     * Get every plan this brand offers, in any campaign or none.
-     *
      * @return HasMany<Plan, $this>
      */
     public function plans(): HasMany
@@ -88,8 +82,6 @@ class Brand extends Model
     }
 
     /**
-     * Get the promotions advertising this brand's campaigns.
-     *
      * @return HasMany<Promotion, $this>
      */
     public function promotions(): HasMany
@@ -98,8 +90,6 @@ class Brand extends Model
     }
 
     /**
-     * Get the renewal coupons issued against this brand.
-     *
      * @return HasMany<RenewalCoupon, $this>
      */
     public function renewalCoupons(): HasMany
@@ -108,13 +98,7 @@ class Brand extends Model
     }
 
     /**
-     * Verify a nonce code minted for this brand.
-     *
-     * "salt,maxTime,sha1(salt . secret . maxTime)", ported from membership's
-     * OrderService::validateNonceCode. SHA-1 stays because whatever mints these still uses it.
-     * The comparison is timing-safe here, where membership's is a plain `!=`.
-     *
-     * Nothing is consumed: the same code verifies until maxTime passes.
+     * SHA-1 stays because whatever mints these still uses it.
      */
     public function verifyNonceCode(?string $nonceCode): bool
     {

@@ -6,18 +6,12 @@ import { BRAND_CODE } from "../config/brand";
 import { api } from "../lib/api";
 import "../styles/global.css";
 
-/**
- * New order, at membership's own `/purchase` URL (#14 rule 8). `plan_id` preselects a pricing by
- * its code and `tr_id` is membership's name for a promotion code; both come from marketing links
- * already out there, and an unknown one fails soft into the brand's default pricing.
- */
 export const prerender = false;
 
 const params = Astro.url.searchParams;
 const client = api();
 const path = { brandCode: BRAND_CODE } as const;
 
-// Both payloads arrive in a `{ data }` envelope.
 const [{ data: brand }, { data: pricing }] = await Promise.all([
   client.GET("/brands/{brandCode}", { params: { path } }).then(unwrap),
   client
