@@ -5,8 +5,6 @@ import react from "@astrojs/react";
 import node from "@astrojs/node";
 import tailwindcss from "@tailwindcss/vite";
 
-// shortcut: the dev bucket refuses anonymous reads today, so its images do not load; set
-// PUBLIC_ASSETS_URL to a public bucket or CDN before launch.
 const DEV_ASSETS_URL =
   "https://maths-dev.s3.ap-southeast-2.amazonaws.com/assets/marketing";
 
@@ -31,14 +29,12 @@ export default defineConfig({
         url: true,
       }),
       // Inlined at build time (client context) so prerendered pages never load the server secrets.
-      // Where the brand's marketing images live, without a trailing slash.
       PUBLIC_ASSETS_URL: envField.string({
         context: "client",
         access: "public",
         url: true,
         default: DEV_ASSETS_URL,
       }),
-      // The learning platform's origin, for the login links.
       MATHSONLINE_AU_URL: envField.string({
         context: "client",
         access: "public",

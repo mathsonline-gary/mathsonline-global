@@ -9,7 +9,6 @@ import Footer from "@/layouts/Footer.astro";
 import "@/styles/global.css";
 
 interface Props {
-  /** The page's own title; the brand name is appended. Omit on the home page. */
   title?: string;
 }
 
@@ -25,7 +24,6 @@ const learningPlatformUrl = MATHSONLINE_AU_URL.replace(/\/+$/, "");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <!-- Until the content is the UK brand's own: see the content-review issue. -->
     <meta name="robots" content="noindex" />
     <meta
       name="classification"
@@ -60,7 +58,6 @@ const learningPlatformUrl = MATHSONLINE_AU_URL.replace(/\/+$/, "");
       const button = document.getElementById("back-to-top");
 
       if (button) {
-        // Shown once the reader is 85% of the way down the page.
         const update = () => {
           const scrollable =
             document.documentElement.scrollHeight - window.innerHeight;

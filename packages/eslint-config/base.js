@@ -20,9 +20,8 @@ export const baseConfig = defineConfig([
       "no-restricted-syntax": [
         "error",
         {
-          // shortcut: catches a top-level `const x = createApiClient(…)` only, not one wrapped in another call.
           selector:
-            ":matches(Program, ExportNamedDeclaration) > VariableDeclaration > VariableDeclarator > CallExpression.init[callee.name='createApiClient']",
+            "CallExpression[callee.name='createApiClient']:not(:function *)",
           message:
             "Build the client per request inside a function. A module-level client on the server carries one request's credentials into the next.",
         },
