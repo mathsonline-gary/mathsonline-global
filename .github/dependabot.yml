@@ -1,0 +1,43 @@
+version: 2
+
+# A major matches no minor-and-patch group, so it gets its own PR. React is the exception: Dependabot
+# puts an update in the first group it matches, so `react` comes first and its majors move with its
+# types.
+updates:
+  # The pnpm workspace: Dependabot edits the catalog in pnpm-workspace.yaml, not `catalog:` refs.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # pnpm-workspace.yaml's minimumReleaseAge is 1440 minutes: a younger release fails the install.
+    cooldown:
+      default-days: 1
+    groups:
+      react:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: composer
+    directory: /apps/api-v2
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 1
+    groups:
+      composer-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 1
+    groups:
+      github-actions-minor-and-patch:
+        update-types: [minor, patch]
