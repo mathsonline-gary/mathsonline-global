@@ -19,7 +19,7 @@ jobs:
   gate:
     runs-on: ubuntu-latest
 
-    # api-v2's Pest suite refreshes this database; phpunit.xml names it `testing`.
+    # api-v2's tests run here against Postgres, as production does; locally they use in-memory SQLite.
     services:
       pgsql:
         image: postgres:18-alpine
@@ -66,10 +66,14 @@ jobs:
         working-directory: apps/api-v2
         run: |
           composer install --no-interaction --no-progress
-          # In .env, not the job env: turbo's strict env mode drops variables a task does not declare.
-          sed 's/^DB_HOST=.*/DB_HOST=127.0.0.1/' .env.example > .env
+          cp .env.example .env
           php artisan key:generate
 
       - run: pnpm format:check
 
       - run: pnpm turbo run lint check-types test build ${{ github.event_name == 'pull_request' && '--affected' || '' }}
+        env:
+          # phpunit.xml defaults to in-memory SQLite; these override it to test against Postgres.
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_DATABASE: testing

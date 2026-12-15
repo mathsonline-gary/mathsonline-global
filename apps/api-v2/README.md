@@ -20,11 +20,11 @@ composer run dev         # php artisan serve
 
 From the repository root, `pnpm turbo run dev --filter=api-v2` does the same through the task graph.
 
-| Command     | What it does             |
-| ----------- | ------------------------ |
-| `pnpm dev`  | `php artisan serve`      |
-| `pnpm lint` | Pint, check-only         |
-| `pnpm test` | Pest, via `artisan test` |
+| Command     | What it does                                                 |
+| ----------- | ------------------------------------------------------------ |
+| `pnpm dev`  | `php artisan serve`                                          |
+| `pnpm lint` | Pint, check-only                                             |
+| `pnpm test` | Pest, via `artisan test`, on in-memory SQLite (CI: Postgres) |
 
 The `package.json` carries no dependencies. It exists so Turborepo can reach the PHP tooling from
 the root task graph; Composer owns everything this app actually installs.
