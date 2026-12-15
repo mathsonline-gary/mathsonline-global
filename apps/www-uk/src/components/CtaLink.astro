@@ -1,0 +1,24 @@
+---
+import { buttonVariants } from "@workspace/ui/components/button";
+import { cn } from "cn";
+import { ArrowRightIcon } from "lucide-react";
+
+interface Props {
+  href: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  class={cn(
+    buttonVariants({ size: "lg" }),
+    "h-16 gap-3 rounded-sm bg-brand-teal px-10 text-lg font-bold whitespace-normal text-brand-navy hover:bg-brand-teal/80 [&_svg:not([class*='size-'])]:size-6",
+    className,
+  )}
+>
+  <slot />
+  <ArrowRightIcon aria-hidden="true" />
+</a>

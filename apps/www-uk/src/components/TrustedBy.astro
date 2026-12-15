@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+
+import bett from "@/assets/uploads/2025/06/bett.png";
+import bbc from "@/assets/uploads/2025/06/bbc.png";
+import mcdonalds from "@/assets/uploads/2025/04/logo-3.jpg";
+import smartMedia from "@/assets/uploads/2025/04/logo-4.jpg";
+import notreDame from "@/assets/uploads/2025/04/logo-5.jpg";
+import kingsSchool from "@/assets/uploads/2025/04/logo-6.jpg";
+import schoolCrest from "@/assets/uploads/2025/04/logo-8.jpg";
+
+const logos = [
+  { src: bett, alt: "Bett Awards" },
+  { src: bbc, alt: "BBC News" },
+  { src: mcdonalds, alt: "McDonald's" },
+  { src: smartMedia, alt: "Academics' Choice Smart Media award winner" },
+  { src: notreDame, alt: "University of Notre Dame" },
+  { src: kingsSchool, alt: "The King's School" },
+  { src: schoolCrest, alt: "School crest" },
+];
+---
+
+<div class="mx-auto max-w-screen-xl px-4 text-center">
+  <p class="text-xl font-semibold">
+    Trusted by <strong class="text-brand-blue">Families</strong>, Recognised by{" "}
+    <strong class="text-brand-blue">Experts</strong>
+  </p>
+  <ul
+    class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:gap-x-10"
+  >
+    {
+      logos.map((logo) => (
+        <li>
+          <Image
+            src={logo.src}
+            alt={logo.alt}
+            height={96}
+            densities={[1, 2]}
+            class="h-16 w-auto md:h-24"
+          />
+        </li>
+      ))
+    }
+  </ul>
+</div>

@@ -5,13 +5,14 @@ import react from "@astrojs/react";
 import node from "@astrojs/node";
 import tailwindcss from "@tailwindcss/vite";
 
-const DEV_ASSETS_URL =
-  "https://maths-dev.s3.ap-southeast-2.amazonaws.com/assets/marketing";
-
 export default defineConfig({
   integrations: [react()],
 
+  site: "https://www.mathsonline.co.uk",
+
   server: { port: 3002 },
+
+  trailingSlash: "never",
 
   adapter: node({
     mode: "standalone",
@@ -23,13 +24,6 @@ export default defineConfig({
         context: "server",
         access: "secret",
         url: true,
-      }),
-      // Inlined at build time (client context) so prerendered pages never load the server secrets.
-      PUBLIC_ASSETS_URL: envField.string({
-        context: "client",
-        access: "public",
-        url: true,
-        default: DEV_ASSETS_URL,
       }),
       MATHSONLINE_AU_URL: envField.string({
         context: "client",

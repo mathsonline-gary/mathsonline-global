@@ -20,26 +20,19 @@ import {
 } from "@workspace/ui/components/sheet";
 import { cn } from "cn";
 
-interface HeaderProps {
-  currentPath: string;
-  imagesUrl: string;
-  learningPlatformUrl: string;
+export interface HeaderImages {
+  logo: string;
+  primary: string;
+  primaryHover: string;
+  secondary: string;
+  secondaryHover: string;
 }
 
-const audiences = [
-  {
-    href: "/primary",
-    label: "Primary",
-    image: "elem-bg-default2-1.jpg",
-    hoverImage: "elem-bg-hover-2.jpg",
-  },
-  {
-    href: "/secondary",
-    label: "Secondary",
-    image: "senior-bg-default-1.jpg",
-    hoverImage: "senior-bg-hover-1.jpg",
-  },
-];
+interface HeaderProps {
+  currentPath: string;
+  images: HeaderImages;
+  learningPlatformUrl: string;
+}
 
 const pages = [
   { href: "/about", label: "About" },
@@ -63,9 +56,23 @@ const linkStyle = cn(
 
 export default function Header({
   currentPath,
-  imagesUrl,
+  images,
   learningPlatformUrl,
 }: HeaderProps) {
+  const audiences = [
+    {
+      href: "/primary",
+      label: "Primary",
+      image: images.primary,
+      hoverImage: images.primaryHover,
+    },
+    {
+      href: "/secondary",
+      label: "Secondary",
+      image: images.secondary,
+      hoverImage: images.secondaryHover,
+    },
+  ];
   const path = currentPath.replace(/(.)\/$/, "$1");
   const isCurrent = (href: string) => path === href;
 
@@ -73,11 +80,7 @@ export default function Header({
     <header className="sticky top-0 z-40 bg-background shadow">
       <div className="mx-auto flex w-full max-w-screen-2xl items-center justify-between px-4 py-2 lg:py-3">
         <a href="/" aria-label="MathsOnline home">
-          <img
-            src={`${imagesUrl}/logo.png`}
-            alt="MathsOnline"
-            className="h-14 lg:h-18"
-          />
+          <img src={images.logo} alt="MathsOnline" className="h-14 lg:h-18" />
         </a>
 
         <NavigationMenu align="end" className="hidden lg:flex">
@@ -100,8 +103,8 @@ export default function Header({
                           className="block size-36 bg-(image:--image) bg-cover bg-center transition duration-300 group-hover/audience:bg-(image:--hover-image)"
                           style={
                             {
-                              "--image": `url('${imagesUrl}/${audience.image}')`,
-                              "--hover-image": `url('${imagesUrl}/${audience.hoverImage}')`,
+                              "--image": `url('${audience.image}')`,
+                              "--hover-image": `url('${audience.hoverImage}')`,
                             } as CSSProperties
                           }
                         />

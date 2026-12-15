@@ -18,3 +18,21 @@ wp @staging eval-file - --skip-plugins < scripts/wordpress/export.php > .wordpre
 ```
 
 `--skip-plugins` keeps Elementor's PHP 8.3 warnings out of the JSON; the script reads post meta only.
+
+## Baseline and verify
+
+Snapshot a site's demo pages (`/`, `/about`): status, title, description, canonical, robots, H1s,
+visible words and the image files drawn, plus full-page screenshots at 1440, 768 and 390. The
+baseline comes from production; staging stands in only while production is not reachable.
+
+```bash
+pnpm exec playwright install chromium   # once
+node scripts/wordpress/snapshot.mjs https://www.mathsonline.co.uk baseline
+pnpm build && PORT=3002 node dist/server/entry.mjs &   # needs API_URL set; the demo pages never call it
+node scripts/wordpress/snapshot.mjs http://localhost:3002 local
+node scripts/wordpress/verify.mjs baseline local   # writes .wordpress/report.md
+```
+
+Words and images are compared as lists, so the report names what a port dropped or added, not only
+how many. Counts at 390 and 768 run higher on WordPress: its mobile testimonial slider clones its
+slides, and some sections exist twice, once per breakpoint.

@@ -1,7 +1,636 @@
 ---
+import { Image } from "astro:assets";
+import { ArrowRightIcon, XIcon } from "lucide-react";
+
+import CtaBand from "@/components/CtaBand.astro";
+import CtaLink from "@/components/CtaLink.astro";
+import Testimonials from "@/components/Testimonials.astro";
+import TrustedBy from "@/components/TrustedBy.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import heroBackground from "@/assets/uploads/2025/06/math-online-home-s1-hero-bg1-img.jpg";
+import parent from "@/assets/uploads/2026/08/elem-bg-default2-1.jpg";
+import parentHover from "@/assets/uploads/2026/08/elem-bg-hover-2.jpg";
+import teacher from "@/assets/uploads/2026/08/teacher-bg-default.png";
+import teacherHover from "@/assets/uploads/2026/08/teacher-bg-hover.png";
+import quoteIcon from "@/assets/uploads/2023/08/math-online-home-s2-left-Icon-awesome-quote-left.svg";
+import sarah from "@/assets/uploads/2023/09/lady2.jpg";
+import primaryCard from "@/assets/uploads/2025/06/math-online-home-s2-elementary-school-img.jpg";
+import secondaryCard from "@/assets/uploads/2025/06/math-online-home-s2-card-mid-bg-default2.jpg";
+import keyStages from "@/assets/uploads/2025/06/unnamed-1.jpg";
+import struggling from "@/assets/uploads/2025/06/math-online-home-s3-right-img.jpg";
+import supportBackground from "@/assets/uploads/2025/06/math-online-home-s4-hero-bg-img.jpg";
+import questionIcon from "@/assets/uploads/2023/08/math-online-home-s4-circle-question-sign-icon-img.svg";
+import supportArrow from "@/assets/uploads/2023/08/math-online-home-s4-arrow.svg";
+import lessonsBackground from "@/assets/uploads/2025/06/math-online-home-s5-hero-bg-img.jpg";
+import personIcon from "@/assets/uploads/2023/08/math-online-home-s5-person-icon-img.svg";
+import videoIcon from "@/assets/uploads/2023/08/math-online-home-s5-video-icon-img.svg";
+import laptopIcon from "@/assets/uploads/2023/08/math-online-home-s5-laptop-icon-img.svg";
+import peopleIcon from "@/assets/uploads/2023/08/math-online-home-s5-people-icon-img.svg";
+import worksheetIcon from "@/assets/uploads/2023/08/math-online-home-s5-video-worksheet-img.svg";
+import examIcon from "@/assets/uploads/2023/08/math-online-home-s5-video-classroom-exam-img.svg";
+import recordIcon from "@/assets/uploads/2023/08/math-online-home-s5-record-img.svg";
+import rewardIcon from "@/assets/uploads/2023/08/math-online-home-s5-reward-img.svg";
+import lessonsArrow from "@/assets/uploads/2023/08/math-online-home-s5-parrow.svg";
+import trustBackground from "@/assets/uploads/2023/10/math-online-home-s6-hero-bg-img-104.jpg";
+import checkIcon from "@/assets/uploads/2023/09/Math-online-podcast-s4-icon-check.svg";
+import student from "@/assets/uploads/2025/06/math-online-home-s6-center-101-img.png";
+import speedSkills from "@/assets/uploads/2023/08/math-online-home-s9-inner-hero-bg-img.jpg";
+import speedSkillsMobile from "@/assets/uploads/2023/10/math-online-s2-homepage-mobile-s8-hero-103-bg-img.jpg";
+
+const stats = [
+  { value: "33", label: "Years Helping Students Learn" },
+  { value: "291,000", label: "Students Mastering Maths" },
+  { value: "1,453", label: "Video Tutorials" },
+  { value: "18,320", label: "Families Using MathsOnline at Home" },
+  { value: "1,392", label: "Schools Using MathsOnline Globally" },
+];
+
+const trialTypes = [
+  {
+    href: "/trial",
+    label: "My child (I'm a parent)",
+    image: parent,
+    hoverImage: parentHover,
+  },
+  {
+    href: "/for-teachers#cta-1",
+    label: "I'm a teacher or school",
+    image: teacher,
+    hoverImage: teacherHover,
+  },
+];
+
+const worries = [
+  {
+    question: "Does your child’s maths homework or exams often end in tears?",
+    answer:
+      "And you’re unsure how to help them feel capable and grow their confidence…",
+  },
+  {
+    question:
+      "Do you struggle to help your child when they get stuck on a question?",
+    answer: "The methods feel so different from how you learned at school…",
+  },
+  {
+    question: "Is your child keen to charge ahead with their maths?",
+    answer:
+      "And you want to be sure they’re properly challenged outside the classroom…",
+  },
+  {
+    question:
+      "Are you worried your child’s maths results might hold them back later on?",
+    answer: "But they already feel too far behind to catch up…",
+  },
+  {
+    question: "Do you feel like you’re always forcing them to do maths homework?",
+    answer: "You just want it to feel less stressful—and maybe even enjoyable…",
+  },
+  {
+    question:
+      "Have you thought about or invested in tutors in the past at a high cost?",
+    answer:
+      "But without daily support your child wasn’t really able to catch up or see results…",
+  },
+];
+
+const benefits = [
+  {
+    icon: personIcon,
+    text: "Retain information better with clear spoken explanations & videos.",
+  },
+  {
+    icon: videoIcon,
+    text: "Pause, rewind or repeat videos until they really understand.",
+  },
+  {
+    icon: laptopIcon,
+    text: "Stay engaged with short, engaging and to-the-point videos.",
+  },
+  {
+    icon: peopleIcon,
+    text: "Stay focused, free from classroom distractions and other students.",
+  },
+  {
+    icon: worksheetIcon,
+    text: "Improve their understanding with worksheets and adaptive questions.",
+  },
+  {
+    icon: examIcon,
+    text: "Build confidence that carries into the classroom and exams.",
+  },
+  {
+    icon: recordIcon,
+    text: "Record results for easy-to-track progress and growth.",
+  },
+  { icon: rewardIcon, text: "Enjoy learning with fun incentives and rewards." },
+];
+
+const reasonCard =
+  "relative rounded-3xl border-4 border-brand-blue bg-white p-8 pt-12";
 ---
 
-<BaseLayout>
-  <div>Home</div>
+<BaseLayout
+  title="MathsOnline - Welcome"
+  description="Your Online Maths Curriculum"
+>
+  <section class="relative isolate overflow-hidden bg-blue-700 text-white">
+    <Image
+      src={heroBackground}
+      alt=""
+      layout="full-width"
+      priority
+      class="aspect-4/3 w-full object-cover object-[85%_center] md:absolute md:inset-0 md:-z-10 md:aspect-auto md:size-full md:object-right"
+    />
+    <div class="mx-auto max-w-screen-xl px-5 pb-12 md:px-8 md:pt-24 lg:px-36">
+      <div class="max-w-xl lg:max-w-152">
+        <p class="hidden font-display text-3xl text-brand-teal md:block">
+          Build Confidence. Break Limits. Excel in Maths.
+        </p>
+        <h1 class="mt-2 text-4xl leading-none font-bold md:text-[3.5rem]">
+          Helping your child unlock better grades
+        </h1>
+        <p class="mt-6 hidden max-w-xl text-xl md:block">
+          Transform your child’s maths results with expert online tutoring—no
+          more stress, battles, or guesswork. Whether they need to catch up,
+          stay on track, or get ahead, MathsOnline is the flexible, affordable
+          solution they’ll actually want to use.
+        </p>
+        <button
+          type="button"
+          commandfor="trial-type"
+          command="show-modal"
+          class="mt-9 inline-flex h-16 w-full items-center justify-between gap-3 rounded-sm bg-brand-teal px-8 text-lg font-bold text-brand-navy hover:bg-brand-teal/80 md:w-auto md:px-14"
+        >
+          Start Your Free Trial Today
+          <ArrowRightIcon aria-hidden="true" className="size-6" />
+        </button>
+        <p class="mt-6 text-center font-display text-3xl md:text-left">
+          let your kids try MathsOnline for themselves
+        </p>
+      </div>
+      <dl
+        class="mt-14 grid grid-cols-3 gap-y-8 text-center md:grid-cols-5 md:divide-x md:divide-white/30"
+      >
+        {
+          stats.map((stat) => (
+            <div class="flex flex-col-reverse px-2 md:px-4">
+              <dt class="mt-3 text-lg">{stat.label}</dt>
+              <dd class="text-3xl font-bold md:text-4xl">{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <dialog
+    id="trial-type"
+    aria-labelledby="trial-type-title"
+    closedby="any"
+    class="m-auto w-[min(460px,calc(100%-2rem))] rounded-lg p-8 backdrop:bg-black/60"
+  >
+    <form method="dialog" class="absolute top-3 right-3">
+      <button aria-label="Close" class="rounded-sm p-1 hover:bg-muted">
+        <XIcon />
+      </button>
+    </form>
+    <h2 id="trial-type-title" class="text-center text-2xl font-bold">
+      Who is this trial for?
+    </h2>
+    <ul class="mt-6 grid grid-cols-2 gap-4">
+      {
+        trialTypes.map((type) => (
+          <li>
+            <a
+              href={type.href}
+              class="group/type flex flex-col items-center gap-3 text-center text-lg font-semibold hover:text-brand-blue"
+            >
+              <span class="relative block aspect-square w-full">
+                <Image
+                  src={type.image}
+                  alt=""
+                  width={180}
+                  densities={[1, 2]}
+                  class="absolute inset-0 size-full object-cover transition-opacity duration-300 group-hover/type:opacity-0"
+                />
+                <Image
+                  src={type.hoverImage}
+                  alt=""
+                  width={180}
+                  densities={[1, 2]}
+                  class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 group-hover/type:opacity-100"
+                />
+              </span>
+              <h3>{type.label}</h3>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </dialog>
+
+  <section class="py-14 md:py-20">
+    <TrustedBy />
+    <figure
+      class="mx-auto mt-16 flex max-w-4xl gap-8 px-5 md:mt-20 md:px-8 lg:px-0"
+    >
+      <div class="relative hidden shrink-0 md:block">
+        <Image
+          src={sarah}
+          alt=""
+          width={137}
+          densities={[1, 2]}
+          class="size-34 rounded-full object-cover"
+        />
+        <Image
+          src={quoteIcon}
+          alt=""
+          class="absolute -top-1 left-1 h-11 w-auto"
+        />
+      </div>
+      <div>
+        <blockquote class="text-2xl leading-snug">
+          <p>
+            So far, MathsOnline is working miracles. My home-educated daughter,
+            who ‘hates maths’ (despite loving every other subject), is actually
+            enjoying the lessons. We do a little together each day, and so far,
+            she has understood all the concepts introduced and enjoyed the
+            worksheets. If things continue like this, I will be using your
+            service for many years to come.
+          </p>
+        </blockquote>
+        <figcaption class="mt-6 flex items-center gap-4 text-lg">
+          <Image
+            src={sarah}
+            alt=""
+            width={76}
+            densities={[1, 2]}
+            class="size-19 rounded-full object-cover md:hidden"
+          />
+          Sarah Sneddon
+        </figcaption>
+      </div>
+    </figure>
+  </section>
+
+  <section class="bg-sky-100 py-14">
+    <h2
+      class="mx-auto mb-8 max-w-3xl px-4 text-center text-4xl font-bold md:text-5xl"
+    >
+      Real Stories. Real Results. Real Progress.
+    </h2>
+    <Testimonials />
+  </section>
+
+  <section class="px-5 py-16 text-center md:py-20">
+    <h2 class="mx-auto max-w-4xl text-4xl font-bold md:text-5xl">
+      Your Child Can Join 291,537 Students Who Use MathsOnline to Succeed!
+    </h2>
+    <h3 class="mt-8 text-xl font-semibold text-brand-blue">
+      Tailored Support for Primary and Secondary Students
+    </h3>
+    <div class="mx-auto mt-12 grid max-w-4xl gap-10 text-left md:grid-cols-2">
+      {
+        [
+          {
+            title: "Primary",
+            text: "Help your child gain confidence and a solid grasp of maths from the very start.",
+            href: "/primary",
+            image: primaryCard,
+          },
+          {
+            title: "Secondary",
+            text: "Help your child master GCSE maths and keep doors open for future opportunities.",
+            href: "/secondary",
+            image: secondaryCard,
+          },
+        ].map((card) => (
+          <div class="relative isolate flex aspect-[342/360] flex-col p-7 md:p-8">
+            <Image
+              src={card.image}
+              alt=""
+              width={400}
+              densities={[1, 2]}
+              class="absolute inset-0 -z-10 size-full rounded-3xl"
+            />
+            <h3 class="text-4xl font-bold">{card.title}</h3>
+            <p class="mt-8 max-w-[50%] text-lg">{card.text}</p>
+            <CtaLink
+              href={card.href}
+              class="mt-auto w-full after:absolute after:inset-0"
+            >
+              Find Out More
+            </CtaLink>
+          </div>
+        ))
+      }
+    </div>
+    <Image
+      src={keyStages}
+      alt="Primary: Key Stage 1 (Years 1-2) and Key Stage 2 (Years 3-6). Secondary: Key Stage 3 (Years 7-9), Key Stage 4 (Years 10-11) and Key Stage 5, optional (Years 12-13)."
+      width={850}
+      densities={[1, 2]}
+      class="mx-auto mt-12 w-full max-w-212.5"
+    />
+  </section>
+
+  <section
+    class="mx-auto grid max-w-screen-xl items-center gap-10 px-5 pb-20 md:grid-cols-2 md:px-8 lg:px-36"
+  >
+    <div>
+      <h2 class="text-4xl font-bold md:text-5xl">
+        End the Maths Struggles and Help Your Child Start Thriving
+      </h2>
+      <Image
+        src={struggling}
+        alt=""
+        width={600}
+        densities={[1, 2]}
+        class="mt-8 w-full md:hidden"
+      />
+      <div class="mt-8 space-y-7 text-xl">
+        <p>
+          As a parent, there’s nothing worse than seeing your child lose
+          confidence at school, especially in maths. You want to see them
+          learning, achieving, and building skills that will set them up for
+          life.
+        </p>
+        <p>
+          But when they’re falling behind, dreading homework, and feeling lost,
+          it’s hard to know how to help.
+        </p>
+        <p>
+          That’s where MathsOnline comes in. We make maths click with clear,
+          structured lessons that build progress step by step. You’ll see better
+          results and a child who’s proud of how far they’ve come.
+        </p>
+      </div>
+      <CtaLink href="/trial" class="mt-10 w-full md:w-auto">
+        Get Started With a FREE Trial
+      </CtaLink>
+    </div>
+    <Image
+      src={struggling}
+      alt=""
+      width={600}
+      densities={[1, 2]}
+      class="hidden w-full md:block"
+    />
+  </section>
+
+  <section
+    class="relative isolate overflow-hidden bg-brand-navy px-5 py-14 text-white md:py-20"
+  >
+    <Image
+      src={supportBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 hidden size-full object-cover object-bottom md:block"
+    />
+    <div class="mx-auto max-w-6xl text-center">
+      <h2 class="text-3xl font-bold md:text-5xl">
+        Every Child Can Master Maths. They Just Need the Right Support!
+      </h2>
+      <p class="mt-4 text-xl">
+        If your child is struggling with maths, it might feel like this isn’t
+        possible right now.
+      </p>
+      <h3 class="mt-8 text-xl font-semibold text-sky-400">
+        Do any of these sound familiar to you and your child?
+      </h3>
+    </div>
+    <ul
+      class="mx-auto mt-12 grid max-w-6xl gap-8 text-left text-brand-navy md:grid-cols-2 md:gap-x-20"
+    >
+      {
+        worries.map((worry) => (
+          <li class="relative ml-5 rounded-3xl bg-white py-8 pr-8 pl-12 text-lg">
+            <Image
+              src={questionIcon}
+              alt=""
+              class="absolute top-7 -left-5 size-11"
+            />
+            <p class="text-xl font-semibold">{worry.question}</p>
+            <p class="mt-1">{worry.answer}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mx-auto mt-20 max-w-6xl md:pl-[48%]">
+      <div class="space-y-7 text-xl">
+        <p>
+          And most of all, is your child struggling to thrive in their maths
+          classroom—and you want a resource they actually enjoy, to help them
+          catch up or move ahead with confidence?<br /><br />A resource that
+          removes the embarrassment of asking for help, cuts out classroom
+          distractions, and helps them clearly track their progress?
+        </p>
+        <p class="font-bold">
+          If any of the above sound familiar or you’re simply looking for an
+          affordable way to support your child’s maths—MathsOnline can help.
+        </p>
+      </div>
+      <div class="mt-9 flex items-center gap-4">
+        <CtaLink href="/trial" class="w-full md:w-auto md:px-16">
+          Start Your Free Trial Today
+        </CtaLink>
+        <Image
+          src={supportArrow}
+          alt=""
+          class="hidden h-12 w-auto lg:block"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="relative isolate overflow-hidden bg-indigo-50 pt-16 pb-14 md:pt-24"
+  >
+    <Image
+      src={lessonsBackground}
+      alt=""
+      layout="full-width"
+      class="absolute top-0 left-1/2 -z-10 hidden h-auto w-[119%] max-w-none -translate-x-1/2 md:block"
+    />
+    <div
+      class="absolute inset-x-0 top-0 -z-10 h-120 bg-brand-blue md:hidden"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="mx-auto max-w-4xl px-5 text-center text-white">
+      <h2 class="text-4xl font-bold md:text-5xl">
+        Every Lesson Your Child Needs from Key Stage 1 to GCSE
+      </h2>
+      <p class="mt-4 text-xl">
+        Whether your child needs to catch up in maths, stay on track with their
+        year level, or move ahead for more of a challenge, MathsOnline fits
+        their needs. Watch as they grow in confidence, improve their results in
+        and out of the classroom, and build a strong foundation for lifelong
+        maths success.
+      </p>
+    </div>
+    <div
+      class="mx-4 mt-16 rounded-[3rem] bg-white px-5 py-12 md:mx-auto md:mt-24 md:max-w-6xl md:bg-white/90 md:px-8"
+    >
+      <h3 class="text-center text-3xl font-bold">
+        With MathsOnline, Your Child Can…
+      </h3>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          benefits.map((benefit) => (
+            <li class="rounded-xl border border-sky-300 bg-white p-8 text-xl shadow-lg shadow-sky-200">
+              <Image src={benefit.icon} alt="" class="h-13 w-auto" />
+              <p class="mt-6">{benefit.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div
+        class="mt-12 flex flex-col items-center justify-center gap-4 md:flex-row"
+      >
+        <CtaLink href="/trial" class="w-full md:w-auto">
+          I Want to Help My Child Master Maths
+        </CtaLink>
+        <div class="hidden text-center md:block">
+          <Image src={lessonsArrow} alt="" class="h-10 w-auto" />
+          <p class="font-display text-2xl text-brand-blue">
+            find out more about MathsOnline
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative isolate px-5 py-16 md:py-24">
+    <Image
+      src={trustBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <h2
+      class="mx-auto max-w-5xl text-center text-4xl font-bold md:text-5xl"
+    >
+      Why 291,537 Students Trust MathsOnline to Boost Their Maths Results and
+      Confidence
+    </h2>
+    <div
+      class="relative mx-auto mt-12 grid max-w-5xl items-start gap-16 md:grid-cols-2 md:gap-8 lg:gap-x-72"
+    >
+      <div class="grid gap-16 md:gap-8">
+        <div class={reasonCard}>
+          <Image
+            src={checkIcon}
+            alt=""
+            class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
+          />
+          <h3 class="text-xl font-bold">Combining Visual & Audio Teaching</h3>
+          <p class="mt-3 text-lg">
+            When your child can both see and hear a new concept, they learn
+            faster and remember more. That’s why every lesson includes clear
+            spoken explanations alongside simple visuals and animations. This
+            combination keeps them engaged and helps them absorb the material
+            more effectively so the learning really sticks.
+          </p>
+        </div>
+        <div class={reasonCard}>
+          <Image
+            src={checkIcon}
+            alt=""
+            class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
+          />
+          <h3 class="text-xl font-bold">Affordable for All Families</h3>
+          <p class="mt-3 text-lg">
+            With MathsOnline, your child gets the benefits of a private tutor at
+            a fraction of the cost. While some tutors charge up to £80 an hour,
+            your child receives full access to structured lessons and support
+            from MathsOnline for as little as £4 a week.
+          </p>
+        </div>
+      </div>
+      <Image
+        src={student}
+        alt=""
+        width={540}
+        densities={[1, 2]}
+        class="absolute -bottom-24 left-1/2 -z-10 hidden w-135 -translate-x-1/2 lg:block"
+      />
+      <div class="grid gap-16 md:gap-8">
+        <div class={reasonCard}>
+          <Image
+            src={checkIcon}
+            alt=""
+            class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
+          />
+          <h3 class="text-xl font-bold">Easy for Parents to Understand</h3>
+          <p class="mt-3 text-lg">
+            As a parent, you want to know you can step in and help when your
+            child gets stuck. That’s why every lesson is designed with calm,
+            simple language that’s easy to follow. Your child can stay on track,
+            and you can feel confident offering support when they need it.
+          </p>
+        </div>
+        <div class={reasonCard}>
+          <Image
+            src={checkIcon}
+            alt=""
+            class="absolute -top-7 left-1/2 size-14 -translate-x-1/2"
+          />
+          <h3 class="text-xl font-bold">Bite-Sized Lessons to Keep it Simple</h3>
+          <p class="mt-3 text-lg">
+            To avoid information overload, every lesson is kept short and
+            focused on just one concept at a time. This helps your child stay
+            engaged, avoid feeling overwhelmed, and even enjoy learning and
+            practising their new maths skills.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-5 py-16 md:py-24">
+    <div class="relative mx-auto max-w-6xl text-white">
+      <Image
+        src={speedSkills}
+        alt=""
+        width={1150}
+        densities={[1, 2]}
+        class="hidden w-full md:block"
+      />
+      <Image
+        src={speedSkillsMobile}
+        alt=""
+        width={400}
+        densities={[1, 2]}
+        class="absolute inset-0 -z-10 size-full rounded-3xl object-cover object-top md:hidden"
+      />
+      <div
+        class="px-6 pt-[85%] pb-10 md:absolute md:inset-y-0 md:left-[52%] md:flex md:flex-col md:justify-center md:p-0 md:pr-8"
+      >
+        <h2 class="text-4xl leading-tight font-bold lg:text-5xl">
+          Unlock your potential with Speed Skills.
+        </h2>
+        <p class="mt-4 text-xl">
+          Enhance the speed and accuracy of your arithmetic skills.
+        </p>
+        <CtaLink href="/speed-skills" class="mt-8 w-full md:w-fit">
+          Launch Speed Skills
+        </CtaLink>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand>
+    <h2>
+      Now’s the Time to Help Your Child Beat Maths Stress and See Real Progress
+    </h2>
+    <p>
+      Learning and understanding maths takes time. While it’s easy to fall
+      behind, with the right support it’s just as easy to catch up. MathsOnline
+      helps your child build confidence and make real progress, without stress
+      or pressure.
+    </p>
+    <p><strong>Get started today and watch their results and confidence grow.</strong></p>
+    <CtaLink href="/trial" class="mt-10">Get Started With a FREE Trial</CtaLink>
+  </CtaBand>
 </BaseLayout>
