@@ -30,7 +30,7 @@
     "@workspace/eslint-config": "workspace:*",
     "@workspace/typescript-config": "workspace:*",
     "eslint": "catalog:",
-    "jsdom": "31.2.0",
+    "jsdom": "31.3.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "typescript": "catalog:",
