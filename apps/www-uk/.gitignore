@@ -15,3 +15,6 @@ pnpm-debug.log*
 .DS_Store
 
 .idea/
+
+# WordPress migration (#32): export, baseline and screenshots. Never committed.
+.wordpress/
