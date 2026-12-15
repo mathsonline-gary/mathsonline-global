@@ -125,7 +125,7 @@ const timeline = [
   description="Discover the MathOnline method that's been tried, tested, and proven by hundreds of thousands of students worldwide. Join us on a journey that started with one classroom and evolved into a global success story. Get started with a FREE trial today and help your child excel in math without stress or pressure"
 >
   <section
-    class="relative isolate overflow-hidden bg-blue-700 px-5 py-8 text-center text-white md:py-16"
+    class="relative isolate overflow-hidden bg-brand-blue-deep px-5 py-8 text-center text-white md:py-16"
   >
     <Image
       src={heroBackground}
@@ -164,8 +164,8 @@ const timeline = [
     <div class="hidden md:block">
       <TrustedBy />
     </div>
-    <div class="mx-auto max-w-3xl px-5 text-center md:mt-14">
-      <h2 class="text-4xl font-bold md:text-5xl">The Story Behind MathsOnline</h2>
+    <div class="mx-auto max-w-reading px-5 text-center md:mt-14">
+      <h2 class="section-title">The Story Behind MathsOnline</h2>
       <p class="mt-4 text-xl">
         You’ll find MathsOnline (in varying names and forms) in 7 countries,
         1300+ schools and 18,000+ homes across the globe. But our journey
@@ -189,7 +189,7 @@ const timeline = [
                 index % 2 === 0 && "md:order-last",
               )}
             >
-              <h3 class="font-display text-5xl text-brand-blue">
+              <h3 class="text-heading-lg font-extrabold text-brand-blue">
                 {entry.year}
               </h3>
               <p class="mt-4 text-xl">{entry.text}</p>
@@ -227,7 +227,7 @@ const timeline = [
   </section>
 
   <section class="relative isolate px-5 text-center">
-    <h3 class="font-display text-5xl text-brand-blue">Today</h3>
+    <h3 class="text-heading-lg font-extrabold text-brand-blue">Today</h3>
     <h4 class="mt-6 text-2xl font-semibold">Sydney Team</h4>
     <Image
       src={team}
@@ -237,7 +237,7 @@ const timeline = [
       class="mx-auto mt-6 w-full max-w-295 rounded-3xl"
     />
     <div class="relative -mx-5 -mt-24 px-5 pt-34 pb-16 md:-mt-40 md:pt-50">
-      <div class="absolute inset-0 -z-10 bg-[#1964f0]">
+      <div class="absolute inset-0 -z-10 bg-brand-blue">
         <Image
           src={todayBackground}
           alt=""
@@ -258,14 +258,14 @@ const timeline = [
     </div>
   </section>
 
-  <section class="relative isolate bg-indigo-50 py-14 md:py-20">
+  <section class="relative isolate bg-brand-mist py-14 md:py-20">
     <Image
       src={testimonialsBackground}
       alt=""
       layout="full-width"
       class="absolute inset-0 -z-10 size-full object-cover"
     />
-    <h2 class="mb-8 px-5 text-center text-4xl font-bold md:text-5xl">
+    <h2 class="section-title mb-8 px-5 text-center">
       Why Families Love MathsOnline
     </h2>
     <Testimonials />
@@ -275,9 +275,9 @@ const timeline = [
     class="section-container grid items-center gap-10 py-16 md:grid-cols-2"
   >
     <div>
-      <h2 class="text-4xl leading-tight font-bold md:text-5xl">
+      <h2 class="section-title">
         Helping More Students Succeed{" "}
-        <span class="font-display font-normal text-brand-blue">
+        <span class="text-brand-blue">
           And Enjoy Maths Too!
         </span>
       </h2>

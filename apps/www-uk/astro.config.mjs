@@ -37,17 +37,6 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Caveat Brush",
-      cssVariable: "--font-caveat-brush",
-    },
-    {
-      provider: fontProviders.google(),
-      name: "Golos Text",
-      cssVariable: "--font-golos-text",
-      weights: [700, 800],
-    },
-    {
-      provider: fontProviders.google(),
       name: "Open Sans",
       cssVariable: "--font-open-sans",
       weights: [400, 600, 700, 800],

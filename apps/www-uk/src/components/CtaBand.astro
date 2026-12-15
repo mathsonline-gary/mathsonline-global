@@ -5,7 +5,7 @@ import { Image } from "astro:assets";
 import background from "@/assets/uploads/2025/06/math-online-home-s9-hero-bg-img.jpg";
 ---
 
-<section class="relative isolate overflow-hidden bg-blue-700 text-white">
+<section class="relative isolate overflow-hidden bg-brand-blue-deep text-white">
   <Image
     src={background}
     alt=""
@@ -14,7 +14,7 @@ import background from "@/assets/uploads/2025/06/math-online-home-s9-hero-bg-img
   />
   <div class="section-container py-12 md:py-16 lg:py-20">
     <div
-      class="lg:max-w-160 [&_h2]:text-[2rem] [&_h2]:leading-tight [&_h2]:font-bold lg:[&_h2]:text-[2.625rem] [&_p]:mt-6 [&_p]:max-w-sm [&_p]:text-lg lg:[&_p]:max-w-xs"
+      class="lg:max-w-160 [&_h2]:text-heading [&_h2]:font-bold lg:[&_h2]:text-heading-lg [&_p]:mt-6 [&_p]:max-w-sm [&_p]:text-lg lg:[&_p]:max-w-xs"
     >
       <slot />
     </div>
