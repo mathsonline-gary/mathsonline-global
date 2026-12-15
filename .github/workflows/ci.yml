@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+  push:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  # A PR's runs share a group so a new push cancels the old run. Each push to develop or main gets
+  # its own group: a shared one would cancel a waiting run, leaving that commit without a result.
+  group: ${{ github.event_name == 'pull_request' && format('ci-{0}', github.ref) || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+
+    # api-v2's tests run here against Postgres, as production does; locally they use in-memory SQLite.
+    services:
+      pgsql:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: testing
+          POSTGRES_USER: root
+          POSTGRES_PASSWORD: password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Turbo's default base is `main`; diff against the branch the PR actually targets.
+      TURBO_SCM_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || '' }}
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # A shallow clone gives --affected no history, and turbo then silently runs everything.
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+          cache: pnpm
+
+      # The version Sail runs api-v2 under locally.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.5"
+          extensions: pdo_pgsql
+          tools: composer
+          coverage: none
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Prepare api-v2
+        working-directory: apps/api-v2
+        run: |
+          composer install --no-interaction --no-progress
+          cp .env.example .env
+          php artisan key:generate
+
+      - run: pnpm format:check
+
+      - run: pnpm turbo run lint check-types test build ${{ github.event_name == 'pull_request' && '--affected' || '' }}
+        env:
+          # phpunit.xml defaults to in-memory SQLite; these override it to test against Postgres.
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_DATABASE: testing

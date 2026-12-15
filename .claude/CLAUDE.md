@@ -56,7 +56,8 @@ conventions: read it before adding a path or component.
 ## Commands
 
 Run tasks through the task graph from the repository root (`pnpm turbo run …`), scoping with
-`--filter`. The gate is `pnpm turbo run lint check-types test build`; there is no CI yet (#1).
+`--filter`. The gate is `pnpm turbo run lint check-types test build`; CI runs it on every pull
+request to `develop` or `main`, scoped with `--affected`.
 
 Point an app at `pnpm mock` with `API_URL=http://127.0.0.1:4010`, with no `/api/v2` prefix: Prism
 mounts paths at the root.
@@ -66,6 +67,9 @@ in.
 
 `git commit --no-verify` skips the pre-commit gate: for work-in-progress branch commits, never for
 a red `main`.
+
+CI uses no secrets, so pull requests from forks run it. `.github/workflows/**` is a turbo
+`globalDependencies` entry, so a pull request that changes the workflow runs the whole graph.
 
 ## Dependencies
 
