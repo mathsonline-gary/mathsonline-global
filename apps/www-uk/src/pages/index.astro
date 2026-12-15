@@ -8,6 +8,8 @@ import Testimonials from "@/components/Testimonials.astro";
 import TrustedBy from "@/components/TrustedBy.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import heroBackground from "@/assets/uploads/2025/06/math-online-home-s1-hero-bg1-img.jpg";
+import heroTablet from "@/assets/uploads/2023/10/math-online-home-mobile-hero-bg-img-scaled.jpg";
+import heroPhone from "@/assets/uploads/2025/04/mobile-home-image-1.jpg";
 import parent from "@/assets/uploads/2026/08/elem-bg-default2-1.jpg";
 import parentHover from "@/assets/uploads/2026/08/elem-bg-hover-2.jpg";
 import teacher from "@/assets/uploads/2026/08/teacher-bg-default.png";
@@ -138,15 +140,31 @@ const reasonCard =
   title="MathsOnline - Welcome"
   description="Your Online Maths Curriculum"
 >
-  <section class="relative isolate overflow-hidden bg-blue-700 text-white">
+  <section
+    class="relative isolate overflow-hidden bg-[#0126e4] text-white lg:bg-blue-700"
+  >
+    <!-- Production's three backgrounds: hidden ones are lazy, so each width fetches only its own. -->
+    <Image
+      src={heroPhone}
+      alt=""
+      width={512}
+      densities={[1, 2]}
+      loading="eager"
+      class="absolute top-0 left-1/2 -z-10 w-128 max-w-none -translate-x-1/2 md:hidden"
+    />
+    <Image
+      src={heroTablet}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 hidden size-full object-cover object-left md:block lg:hidden"
+    />
     <Image
       src={heroBackground}
       alt=""
       layout="full-width"
-      priority
-      class="aspect-4/3 w-full object-cover object-[85%_center] md:hidden lg:absolute lg:inset-0 lg:-z-10 lg:block lg:aspect-auto lg:size-full lg:object-right"
+      class="absolute inset-0 -z-10 hidden size-full object-cover object-right lg:block"
     />
-    <div class="section-container pb-12 md:pt-16 lg:pt-24">
+    <div class="section-container pt-55 pb-12 md:pt-16 lg:pt-24">
       <div class="max-w-xl lg:max-w-152">
         <p class="hidden font-display text-3xl text-brand-teal md:block">
           Build Confidence. Break Limits. Excel in Maths.
