@@ -30,9 +30,10 @@ export function Purchase() {
     ]).then(
       ([brand, pricing]) =>
         setProps({
-          brand: brand.data,
           pricing: pricing.data,
           preselectedPricingCode: params.get("plan_id") ?? undefined,
+          termsUrl: new URL("/terms-and-conditions", import.meta.env.SITE).href,
+          recaptchaSiteKey: brand.data.google?.recaptcha_site_key ?? null,
         }),
       (error: unknown) => {
         console.error(error);

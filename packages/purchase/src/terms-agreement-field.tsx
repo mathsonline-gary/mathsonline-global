@@ -1,18 +1,14 @@
 import { Checkbox } from "@workspace/ui/components/checkbox";
 import { Field, FieldLabel } from "@workspace/ui/components/field";
 
-export function TermsAgreementField({
-  marketingWebsite,
-}: {
-  marketingWebsite: string;
-}) {
+export function TermsAgreementField({ termsUrl }: { termsUrl: string }) {
   return (
     <Field orientation="horizontal" className="py-4">
       <Checkbox id="agreement" name="agreement" />
       <FieldLabel htmlFor="agreement" className="font-normal">
         I have read and agree to the{" "}
         <a
-          href={`${marketingWebsite}/termsconditions`}
+          href={termsUrl}
           target="_blank"
           rel="noreferrer"
           className="text-primary underline underline-offset-4"

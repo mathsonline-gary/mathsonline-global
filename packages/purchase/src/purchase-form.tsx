@@ -5,16 +5,18 @@ import { TermsAgreementField } from "./terms-agreement-field";
 import { Button } from "@workspace/ui/components/button";
 import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field";
 import { Input } from "@workspace/ui/components/input";
-import type { Brand, PricingTable as Table } from "./types";
+import type { PricingTable as Table } from "./types";
 
 export function PurchaseForm({
-  brand,
   pricing,
   preselectedPricingCode,
+  termsUrl,
+  recaptchaSiteKey,
 }: {
-  brand: Brand;
   pricing: Table;
   preselectedPricingCode?: string;
+  termsUrl: string;
+  recaptchaSiteKey: string | null;
 }) {
   return (
     <form className="space-y-4">
@@ -75,9 +77,9 @@ export function PurchaseForm({
         </FieldGroup>
       </section>
 
-      <TermsAgreementField marketingWebsite={brand.marketing_website} />
+      <TermsAgreementField termsUrl={termsUrl} />
 
-      <Recaptcha siteKey={brand.google?.recaptcha_site_key ?? null} />
+      <Recaptcha siteKey={recaptchaSiteKey} />
 
       <Button type="submit" size="lg" className="w-full px-8">
         Register
