@@ -21,7 +21,7 @@ wp @staging eval-file - --skip-plugins < scripts/wordpress/export.php > .wordpre
 
 ## Baseline and verify
 
-Snapshot a site's demo pages (`/`, `/about`): status, title, description, canonical, robots, H1s,
+Snapshot a site's pages (`/` and `/about` unless a comma-separated list of paths follows the name): status, title, description, canonical, robots, H1s,
 visible words and the image files drawn, plus full-page screenshots at 1440, 768 and 390. The
 baseline comes from production; staging stands in only while production is not reachable.
 
@@ -31,6 +31,15 @@ node scripts/wordpress/snapshot.mjs https://www.mathsonline.co baseline
 pnpm build && PORT=3002 node dist/server/entry.mjs &   # needs API_URL set; the demo pages never call it
 node scripts/wordpress/snapshot.mjs http://localhost:3002 local
 node scripts/wordpress/verify.mjs baseline local   # writes .wordpress/report.md
+```
+
+For other pages, pass the WordPress paths to both snapshots; this app's 301s from the WordPress
+slugs to its own routes keep the two snapshots' keys the same:
+
+```bash
+node scripts/wordpress/snapshot.mjs https://www.mathsonline.co baseline-rest /faq,/contact
+node scripts/wordpress/snapshot.mjs http://localhost:3002 local-rest /faq,/contact
+node scripts/wordpress/verify.mjs baseline-rest local-rest
 ```
 
 Words and images are compared as lists, so the report names what a port dropped or added, not only

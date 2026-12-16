@@ -1,12 +1,15 @@
-// Snapshot the demo pages of a site: SEO fields, H1s, word and image counts, and full-page
-// screenshots at each width. Run against production for the baseline, and against this app to
-// verify it: node scripts/wordpress/snapshot.mjs <base URL> <name>, written to .wordpress/<name>/.
+// Snapshot pages of a site: SEO fields, H1s, word and image counts, and full-page screenshots at
+// each width. Run against production for the baseline, and against this app to verify it:
+// node scripts/wordpress/snapshot.mjs <base URL> <name> [/path,/path], written to .wordpress/<name>/.
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
-const [base = "https://www.mathsonline.co", name = "baseline"] =
-  process.argv.slice(2);
-const paths = ["/", "/about"];
+const [
+  base = "https://www.mathsonline.co",
+  name = "baseline",
+  pathList = "/,/about",
+] = process.argv.slice(2);
+const paths = pathList.split(",");
 const widths = [1440, 768, 390];
 const outDir = new URL(`../../.wordpress/${name}/`, import.meta.url);
 
