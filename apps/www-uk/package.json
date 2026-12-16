@@ -12,7 +12,6 @@
     "check-types": "astro check"
   },
   "dependencies": {
-    "@astrojs/node": "catalog:",
     "@astrojs/react": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",

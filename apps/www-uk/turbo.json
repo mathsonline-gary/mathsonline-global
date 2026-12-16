@@ -3,10 +3,10 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "env": ["MATHSONLINE_AU_URL"]
+      "env": ["API_URL", "MATHSONLINE_AU_URL"]
     },
     "dev": {
-      "env": ["MATHSONLINE_AU_URL"]
+      "env": ["API_URL", "MATHSONLINE_AU_URL"]
     }
   }
 }

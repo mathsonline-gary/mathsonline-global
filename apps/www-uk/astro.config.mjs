@@ -2,7 +2,6 @@
 import { defineConfig, envField, fontProviders } from "astro/config";
 
 import react from "@astrojs/react";
-import node from "@astrojs/node";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
@@ -23,15 +22,11 @@ export default defineConfig({
     "/privacypolicy": "/privacy-policy",
   },
 
-  adapter: node({
-    mode: "standalone",
-  }),
-
   env: {
     schema: {
       API_URL: envField.string({
-        context: "server",
-        access: "secret",
+        context: "client",
+        access: "public",
         url: true,
       }),
       MATHSONLINE_AU_URL: envField.string({
