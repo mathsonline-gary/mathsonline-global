@@ -1,0 +1,112 @@
+---
+// A link-in-bio page for social profiles: no site header or footer, as on WordPress.
+import { Image } from "astro:assets";
+
+import CtaLink from "@/components/CtaLink.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import background from "@/assets/images/math-online-links-s1-hero-bg-img.jpg";
+import logo from "@/assets/images/math-online-links-s1logo-1-removebg-preview.svg";
+import footerLogo from "@/assets/images/math-online-footer-s1-mathonlinelogo.jpg";
+
+const links = [
+  { href: "/", label: "MathOnline Website" },
+  { href: "/trial", label: "Get Started With a FREE Trial" },
+  {
+    href: "https://ctcmath.com/games/speed_skills",
+    label: "Play Speed Skills For FREE",
+  },
+  { href: "/blog", label: "Latest Blog Posts" },
+  { href: "/testimonials", label: "Happy Customer Praises" },
+];
+---
+
+<BaseLayout title="Links - MathsOnline" bare>
+  <section
+    class="relative isolate overflow-hidden bg-brand-blue-deep py-8 lg:min-h-[57.5rem] lg:py-26"
+  >
+    <Image
+      src={background}
+      alt=""
+      layout="full-width"
+      priority
+      class="absolute inset-0 -z-10 hidden size-full object-cover object-right lg:block"
+    />
+    <div class="section-container">
+      <div class="lg:max-w-110">
+        <a href="/" class="block w-fit">
+          <Image src={logo} alt="MathOnline home" class="h-20 w-auto" />
+        </a>
+        <ul class="mt-10 grid gap-5">
+          {
+            links.map((link) => (
+              <li>
+                <CtaLink href={link.href} class="min-h-16 w-full">
+                  {link.label}
+                </CtaLink>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="mt-9 flex justify-center gap-3 text-white">
+          <li>
+            <a
+              href="https://www.facebook.com/MathOnlineOffical/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Facebook"
+              class="flex size-12 items-center justify-center rounded-md bg-brand-blue hover:bg-brand-blue/80"
+            >
+              <svg viewBox="0 0 24 24" class="size-5" fill="currentColor">
+                <path
+                  d="M9.5 8H7v3.5h2.5V22h4V11.5h3l.5-3.5h-3.5V6c0-1 .3-1.6 1.7-1.6H17V1.2A24 24 0 0 0 14.5 1C11.6 1 9.5 2.8 9.5 6.1z"
+                ></path>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.instagram.com/MathOnlineOffical/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+              class="flex size-12 items-center justify-center rounded-md bg-brand-blue hover:bg-brand-blue/80"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                class="size-5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer
+    class="section-container flex flex-col items-center gap-6 py-8 text-center lg:flex-row lg:justify-between lg:py-3"
+  >
+    <a href="/">
+      <Image
+        src={footerLogo}
+        alt="MathOnline home"
+        height={64}
+        densities={[1, 2]}
+        class="h-16 w-auto"
+      />
+    </a>
+    <p>
+      © {new Date().getFullYear()} MathOnline. All Rights Reserved. |{" "}
+      <a href="/terms-and-conditions" class="hover:underline"
+        >Terms & Conditions</a
+      >{" "}
+      | <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
+    </p>
+  </footer>
+</BaseLayout>

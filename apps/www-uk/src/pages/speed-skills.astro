@@ -1,0 +1,25 @@
+---
+import NeverTooLateCta from "@/components/NeverTooLateCta.astro";
+import PageHero from "@/components/PageHero.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import heroBackground from "@/assets/images/mathonline-testimonials-s1-hero-bg-img.jpg";
+---
+
+<BaseLayout
+  title="MathsOnline - Testimonials"
+  description="Your Online Maths Curriculum"
+>
+  <PageHero image={heroBackground}>
+    <h1>Speed Skills</h1>
+  </PageHero>
+
+  <section class="section-container py-12 md:py-16">
+    <iframe
+      src="https://www.mathsonline.com.au/games/speedskills-content.html"
+      title="Speed Skills game"
+      loading="lazy"
+      class="mx-auto aspect-7/5 w-full max-w-175"></iframe>
+  </section>
+
+  <NeverTooLateCta href="/trial" />
+</BaseLayout>

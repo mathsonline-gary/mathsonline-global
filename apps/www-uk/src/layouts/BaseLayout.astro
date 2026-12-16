@@ -17,9 +17,11 @@ interface Props {
   /** The whole document title, as WordPress (Yoast) set it. */
   title?: string;
   description?: string;
+  /** Leave out the site header and footer, for a page that stands alone (/links). */
+  bare?: boolean;
 }
 
-const { title = "MathsOnline", description } = Astro.props;
+const { title = "MathsOnline", description, bare = false } = Astro.props;
 
 const learningPlatformUrl = MATHSONLINE_AU_URL.replace(/\/+$/, "");
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -57,16 +59,20 @@ const headerImages = Object.fromEntries(
     <link rel="canonical" href={canonical} />
   </head>
   <body>
-    <Header
-      client:load
-      currentPath={Astro.url.pathname}
-      images={headerImages}
-      learningPlatformUrl={learningPlatformUrl}
-    />
+    {
+      !bare && (
+        <Header
+          client:load
+          currentPath={Astro.url.pathname}
+          images={headerImages}
+          learningPlatformUrl={learningPlatformUrl}
+        />
+      )
+    }
     <main>
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
 
     <Button
       id="back-to-top"
