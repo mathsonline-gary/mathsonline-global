@@ -3,10 +3,10 @@
   "extends": ["//"],
   "tasks": {
     "build": {
-      "env": ["API_URL", "MATHSONLINE_AU_URL"]
+      "env": ["API_URL", "MATHSONLINE_AU_URL", "RECAPTCHA_SITE_KEY"]
     },
     "dev": {
-      "env": ["API_URL", "MATHSONLINE_AU_URL"]
+      "env": ["API_URL", "MATHSONLINE_AU_URL", "RECAPTCHA_SITE_KEY"]
     }
   }
 }

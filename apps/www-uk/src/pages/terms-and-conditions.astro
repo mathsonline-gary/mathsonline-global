@@ -3,6 +3,7 @@ import LegalText from "@/components/LegalText.astro";
 import PageHero from "@/components/PageHero.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import heroBackground from "@/assets/images/math-online-faqs-s1-hero-bg-img.jpg";
+import { INFO_EMAIL } from "@/config/brand";
 ---
 
 <BaseLayout title="MathsOnline" description="Your Online Maths Curriculum">
@@ -24,7 +25,7 @@ import heroBackground from "@/assets/images/math-online-faqs-s1-hero-bg-img.jpg"
         <tr><td>Our full name:</td><td><strong>Mathematics.com.au Pty
           Ltd</strong></td></tr>
         <tr><td>Email:</td><td><a
-          href="mailto:info@mathsonline.co"><strong>info@mathsonline.co</strong></a></td></tr>
+          href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a></td></tr>
         <tr><td>ABN:</td><td><strong>23 102 420 600</strong></td></tr>
       </tbody>
     </table>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { unwrap } from "@workspace/api-client";
 import { PurchaseForm } from "@workspace/purchase";
+import { RECAPTCHA_SITE_KEY } from "astro:env/client";
 
 import { BRAND_CODE } from "../config/brand";
 import { api } from "../lib/api";
@@ -14,32 +15,30 @@ export function Purchase() {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const client = api();
-    const path = { brandCode: BRAND_CODE } as const;
 
-    Promise.all([
-      client.GET("/brands/{brandCode}", { params: { path } }).then(unwrap),
-      client
-        .GET("/brands/{brandCode}/pricing", {
-          params: {
-            path,
-            query: { promotion_code: params.get("tr_id") ?? undefined },
-          },
-        })
-        .then(unwrap),
-    ]).then(
-      ([brand, pricing]) =>
-        setProps({
-          pricing: pricing.data,
-          preselectedPricingCode: params.get("plan_id") ?? undefined,
-          termsUrl: new URL("/terms-and-conditions", import.meta.env.SITE).href,
-          recaptchaSiteKey: brand.data.google?.recaptcha_site_key ?? null,
-        }),
-      (error: unknown) => {
-        console.error(error);
-        setFailed(true);
-      },
-    );
+    // Brand settings rarely change, so they come from config, not GET /brands/{brandCode}.
+    api()
+      .GET("/brands/{brandCode}/pricing", {
+        params: {
+          path: { brandCode: BRAND_CODE },
+          query: { promotion_code: params.get("tr_id") ?? undefined },
+        },
+      })
+      .then(unwrap)
+      .then(
+        (pricing) =>
+          setProps({
+            pricing: pricing.data,
+            preselectedPricingCode: params.get("plan_id") ?? undefined,
+            termsUrl: new URL("/terms-and-conditions", import.meta.env.SITE)
+              .href,
+            recaptchaSiteKey: RECAPTCHA_SITE_KEY ?? null,
+          }),
+        (error: unknown) => {
+          console.error(error);
+          setFailed(true);
+        },
+      );
   }, []);
 
   if (failed) {

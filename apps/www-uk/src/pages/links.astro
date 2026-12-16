@@ -6,6 +6,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import background from "@/assets/images/math-online-links-s1-hero-bg-img.jpg";
 import logo from "@/assets/images/math-online-links-s1logo-1-removebg-preview.svg";
 import footerLogo from "@/assets/images/math-online-footer-s1-mathonlinelogo.jpg";
+import { SOCIAL_FACEBOOK, SOCIAL_INSTAGRAM } from "@/config/brand";
 
 const links = [
   { href: "/", label: "MathOnline Website" },
@@ -49,7 +50,7 @@ const links = [
         <ul class="mt-9 flex justify-center gap-3 text-white">
           <li>
             <a
-              href="https://www.facebook.com/MathOnlineOffical/"
+              href={SOCIAL_FACEBOOK}
               target="_blank"
               rel="noopener"
               aria-label="Facebook"
@@ -64,7 +65,7 @@ const links = [
           </li>
           <li>
             <a
-              href="https://www.instagram.com/MathOnlineOffical/"
+              href={SOCIAL_INSTAGRAM}
               target="_blank"
               rel="noopener"
               aria-label="Instagram"

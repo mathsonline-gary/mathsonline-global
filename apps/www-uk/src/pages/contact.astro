@@ -10,6 +10,7 @@ import trialBackground from "@/assets/images/math-online-home-s5-hero-bg-img.jpg
 import accessBackground from "@/assets/images/math-online-thank-you-for-contact-us-s3-hero-bg-img.jpg";
 import checkIcon from "@/assets/images/math-online-thank-you-for-contact-us-s3-arrow-icon-img.svg";
 import testimonialsBackground from "@/assets/images/math-online-thank-you-for-contact-us-s4-hero-bg-img.jpg";
+import { INFO_EMAIL, SUPPORT_PHONE } from "@/config/brand";
 
 const access = [
   "1400+ video tutorials and on-demand maths lessons",
@@ -50,11 +51,11 @@ const access = [
         class="mx-auto mt-6 w-fit rounded-xl bg-brand-teal px-6 py-4 text-left text-lg text-brand-navy md:mt-8 md:text-xl"
       >
         Email us at{" "}
-        <a href="mailto:info@mathsonline.co" class="font-bold underline"
-          >info@mathsonline.co</a
+        <a href={`mailto:${INFO_EMAIL}`} class="font-bold underline"
+          >{INFO_EMAIL}</a
         >{" "}
         or call us at{" "}
-        <a href="tel:08085310526" class="font-bold underline">0808-531-0526</a>
+        <a href={`tel:${SUPPORT_PHONE.replace(/\D/g, "")}`} class="font-bold underline">{SUPPORT_PHONE}</a>
       </p>
     </div>
   </section>
