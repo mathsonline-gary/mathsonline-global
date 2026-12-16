@@ -1,19 +1,15 @@
 ---
 import { Image } from "astro:assets";
-import { XIcon } from "lucide-react";
 
 import CtaBand from "@/components/CtaBand.astro";
 import CtaLink from "@/components/CtaLink.astro";
 import Testimonials from "@/components/Testimonials.astro";
+import TrialTypeDialog from "@/components/TrialTypeDialog.astro";
 import TrustedBy from "@/components/TrustedBy.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import heroBackground from "@/assets/images/math-online-home-s1-hero-bg1-img.jpg";
 import heroTablet from "@/assets/images/math-online-home-mobile-hero-bg-img-scaled.jpg";
 import heroPhone from "@/assets/images/mobile-home-image-1.jpg";
-import parent from "@/assets/images/elem-bg-default2-1.jpg";
-import parentHover from "@/assets/images/elem-bg-hover-2.jpg";
-import teacher from "@/assets/images/teacher-bg-default.png";
-import teacherHover from "@/assets/images/teacher-bg-hover.png";
 import quoteIcon from "@/assets/images/math-online-home-s2-left-Icon-awesome-quote-left.svg";
 import sarah from "@/assets/images/lady2.jpg";
 import primaryCard from "@/assets/images/math-online-home-s2-elementary-school-img.jpg";
@@ -51,21 +47,6 @@ const stats = [
       href: "/for-teachers",
       label: "See how MathsOnline works in the classroom",
     },
-  },
-];
-
-const trialTypes = [
-  {
-    href: "/trial",
-    label: "My child (I'm a parent)",
-    image: parent,
-    hoverImage: parentHover,
-  },
-  {
-    href: "/for-teachers#cta-1",
-    label: "I'm a teacher or school",
-    image: teacher,
-    hoverImage: teacherHover,
   },
 ];
 
@@ -220,51 +201,7 @@ const reasonCard =
     </div>
   </section>
 
-  <dialog
-    id="trial-type"
-    aria-labelledby="trial-type-title"
-    closedby="any"
-    class="m-auto w-[min(460px,calc(100%-2rem))] rounded-lg p-6 backdrop:bg-black/60 md:p-8"
-  >
-    <form method="dialog" class="absolute top-3 right-3">
-      <button aria-label="Close" class="rounded-sm p-1 hover:bg-muted">
-        <XIcon />
-      </button>
-    </form>
-    <h2 id="trial-type-title" class="text-center text-2xl font-bold">
-      Who is this trial for?
-    </h2>
-    <ul class="mt-6 grid grid-cols-2 gap-4">
-      {
-        trialTypes.map((type) => (
-          <li>
-            <a
-              href={type.href}
-              class="group/type flex flex-col items-center gap-3 text-center font-semibold hover:text-brand-blue md:text-lg"
-            >
-              <span class="relative block aspect-square w-full">
-                <Image
-                  src={type.image}
-                  alt=""
-                  width={180}
-                  densities={[1, 2]}
-                  class="absolute inset-0 size-full object-cover transition-opacity duration-300 group-hover/type:opacity-0"
-                />
-                <Image
-                  src={type.hoverImage}
-                  alt=""
-                  width={180}
-                  densities={[1, 2]}
-                  class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 group-hover/type:opacity-100"
-                />
-              </span>
-              <h3>{type.label}</h3>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </dialog>
+  <TrialTypeDialog />
 
   <section class="py-12 md:py-20">
     <TrustedBy />
