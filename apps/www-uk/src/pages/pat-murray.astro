@@ -1,0 +1,325 @@
+---
+import { Image } from "astro:assets";
+
+import CtaLink from "@/components/CtaLink.astro";
+import Testimonials from "@/components/Testimonials.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import heroBackground from "@/assets/images/Math-online-about-pat-s1-hero-bg-img.jpg";
+import heroMobile from "@/assets/images/mobile-pat-image.jpg";
+import family from "@/assets/images/math-online-home-s2-left-101-img.svg";
+import quoteIcon from "@/assets/images/math-online-home-s2-left-Icon-awesome-quote-left.svg";
+import classroom from "@/assets/images/Math-online-about-pat-s3-left-img.jpg";
+import approachBackground from "@/assets/images/Math-online-about-pat-s4-hero-bg-img.jpg";
+import patPortrait from "@/assets/images/Math-online-about-pat-s4-right-img.png";
+import testimonialsBackground from "@/assets/images/math-online-thank-you-for-contact-us-s4-hero-bg-img.jpg";
+import differentBackground from "@/assets/images/Math-online-about-pat-s6-hero-bg-img.jpg";
+import patStanding from "@/assets/images/Math-online-about-pat-s6-right-img.jpg";
+import ctaBackground from "@/assets/images/Math-online-about-pat-s7-hero-bg-img.jpg";
+
+const stats = [
+  { value: "33", label: "Years Experience Teaching Math Globally" },
+  { value: "1,400", label: "Video Tutorials Created for Students" },
+  { value: "290,000", label: "Students Supported Through MathOnline" },
+  { value: "10", label: "Kids of His Own to Try, Test & Prove his Approach" },
+];
+
+const quoteCard =
+  "rounded-3xl bg-brand-mist p-7 text-center italic md:p-8 md:text-xl [&_h3]:mt-4 [&_h3]:text-heading-sm [&_h3]:text-brand-blue [&_h3]:not-italic";
+---
+
+<BaseLayout
+  title="MathsOnline"
+  description="CTCMath is an online math curriculum that offers comprehensive tutorials for K-12 students, providing interactive lessons, adaptive questions, diagnostic tests, and tailored solutions to help students master mathematics."
+>
+  <section class="relative isolate overflow-hidden bg-brand-blue-deep text-white">
+    <Image
+      src={heroMobile}
+      alt="Pat Murray"
+      width={667}
+      priority
+      class="w-full lg:hidden"
+    />
+    <Image
+      src={heroBackground}
+      alt=""
+      layout="full-width"
+      priority
+      class="absolute inset-0 -z-10 hidden size-full object-cover lg:block"
+    />
+    <div class="section-container py-10 lg:pt-20 lg:pb-8">
+      <div class="text-center lg:ml-[44%] lg:text-left">
+        <h1 class="font-bold text-heading-lg text-brand-teal md:text-hero">
+          Meet Pat Murray
+        </h1>
+        <p class="mt-2 text-xl md:text-2xl">
+          Expert Math Teacher, Father of 10, and Award-Winning Founder of
+          MathOnline
+        </p>
+      </div>
+      <dl
+        class="mt-10 grid grid-cols-2 gap-y-8 text-center md:grid-cols-4 md:divide-x md:divide-white/30 lg:text-left"
+      >
+        {
+          stats.map((stat) => (
+            <div class="flex flex-col px-4">
+              <dt class="order-2 mt-2 leading-tight">{stat.label}</dt>
+              <dd class="order-1 text-4xl font-bold lg:text-heading-lg">
+                {stat.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section-container py-12 md:py-16">
+    <figure
+      class="mx-auto grid max-w-4xl items-center gap-6 text-center md:grid-cols-[auto_1fr] md:gap-10 md:text-left"
+    >
+      <div class="relative mx-auto md:row-span-2">
+        <Image src={family} alt="" class="size-31" />
+        <Image
+          src={quoteIcon}
+          alt=""
+          class="absolute -top-1 -left-2 h-11 w-auto"
+        />
+      </div>
+      <blockquote class="text-xl md:text-2xl">
+        <p>
+          “This has been a perfect fit for our family. The lessons are short and
+          to the point. Our math lessons have been accomplished with a sense of
+          satisfaction. As a result, my kids now have an “I can do it” attitude
+          about math……finally! Thanks for a great product!”
+        </p>
+      </blockquote>
+      <figcaption>
+        <strong class="">Mary Randall</strong> <strong>|</strong> Shalimar,
+        FL
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="bg-brand-mist py-12 md:py-20">
+    <div class="section-container">
+      <h2 class="section-title mx-auto max-w-4xl text-center">
+        Pat Has Supported Students to Learn and Excel at Math at Every Level —
+        From Elementary School to College
+      </h2>
+      <div class="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <Image
+          src={classroom}
+          alt="Pat high-fiving a student in a classroom"
+          width={593}
+          densities={[1, 2]}
+          class="w-full rounded-3xl"
+        />
+        <p class="md:text-xl">
+          Over more than 3 decades, Pat has dedicated his professional life to
+          helping kids (and adults) make sense of math. He began in his teenage
+          years tutoring students while he was still in University, and
+          continued through his long career teaching math in high school.
+          Today, he’s recognized as an expert in math education as the founder
+          of MathOnline, and is just as passionate as ever about helping
+          students of all abilities around the world unlock their full
+          potential.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative isolate pt-12 md:pt-20">
+    <Image
+      src={approachBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 size-full object-cover object-top"
+    />
+    <div class="section-container">
+      <h2 class="section-title mx-auto max-w-5xl text-center text-white">
+        Every Year, More Than 290,000 Students Around the World Benefit From
+        Pat's Unique, Multi-sensory Approach to Teaching Math
+      </h2>
+      <div
+        class="mt-10 grid gap-8 rounded-t-[3rem] bg-white px-6 py-10 md:px-14 lg:grid-cols-[1.2fr_1fr] lg:items-center"
+      >
+        <div class="space-y-6 md:text-xl">
+          <p>
+            By offering a simple, step-by-step, self-paced approach to learning
+            math (and one which exists outside of the distracting classroom
+            environment), Pat continues to help hundreds of thousands of
+            students learn much faster and retain more.
+          </p>
+          <p>
+            Getting rid of homework anxiety and information overload and
+            replacing it with fun, engaging, and interactive lessons, your child
+            can actually enjoy learning and practicing their new skills!
+          </p>
+          <p>
+            One of Pat’s secrets lies in his ability to simplify even the most
+            complex math concept, and teach it in a way which is instantly
+            understood. Spending decades creating and refining MathOnline’s vast
+            library of tutorials, the combination of clear, spoken audio
+            explanations with exactly the right mix of engaging diagrams and
+            visuals, means your child gets the most out of every lesson.
+          </p>
+        </div>
+        <blockquote class:list={[quoteCard, "relative mt-16 pt-20 md:pt-24"]}>
+          <Image
+            src={patPortrait}
+            alt="Pat Murray"
+            class="absolute -top-16 left-1/2 w-34 -translate-x-1/2"
+          />
+          <p>
+            “When students are engaged in learning through multiple senses —
+            seeing, hearing and doing — they are able to process and retain
+            information way more effectively. Moreover it makes the learning
+            process far more enjoyable and stimulating, increases motivation and
+            interest, and ultimately leads to significantly better results.”
+          </p>
+          <h3>Pat Murray</h3>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative isolate py-12 md:py-20">
+    <Image
+      src={testimonialsBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <h2 class="section-title section-container mb-8 text-center">
+      Hear From These Trusted Advocates of Pat’s Teaching
+    </h2>
+    <Testimonials />
+  </section>
+
+  <section class="relative isolate py-12 md:py-20">
+    <Image
+      src={differentBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 hidden size-full object-cover object-top lg:block"
+    />
+    <div class="section-container">
+      <h2 class="section-title mx-auto max-w-4xl text-center">
+        A Refreshingly Different Math Teacher, Committed to Setting Your Child
+        Up for Success Like Never Before
+      </h2>
+      <div class="mt-8 grid gap-8 lg:grid-cols-[1fr_1fr_1.3fr] lg:pb-16">
+        <div class="space-y-6 md:text-xl">
+          <p>
+            In a noisy, distracting and sometimes boring classroom, your child
+            can face difficulties concentrating, often missing out on getting
+            the personalized help they need. This unfortunate situation only
+            continues to get worse.
+          </p>
+          <p>
+            It became crystal clear to Pat more than 20 years ago — and is
+            becoming evident to just about everybody today — that a better way
+            to teach math was long overdue. MathOnline gives your child the
+            ability to take charge of their learning, and no longer be
+            disadvantaged by external circumstances which are out of their
+            control.
+          </p>
+        </div>
+        <blockquote
+          class:list={[quoteCard, "self-center bg-white lg:col-start-3 lg:text-right"]}
+        >
+          <p>
+            <strong
+              >“Some teachers can take upwards of 15 minutes teaching even a
+              simple concept. It’s so boring it could send a whole army to
+              sleep.</strong
+            >{" "}
+            Far better is to teach the concept in about 4 minutes, and get the
+            kids to practice it for the next 11 minutes. It’s the same 15
+            minutes. But this time around, the kids have actually learned
+            something. And have a much greater chance of recalling it later on.”
+          </p>
+          <h3>Pat Murray</h3>
+        </blockquote>
+      </div>
+
+      <div class="mt-12 grid items-center gap-8 lg:mt-36 lg:grid-cols-2">
+        <div>
+          <h2 class="section-title">
+            Pat Knows the Joys and Frustrations of Raising and Educating Kids...
+          </h2>
+          <blockquote class:list={[quoteCard, "mt-8 text-left"]}>
+            <p>
+              “It’s both very rewarding and a challenge having a large family
+              and certainly gives me an insight into some of the difficulties
+              parents encounter with raising and educating their kids. I would
+              never claim to be an outstanding parent — I’ll let my kids be the
+              judge of that (once they reach about 30 years of age and hopefully
+              have some kids of their own).
+            </p>
+            <p class="mt-4">
+              However I am happy to recognise and acknowledge that I have been
+              given a genuine gift to help as many kids learn math as I possibly
+              can.”
+            </p>
+            <h3>Pat Murray</h3>
+          </blockquote>
+        </div>
+        <Image
+          src={patStanding}
+          alt="Pat Murray"
+          width={600}
+          densities={[1, 2]}
+          class="w-full rounded-3xl lg:hidden"
+        />
+      </div>
+
+      <figure
+        class="mx-auto mt-16 grid max-w-4xl items-center gap-6 text-center md:grid-cols-[auto_1fr] md:gap-10 md:text-left"
+      >
+        <Image src={family} alt="" class="mx-auto size-31 md:row-span-2" />
+        <blockquote class="text-xl md:text-2xl">
+          <p>
+            “This has been a perfect fit for our family. The lessons are short
+            and to the point. Our math lessons have been accomplished with a
+            sense of satisfaction. As a result, my kids now have an “I can do
+            it” attitude about math……finally! Thanks for a great product!”
+          </p>
+        </blockquote>
+        <figcaption>
+          <strong class="">Mary Randall</strong> <strong>|</strong> Shalimar,
+          FL
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section
+    class="relative isolate overflow-hidden bg-brand-blue-deep py-12 text-white lg:py-24"
+  >
+    <Image
+      src={ctaBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div class="section-container">
+      <div class="lg:max-w-177">
+        <h2 class="text-heading leading-tight font-bold lg:text-heading-lg">
+          Give Your Child the Gift of a Teacher to Make Learning Math Faster,
+          Easier, and More Enjoyable
+        </h2>
+        <p class="mt-6 md:text-lg lg:max-w-123">
+          If you know your child could benefit from the support, tutoring, and
+          unique approach Pat offers, then enroll them in a FREE trial of
+          MathOnline today. With full access to the entire classroom of
+          resources, videos, worksheets and more, there will be nothing
+          standing between them and the success their efforts deserve.
+        </p>
+        <CtaLink href="/trial" class="mt-8 w-full md:w-auto">
+          Get a FREE Trial
+        </CtaLink>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

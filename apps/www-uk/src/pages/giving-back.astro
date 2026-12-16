@@ -1,0 +1,197 @@
+---
+import { Image } from "astro:assets";
+
+import CtaLink from "@/components/CtaLink.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import heroBackground from "@/assets/images/Math-online-giving-back-s1-hero-bg-img.jpg";
+import kiva from "@/assets/images/Math-online-giving-back-s2-right-img.jpg";
+import videoBackground from "@/assets/images/Math-online-giving-back-s3-hero-bg-img.jpg";
+import goalsBackground from "@/assets/images/Math-online-giving-back-s4-hero-bg-img.jpg";
+import student from "@/assets/images/Math-online-giving-back-s5-left-1img.png";
+import ctaBackground from "@/assets/images/Math-online-giving-back-s5-inner-hero-bg-img.jpg";
+
+// Production labels the fourth goal "Years Helping Students Learn" too; copied as it is.
+const goals = [
+  { value: "33", label: "Years Helping Students Learn" },
+  { value: "290k", label: "Students Mastering Math" },
+  { value: "1.4k", label: "Video Tutorials" },
+  { value: "18k+", label: "Years Helping Students Learn" },
+  { value: "1.3k", label: "Schools Using MathOnline Globally" },
+];
+---
+
+<BaseLayout
+  title="Your Child's Math Skills and Change Lives Globally with MathOnline"
+  description="Building a strong math foundation with MathOnline isn't just about your child's success—it's about making a positive impact on struggling communities worldwide. Discover how your MathOnline membership contributes to financial inclusion through our partnership with Kiva. Join MathOnline today to help your child thrive and create a ripple effect of positive change!"
+>
+  <section
+    class="relative isolate overflow-hidden bg-brand-blue-deep pt-12 pb-24 text-center text-white md:pt-16 lg:pb-32"
+  >
+    <Image
+      src={heroBackground}
+      alt=""
+      layout="full-width"
+      priority
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div class="section-container">
+      <div class="mx-auto max-w-3xl">
+        <h1 class="text-3xl leading-tight font-bold md:text-5xl">
+          Building a Strong Foundation of Math Skills is a Gift That Lasts a
+          Lifetime…
+        </h1>
+        <h2 class="mt-4 text-xl leading-tight font-bold md:text-heading">
+          And Not Only for <u>Your Child</u> — For Thousands of Other People Around
+          the World as Well.
+        </h2>
+        <div class="mt-4 space-y-6 md:text-xl">
+          <p>
+            At MathOnline, we’re passionate about helping your child boost their
+            math skills and confidence — but our mission doesn’t stop there.
+            With every MathOnline membership we receive, we partner with Kiva to
+            expand financial access to help struggling communities thrive.
+          </p>
+          <p>
+            That way, you can enjoy the feeling of knowing your child’s
+            MathOnline membership not only makes a huge difference in your home,
+            but around the world too!
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="-mt-16 rounded-t-[3rem] bg-white py-12 md:py-16">
+    <div
+      class="section-container grid items-center gap-10 lg:grid-cols-[31.375rem_1fr]"
+    >
+      <div class="relative z-10">
+        <h2 class="section-title">Here’s How it Works…</h2>
+        <div class="mt-6 space-y-6 md:text-xl">
+          <p>
+            When you become a member of MathOnline, we donate X% of the sale to
+            Kiva. Kiva is an international non-profit, founded in San
+            Francisco, on a mission to create a financially inclusive world
+            where all people hold the power to improve their lives. They do this
+            by crowdfunding loans and unlocking capital for the underserved,
+            improving the quality and cost of financial services, and addressing
+            the underlying barriers to financial access around the world.
+          </p>
+          <p>
+            Through Kiva’s work, students can pay for tuition, women can start
+            businesses, farmers are able to invest in equipment, and families
+            can afford much-needed emergency care.
+          </p>
+          <p>
+            You get to be part of the solution and make a real difference in
+            someone’s life simply by joining MathOnline.
+          </p>
+        </div>
+      </div>
+      <Image
+        src={kiva}
+        alt="A Kiva borrower and her daughter with a Kiva team member"
+        width={1014}
+        densities={[1, 2]}
+        class="w-full lg:-ml-71 lg:w-[calc(100%+17.75rem)] lg:max-w-none"
+      />
+    </div>
+  </section>
+
+  <section class="relative isolate bg-brand-navy pt-12 text-center text-white md:pt-16">
+    <Image
+      src={videoBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-x-0 top-0 -z-10 h-[calc(100%-6rem)] w-full object-cover"
+    />
+    <div class="section-container">
+      <h2 class="section-title">
+        By Giving Back,<br /> We’re Lifting <u>One</u> to Lift Many
+      </h2>
+      <p class="mx-auto mt-4 max-w-3xl md:text-xl">
+        When a Kiva loan enables someone to grow a business and create
+        opportunity for themselves, it creates opportunities for others as
+        well. That ripple effect can shape the future for a family or an entire
+        community!
+      </p>
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/XHOmBV4js_E"
+        title="Giving back with Kiva"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        class="mx-auto mt-10 aspect-video w-full max-w-277 rounded-3xl"
+      ></iframe>
+    </div>
+  </section>
+
+  <section class="relative isolate py-12 text-center md:py-20">
+    <Image
+      src={goalsBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div class="section-container">
+      <h2 class="section-title">Our MathOnline Impact Goals</h2>
+      <p class="mx-auto mt-4 max-w-2xl md:text-xl">
+        We’re serious about making a world-changing difference. Here’s what
+        we’re on a mission to achieve through our partnership with Kiva
+      </p>
+      <dl
+        class="mt-10 flex flex-wrap justify-center gap-6 lg:flex-nowrap lg:gap-0"
+      >
+        {
+          goals.map((goal, index) => (
+            <div
+              class:list={[
+                "flex size-40 shrink-0 flex-col justify-center rounded-full border border-brand-sky bg-white p-4 text-left shadow-glow lg:-mx-1.5 lg:size-48",
+                index % 2 === 1 && "lg:mt-24",
+              ]}
+            >
+              <dt class="order-2 pl-2 text-sm leading-tight">{goal.label}</dt>
+              <dd class="order-1 pl-2 text-4xl font-bold text-brand-navy">
+                {goal.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section-container pb-12 md:pb-20">
+    <div
+      class="relative isolate grid items-center overflow-hidden rounded-3xl px-6 pt-10 text-white lg:grid-cols-[1fr_1.1fr] lg:gap-10 lg:px-16 lg:pt-0"
+    >
+      <Image
+        src={ctaBackground}
+        alt=""
+        width={1180}
+        densities={[1, 2]}
+        class="absolute inset-0 -z-10 size-full object-cover"
+      />
+      <div class="lg:col-start-2 lg:py-14">
+        <h2 class="text-heading leading-tight font-bold lg:text-heading-lg">
+          Ready to Help us Make a Positive Difference in the World?
+        </h2>
+        <p class="mt-4 text-lg">
+          To help your child boost their math skills, results and confidence,
+          and make a life-changing impact on the world at the same time, join
+          MathOnline today.
+        </p>
+        <CtaLink href="/trial" class="mt-8 w-full md:w-auto">
+          Get Started With a FREE Trial
+        </CtaLink>
+      </div>
+      <Image
+        src={student}
+        alt=""
+        width={575}
+        densities={[1, 2]}
+        class="mx-auto mt-8 w-full max-w-sm self-end lg:col-start-1 lg:row-start-1 lg:-mt-24 lg:max-w-none"
+      />
+    </div>
+  </section>
+</BaseLayout>
