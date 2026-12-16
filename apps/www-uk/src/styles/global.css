@@ -3,19 +3,17 @@
 @source "../../../../packages/purchase/src";
 
 @theme {
-  /* The brand's colours. Every colour a page uses comes from here, so there are no raw hex values in markup. */
-  --color-brand-navy: #00154a; /* text, dark sections */
-  --color-brand-blue: #1865f2; /* links, accents, the timeline */
-  --color-brand-blue-deep: #0126e4; /* solid blue sections where a photo is hidden */
-  --color-brand-sky: #00a6ff; /* borders, glows, text on navy; under 3:1 on white, so never text on light */
-  --color-brand-sky-light: #daf2ff; /* light sky surface */
-  --color-brand-mist: #f6f6ff; /* light lavender surface */
-  --color-brand-teal: #6bfbce; /* calls to action */
-  --color-brand-pink: #db2777; /* the yearly saving on membership plans */
+  --color-brand-navy: #00154a;
+  --color-brand-blue: #1865f2;
+  --color-brand-blue-deep: #0126e4;
+  --color-brand-sky: #00a6ff;
+  --color-brand-sky-light: #daf2ff;
+  --color-brand-mist: #f6f6ff;
+  --color-brand-teal: #6bfbce;
+  --color-brand-pink: #db2777;
 
   --font-sans: var(--font-open-sans);
 
-  /* Headings above Tailwind's own sizes. title and hero grow with the viewport instead of jumping at a breakpoint. */
   --text-heading-sm: 1.75rem;
   --text-heading-sm--line-height: 1.1;
   --text-heading: 2rem;
@@ -30,7 +28,6 @@
   --shadow-glow: 0 0 60px
     color-mix(in srgb, var(--color-brand-sky) 36%, transparent);
 
-  /* Content widths: Elementor's boxed width, a reading column, and the cap for full-bleed bands. */
   --container-section: 71.25rem;
   --container-reading: 49rem;
   --container-wide: 125rem;
@@ -48,7 +45,6 @@
   --ring: var(--color-brand-blue);
 }
 
-/* The default width of a section's content: centred, with a gutter that never eats into it. */
 @utility section-container {
   margin-inline: auto;
   box-sizing: content-box;
@@ -59,7 +55,6 @@
   }
 }
 
-/* A section's heading: 24px on phones, growing to 48px. */
 @utility section-title {
   @apply text-title font-bold;
 }

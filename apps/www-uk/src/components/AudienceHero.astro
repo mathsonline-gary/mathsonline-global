@@ -1,18 +1,15 @@
 ---
-// The audience pages' hero: copy over the photo from desktop, under it below, and the stats.
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
 interface Props {
   image: ImageMetadata;
-  /** Primary's stats say "Maths" and "MathsOnline"; the other pages' say "Math" and "MathOnline". */
   ukSpelling?: boolean;
 }
 
 const { image, ukSpelling = false } = Astro.props;
 const brand = ukSpelling ? "MathsOnline" : "MathOnline";
 
-// Production shortens the numbers below desktop, with its own labels.
 const stats = [
   ["33", "33", "Years Helping Students Learn"],
   ["291,000", "291k", `Students Mastering ${ukSpelling ? "Maths" : "Math"}`],

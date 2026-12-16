@@ -1,5 +1,4 @@
 ---
-// The benefit cards on the photo of two children, with a call to action.
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
@@ -9,11 +8,10 @@ import CtaLink from "@/components/CtaLink.astro";
 interface Props {
   background: ImageMetadata;
   cta: string;
-  /** The cards' heading; the section heading goes in the title slot. */
-  heading?: string;
+  cardsHeading?: string;
 }
 
-const { background, cta, heading = "With MathsOnline, Your Child Can…" } =
+const { background, cta, cardsHeading = "With MathsOnline, Your Child Can…" } =
   Astro.props;
 ---
 
@@ -38,7 +36,7 @@ const { background, cta, heading = "With MathsOnline, Your Child Can…" } =
     <div class="mx-auto max-w-340 rounded-[2rem] bg-white py-10 lg:bg-transparent lg:py-6">
       <div class="section-container text-center">
         <h3 class="text-heading-sm leading-tight font-bold lg:text-white">
-          {heading}
+          {cardsHeading}
         </h3>
         <Benefits class="mt-8 text-left lg:mt-20" />
         <CtaLink href="/trial" class="mt-10 w-full md:w-auto">{cta}</CtaLink>

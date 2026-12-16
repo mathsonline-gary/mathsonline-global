@@ -1,6 +1,3 @@
-// Snapshot pages of a site: SEO fields, H1s, word and image counts, and full-page screenshots at
-// each width. Run against production for the baseline, and against this app to verify it:
-// node scripts/wordpress/snapshot.mjs <base URL> <name> [/path,/path], written to .wordpress/<name>/.
 import { mkdir, writeFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
@@ -48,12 +45,10 @@ for (const path of paths) {
           style.opacity !== "0"
         );
       };
-      // The header and footer were ported separately (#27); count only the page's own content.
       const content =
         document.querySelector('[data-elementor-type="wp-page"]') ??
         document.querySelector("main");
       const words = content.innerText.split(/\s+/).filter(Boolean);
-      // Images by file, wherever the page draws them: <img>, backgrounds, ::before and ::after.
       // WordPress serves `name-300x200.jpg`, Astro `name.<hash>.webp`; both reduce to `name`.
       const urls = [...content.querySelectorAll("*")]
         .filter(visible)

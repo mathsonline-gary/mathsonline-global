@@ -16,7 +16,6 @@ export default defineConfig({
   trailingSlash: "never",
   build: { format: "file" },
 
-  // The WordPress slugs this app renamed; the header and footer link to the new routes.
   redirects: {
     "/primary-school": "/primary",
     "/secondary-school": "/secondary",

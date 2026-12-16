@@ -16,5 +16,4 @@ pnpm-debug.log*
 
 .idea/
 
-# WordPress migration (#32): export, baseline and screenshots. Never committed.
 .wordpress/

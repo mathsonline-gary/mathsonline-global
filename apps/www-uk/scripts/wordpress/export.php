@@ -1,5 +1,4 @@
 <?php
-// Read-only export of every published page and Elementor template, run through WP-CLI on staging.
 // Every editor counts: a page built without Elementor has its body in `content`, not `elementor`.
 
 $types = array_values(array_diff(get_post_types(['public' => true]), ['attachment']));

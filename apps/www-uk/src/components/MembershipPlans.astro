@@ -1,5 +1,4 @@
 ---
-// "Get Started With the Right Membership for Your Family": the single and family plans.
 // shortcut: prices are copied from production, not read from membership; fetch them (rule 4) when
 // these pages move off the WordPress copy.
 import { Image } from "astro:assets";
@@ -20,7 +19,6 @@ interface Plan {
 
 interface Props {
   plans: Plan[];
-  /** "maths" on most pages, "math" on a few. */
   subject?: string;
   join?: { label: string; href: string };
 }

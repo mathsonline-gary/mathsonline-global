@@ -1,4 +1,3 @@
-// Prints each visible heading, paragraph and link on a page with its font, size and position, at 390, 768 and 1440: `node scripts/wordpress/sizes.mjs <url>`.
 import { chromium } from "playwright";
 const b = await chromium.launch();
 for (const w of [390, 768, 1440]) {

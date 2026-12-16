@@ -1,4 +1,3 @@
-// Screenshot the section holding a heading on production and the local dev server, at 390, 768 and 1440: `node scripts/wordpress/section.mjs "<heading text>" <name>`.
 import { chromium } from "playwright";
 const [text, name] = process.argv.slice(2);
 const b = await chromium.launch();

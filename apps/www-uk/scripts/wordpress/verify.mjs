@@ -1,5 +1,3 @@
-// Compare two snapshots from snapshot.mjs, page by page and width by width, and write the report
-// to .wordpress/report.md: node scripts/wordpress/verify.mjs [baseline] [local].
 import { readFile, writeFile } from "node:fs/promises";
 
 const [baselineName = "baseline", localName = "local"] = process.argv.slice(2);
@@ -14,7 +12,6 @@ const [baseline, local] = await Promise.all([
 // Canonicals are compared by path, without the trailing slash WordPress adds (#32).
 const path = (url) => url && new URL(url).pathname.replace(/(.)\/$/, "$1");
 
-// Items in one list and not the other, as a multiset: what a port dropped or added.
 const bagDiff = (a, b) => {
   const counts = new Map();
   for (const item of a) counts.set(item, (counts.get(item) ?? 0) + 1);

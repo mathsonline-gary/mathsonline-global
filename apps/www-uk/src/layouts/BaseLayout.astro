@@ -14,14 +14,12 @@ import secondary from "@/assets/images/senior-bg-default-1.jpg";
 import secondaryHover from "@/assets/images/senior-bg-hover-1.jpg";
 
 interface Props {
-  /** The whole document title, as WordPress (Yoast) set it. */
   title?: string;
   description?: string;
-  /** Leave out the site header and footer, for a page that stands alone (/links). */
-  bare?: boolean;
+  hideHeaderFooter?: boolean;
 }
 
-const { title = "MathsOnline", description, bare = false } = Astro.props;
+const { title = "MathsOnline", description, hideHeaderFooter = false } = Astro.props;
 
 const learningPlatformUrl = MATHSONLINE_AU_URL.replace(/\/+$/, "");
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -60,7 +58,7 @@ const headerImages = Object.fromEntries(
   </head>
   <body>
     {
-      !bare && (
+      !hideHeaderFooter && (
         <Header
           client:load
           currentPath={Astro.url.pathname}
@@ -72,7 +70,7 @@ const headerImages = Object.fromEntries(
     <main>
       <slot />
     </main>
-    {!bare && <Footer />}
+    {!hideHeaderFooter && <Footer />}
 
     <Button
       id="back-to-top"

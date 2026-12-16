@@ -8,7 +8,6 @@ import { api } from "../lib/api";
 
 type Props = Parameters<typeof PurchaseForm>[0];
 
-// The page is static, so the brand and its pricing load in the browser, with the URL's codes.
 export function Purchase() {
   const [props, setProps] = useState<Props>();
   const [failed, setFailed] = useState(false);
