@@ -1,0 +1,23 @@
+---
+// Conor's quote, under the hero of most audience pages.
+import FeaturedQuote from "@/components/FeaturedQuote.astro";
+import conor from "@/assets/images/conor-1.png";
+
+interface Props {
+  /** Every page but elementary-school wraps it in quotation marks. */
+  quoted?: boolean;
+}
+
+const mark = Astro.props.quoted === false ? "" : '"';
+---
+
+<FeaturedQuote image={conor} name="Conor">
+  <p>
+    {mark}Absolutely fantastic website, really helped me out in my maths. I got
+    this so I could take my maths test for the Royal Navy, and I’m pleased to
+    report I’ve passed! They’ve plenty of websites that help you, but I've found
+    MathsOnline offers more in lessons, and better yet, explains the question
+    and the answer. Really good value for money, excellent questions with plenty
+    of topics too choose from.{mark}
+  </p>
+</FeaturedQuote>

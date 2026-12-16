@@ -1,0 +1,101 @@
+---
+// "Get Started With the Right Membership for Your Family": the single and family plans.
+// shortcut: prices are copied from production, not read from membership; fetch them (rule 4) when
+// these pages move off the WordPress copy.
+import { Image } from "astro:assets";
+
+import CtaLink from "@/components/CtaLink.astro";
+import background from "@/assets/images/Math-online-podcast-s4-hero-bg-img.jpg";
+import cardBackground from "@/assets/images/Math-online-podcast-s4-inner-hero-bg-img.jpg";
+import checkIcon from "@/assets/images/Math-online-podcast-s4-icon-check.svg";
+
+interface Plan {
+  name: string;
+  audience: string;
+  save: string;
+  monthly: string;
+  yearly: string;
+  yearlySave: string;
+}
+
+interface Props {
+  plans: Plan[];
+  /** "maths" on most pages, "math" on a few. */
+  subject?: string;
+  join?: { label: string; href: string };
+}
+
+const {
+  plans,
+  subject = "maths",
+  join = { label: "Join MathsOnline", href: "/purchase" },
+} = Astro.props;
+
+const features = [
+  `1400+ video tutorials and on-demand ${subject} lessons`,
+  "Interactive questions to test their new skills with immediate marking",
+  "2240+ worksheets and solutions to put their new knowledge to the test",
+  "Ongoing progress reports to track how they are going",
+  "Support every step of the way as they grow in knowledge and confidence!",
+];
+---
+
+<section
+  class="relative isolate overflow-hidden bg-brand-navy py-12 text-white md:py-20"
+>
+  <Image
+    src={background}
+    alt=""
+    layout="full-width"
+    class="absolute inset-0 -z-10 hidden size-full object-cover lg:block"
+  />
+  <div class="section-container">
+    <h2 class="section-title mx-auto max-w-2xl text-center">
+      Get Started With the Right Membership for Your Family
+    </h2>
+    <ul class="mx-auto mt-10 grid max-w-4xl gap-6 md:grid-cols-2">
+      {
+        plans.map((plan) => (
+          <li class="relative isolate overflow-hidden rounded-3xl bg-brand-blue p-6 text-center md:p-8">
+            <Image
+              src={cardBackground}
+              alt=""
+              width={531}
+              class="absolute inset-0 -z-10 size-full object-cover"
+            />
+            <h3 class="text-2xl font-bold">{plan.name}</h3>
+            <p class="mt-2 text-xl">{plan.audience}</p>
+            <ul class="mt-6 space-y-3 text-left text-sm text-brand-navy md:text-base">
+              {[
+                ...features,
+                `Upgrade to a yearly membership and save ${plan.save}`,
+              ].map((feature) => (
+                <li class="relative ml-3 rounded-lg bg-white py-3 pr-4 pl-7">
+                  <Image
+                    src={checkIcon}
+                    alt=""
+                    class="absolute top-1/2 -left-3 size-6 -translate-y-1/2"
+                  />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <p class="mt-6">
+              <strong class="text-4xl font-bold">{plan.monthly}</strong> /mth
+            </p>
+            <p class="border-b border-white/40 pb-3">No lock-in contracts</p>
+            <p class="mt-3">
+              Or <strong>{plan.yearly}</strong> /year{" "}
+              <span class="rounded bg-brand-pink px-1.5 font-bold">
+                (Save {plan.yearlySave})
+              </span>
+            </p>
+            <CtaLink href={join.href} class="mt-6 w-full">
+              {join.label}
+            </CtaLink>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

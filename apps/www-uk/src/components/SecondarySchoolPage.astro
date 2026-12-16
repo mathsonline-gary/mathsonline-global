@@ -1,0 +1,356 @@
+---
+// The secondary page; /high-school is production's older copy of it, with the differences
+// `highSchool` switches on.
+import AudienceFaq from "@/components/AudienceFaq.astro";
+import AudienceHero from "@/components/AudienceHero.astro";
+import CardSection from "@/components/CardSection.astro";
+import ConorQuote from "@/components/ConorQuote.astro";
+import CtaLink from "@/components/CtaLink.astro";
+import MeetPat from "@/components/MeetPat.astro";
+import MembershipPlans from "@/components/MembershipPlans.astro";
+import MoneyBackGuarantee from "@/components/MoneyBackGuarantee.astro";
+import ProblemsSection from "@/components/ProblemsSection.astro";
+import QuotesSection from "@/components/QuotesSection.astro";
+import ReasonCards from "@/components/ReasonCards.astro";
+import SecondaryTestimonials from "@/components/SecondaryTestimonials.astro";
+import SplitSection from "@/components/SplitSection.astro";
+import StruggleSection from "@/components/StruggleSection.astro";
+import SuccessFeatures from "@/components/SuccessFeatures.astro";
+import Testimonials from "@/components/Testimonials.astro";
+import ThriveSection from "@/components/ThriveSection.astro";
+import heroImage from "@/assets/images/math-online-high-school-s1-hero-bg-img.jpg";
+import introImage from "@/assets/images/math-online-high-school-s3-right-im.jpg";
+import problemsBackground from "@/assets/images/math-online-home-s4-hero-bg-img-1.jpg";
+import momentBackground from "@/assets/images/math-online-high-school-s5-hero-bg-img.jpg";
+import struggleBackground from "@/assets/images/math-online-high-school-s6-hero-bg-img.jpg";
+import thriveBackground from "@/assets/images/math-online-home-s5-hero-bg-img-Secondary.jpg";
+import featuresBackground from "@/assets/images/Math-online-elementary-school-s8-hero-bg-img.jpg";
+import familiesBackground from "@/assets/images/Math-online-elementary-school-s9-hero-bg-img.jpg";
+import lessonsImage from "@/assets/images/math-online-high-school-s10-left-img.jpg";
+import lessonsBackground from "@/assets/images/Math-online-elementary-school-s10-hero-bg-img.jpg";
+import reasonsImage from "@/assets/images/math-online-home-s6-center-101-img.png";
+import guaranteeBackground from "@/assets/images/Math-online-elementary-school-s13-hero-101-bg-img.jpg";
+import quotesBackground from "@/assets/images/Math-online-elementary-school-s14-hero-bg-img.jpg";
+
+interface Props {
+  highSchool?: boolean;
+}
+
+const { highSchool = false } = Astro.props;
+const stages = highSchool ? ["4", "5"] : ["3", "4"];
+const Quotes = highSchool ? Testimonials : SecondaryTestimonials;
+
+const problems = [
+  {
+    question:
+      "Is your child struggling to understand and apply the complex maths concepts they’re taught?",
+    answer:
+      "And they don’t have a strong foundation of knowledge to be able to solve these challenges alone…",
+  },
+  {
+    question:
+      "Do you find it confusing to know which resources are the best to support your child?",
+    answer:
+      "And you know time is running out for them to boost their grades and ace their exams…",
+  },
+  {
+    question:
+      "Do they struggle to balance maths classes with other academic and extracurricular activities?",
+    answer:
+      "And they need additional support to ensure they’re keeping up with their studies…",
+  },
+  {
+    question:
+      "Is your child feeling the pressure to perform well on high-stakes exams?",
+    answer:
+      "And it feels like their whole future is on the line, like their college entrance and their career opportunities…",
+  },
+  {
+    question:
+      "Is your child finding it difficult to see the relevance or practical application of math concepts?",
+    answer:
+      "And they need real-world examples of how maths can help them in their life…",
+  },
+  {
+    question:
+      "Are you feeling your own anxieties to make sure your child is keeping up with their peers and performing well?",
+    answer: "And you want to know you’ve supported them the best you could…",
+  },
+];
+
+const outcomes = [
+  "Feel more confident tackling challenging topics",
+  "Stay focused and engaged throughout their lessons",
+  "Build strong habits that lead to lasting success",
+  "Take pride in their progress and look forward to learning",
+];
+---
+
+<AudienceHero image={heroImage}>
+  <p class="kicker">A Better Way to Learn and Succeed in Maths</p>
+  <h1>Help Your Child Unlock the Future They’re Aiming For</h1>
+  <div>
+    <p>
+      Help your child finish secondary school strong and set them up for
+      long-term success with MathsOnline. With unlimited access to engaging,
+      self-paced, on-demand lessons, they’ll get the support they need to grow
+      their capabilities and lift their results.
+    </p>
+    <p>
+      Make sure nothing stands in the way of the grades and future career
+      opportunities they deserve.
+    </p>
+  </div>
+  <CtaLink href="/trial" class="mt-8 w-full md:w-auto md:px-14">
+    Get Started With a FREE Trial
+  </CtaLink>
+  <p class="tagline">See the Difference MathsOnline Can Make — Try It Free</p>
+</AudienceHero>
+
+<ConorQuote />
+
+<SplitSection image={introImage}>
+  <h2>
+    Now’s the Time to Build Your Child’s Capabilities and Close the Gaps in
+    Maths
+  </h2>
+  <div>
+    <p>
+      As a parent, you want to know your child has the essential skills and
+      knowledge they need to thrive, both in college and beyond. With the
+      pressure of exams and the stress of college applications and scholarship
+      deadlines, you want to be sure they’re on the right path toward the school
+      and career they’re aiming for.
+    </p>
+    <p>
+      More than that, you want to see them enjoying their final years of school,
+      managing their workload, and staying on track with their peers, not
+      weighed down by stress, pressure, or low self-belief.
+    </p>
+  </div>
+</SplitSection>
+
+<ProblemsSection background={problemsBackground} problems={problems}>
+  <h2 slot="title">
+    When your child starts falling behind and losing belief in themselves,{" "}
+    <span>it’s heartbreaking to watch</span>
+  </h2>
+  <p slot="title">
+    Sadly, for many children, the traditional classroom isn’t the ideal
+    environment to succeed. It can lead to frustration, falling behind, and
+    missing out on the personalised help they need to thrive.
+  </p>
+  <p slot="title"><strong>Do you resonate with any of these challenges?</strong></p>
+  <p>
+    If this sounds familiar for you and your child, you’re not alone. No matter
+    how committed you are to seeing them thrive, the reality is that most
+    parents don’t have the time or specialised knowledge to fully support their
+    child’s growth in capability and self-belief.
+  </p>
+  <p>
+    <strong>
+      And with their future on the line, it’s easy to feel overwhelmed or
+      uncertain about what comes next.
+    </strong>
+  </p>
+</ProblemsSection>
+
+<CardSection background={momentBackground}>
+  <h2 slot="title">
+    <span>The Good News….</span> Your Child Can Break Free from Old Patterns and
+    Unlock Success
+  </h2>
+  <p>
+    Key Stage {stages[0]} and {stages[1]} is a critical time for your child to stay
+    on top of their maths and keep their grades strong. These senior courses
+    prepare them for important end-of-school exams and open doors to future
+    opportunities. The skills they build now will support them in college and
+    beyond, especially if they’re considering fields like science, engineering
+    or finance. Advanced classes at this stage can even provide a head start on
+    university-level content.
+  </p>
+  <p>
+    With so much riding on these years, it’s easy to feel the pressure,
+    especially if your child is falling behind or losing motivation.
+  </p>
+  <p>
+    But it’s not too late. With the right support and targeted intervention,
+    your child can take back control, build capability and self-belief, and move
+    confidently toward the future they’re aiming for.
+  </p>
+</CardSection>
+
+<StruggleSection background={struggleBackground} outcomes={outcomes}>
+  <h2 slot="title">Your Child Can Master Maths and Achieve the Results They Deserve</h2>
+  <p slot="title">
+    The right type of extra support can transform your child’s experience of
+    maths for good. You’ll see your child:
+  </p>
+  <p slot="outro">
+    And above all, you’ll see your child experience a lasting sense of pride,
+    knowing they’re capable, clever, and ready to achieve whatever they set
+    their mind to.
+  </p>
+  <p slot="outro">
+    If you’re ready to help them swap frustration and pressure for progress and
+    belief, you’re in exactly the right place.
+  </p>
+  <h2>
+    Introducing {highSchool ? "MathOsnline" : "MathsOnline"}<br />Your Child’s
+    Online Maths Tutor to Boost Results and Build a Brighter Future
+  </h2>
+  <div>
+    <p>
+      Whether your child needs to catch up, keep up, or charge ahead with math,
+      MathsOnline is the affordable, at-home resource they need. Inside, they’ll
+      have engaging, self-paced and on-demand lessons, created by expert maths
+      teacher Pat Murray, with 33+ years experience helping students master
+      math.
+    </p>
+    <p>
+      Pat’s engaging, bite-sized, and hands-on lessons come with the ability to
+      pause and rewind each video. Your child can continue to practice their new
+      skills until they stick, and enjoy being in the driver’s seat of their own
+      learning.
+    </p>
+    <p>
+      Enjoy peace of mind knowing your child has everything they need to develop
+      a strong foundation of maths, stay on-track with their peers, and build
+      lasting confidence in themselves.
+    </p>
+  </div>
+</StruggleSection>
+
+<ThriveSection
+  background={thriveBackground}
+  cta="I Want to Help My Child Master Maths"
+>
+  <h2 slot="title">
+    MathsOnline Is Designed to Equip Your Child for Success in Key Stage {
+      stages[0]
+    }, {stages[1]}, College and Beyond
+  </h2>
+</ThriveSection>
+
+<SuccessFeatures background={featuresBackground}>
+  <h2>
+    Join the MathOnline Success Club! Empowering 291,300+ Students Achieve
+    Remarkable Results!
+  </h2>
+  <p>Let’s Take a Closer Look at What Your Child Will Have Access to Inside</p>
+</SuccessFeatures>
+
+<QuotesSection background={familiesBackground}>
+  <h2 slot="title">What Families Are Saying About MathsOnline</h2>
+  <Quotes />
+</QuotesSection>
+
+<SplitSection
+  image={lessonsImage}
+  background={lessonsBackground}
+  imageFirst
+>
+  <h2>
+    Give Your Child Every Maths Lesson They Need to Finish School Strong and
+    Step Into a Bright Future
+  </h2>
+  <div>
+    <p>
+      No matter what your child’s future plans may be, a strong foundation in
+      maths will serve them for years to come. MathsOnline gives them the
+      support they need in their final years of school to strengthen that
+      foundation and thrive.
+    </p>
+    <p>
+      With engaging lessons and a trusted tutor to guide them through new
+      topics, homework and revision, they’ll be well prepared for success. Plus,
+      they’ll have access to the full curriculum, from the early years right
+      through to the end of school, so they can revisit and reinforce any
+      concepts as needed.
+    </p>
+  </div>
+  <CtaLink href="/trial" class="cta w-full md:w-auto">
+    Start My FREE Trial Today
+  </CtaLink>
+</SplitSection>
+
+<ReasonCards image={reasonsImage}>
+  <h2 slot="title">
+    Hundreds of Thousands of Students Have Used MathsOnline to Rapidly Improve
+    Their Grades and Confidence
+  </h2>
+  <p slot="title">What Makes MathsOnline Different</p>
+  <p slot="affordable">
+    With MathOnline, your child will experience the same benefits of a private
+    tutor, without the hefty price tag. While some tutors will charge big money
+    (even up to {highSchool ? "$100" : "£80"}/hour), your child receives full
+    support and resources from MathOnline, for as little as {
+      highSchool ? "$4" : "£4"
+    } a week.
+  </p>
+</ReasonCards>
+
+<MeetPat kicker="Meet the Teacher Behind MathsOnline">
+  <p>
+    After decades of teaching maths to students (from Key Stage 1 to College) it
+    became crystal clear that an even better way to teach math was long
+    overdue. So, I set out to create it!
+  </p>
+</MeetPat>
+
+<MembershipPlans
+  plans={[
+    {
+      name: "Single Membership",
+      audience: "for 1 child including",
+      save: "£108",
+      monthly: "£18.95",
+      yearly: "£119",
+      yearlySave: "£108",
+    },
+    {
+      name: "Family Membership",
+      audience: "for more than 1 child including",
+      save: "£160",
+      monthly: "£29.95",
+      yearly: "£199",
+      yearlySave: "£160",
+    },
+  ]}
+  subject="math"
+  join={{ label: "Join MathsOnline", href: highSchool ? "#" : "/purchase" }}
+/>
+
+<MoneyBackGuarantee background={guaranteeBackground}>
+  <h2>
+    Try MathsOnline With Confidence – Backed by Our 100% Money-Back Guarantee
+  </h2>
+  <p>
+    We’re so confident that MathsOnline will transform your child’s experience
+    with maths, we’ve made it simple to try with complete peace of mind. Put our
+    proven strategies to work in your home, and if for any reason you’re not
+    fully satisfied, just {
+      highSchool
+        ? "email or call us within 365 days, we’ll"
+        : "email within 365 days and we’ll"
+    } give you a full refund, no questions asked.
+  </p>
+  <h3>We Stand by It. You’re Backed by Our Guarantee.</h3>
+  <p>
+    That’s a full year to put MathsOnline to the test. No fine print, no catch.
+    If you’re not happy, then neither are we. Just let us know, and our friendly
+    team will cheerfully return your money, no fuss, and we’ll still be friends!
+  </p>
+</MoneyBackGuarantee>
+
+<QuotesSection background={quotesBackground}>
+  <h2 slot="title">
+    Hear From {highSchool ? "" : "Parents of "}Students Who’ve Rapidly Improved{
+      " "
+    }
+    <span>Their Math Results and Confidence</span><br />Thanks to MathsOnline
+  </h2>
+  <Quotes />
+</QuotesSection>
+
+<AudienceFaq />

@@ -1,0 +1,70 @@
+---
+// WordPress's "Primary School Testimonials" template (3130), cards like Testimonials.astro.
+import { Image } from "astro:assets";
+
+import rachel from "@/assets/images/lady8.jpg";
+import george from "@/assets/images/abdulah-1.png";
+import rachelWalters from "@/assets/images/Deborah-1.jpg";
+
+const testimonials = [
+  {
+    title: "Time-saving and effective learning at home",
+    quote: [
+      "I have been using MathsOnline as a parent (actually, a grandparent) for about four months now, and the more I use it, the more impressed I become. I show my kids the maths in my own way, and we go over the MOL worksheets together. I then send them off and assign a task on the program for them to complete.",
+      "I really like that they can repeat a worksheet until they get it right. They’re amazed that I can tell them exactly when they did the work and how well they performed. The reporting in MathsOnline is outstanding, and I can keep a complete profile of each of my ‘family’.",
+      "They also love receiving certificates for work well done. Before using MOL, I used to spend hours preparing worksheets, now they just fall off the printer! I can’t speak highly enough of MathsOnline.",
+    ],
+    name: "Rachel",
+    image: rachel,
+  },
+  {
+    title: "Clear explanations and effective exam revision",
+    quote: [
+      "This online programme is truly fantastic! It not only provides plenty of opportunity for practice but also offers clear, simple explanations supported by visual examples.",
+      "My son attends a highly academic school where there’s a strong focus on pushing ahead, but not enough time is spent consolidating foundational knowledge. We’ve used MathsOnline a few times so far, and it has already helped my son greatly with digital and analogue time, as well as fractions which are areas where he needed extra practice to build speed and confidence.",
+      "I’m very impressed with the layout for it’s user-friendly and aligns well with every aspect of the curriculum. It’s also brilliant as a revision tool for exams.",
+      "10 out of 10, definitely! Keep up the great work, and a huge thank you from George and his parents 🙂",
+    ],
+    name: "George Edwards",
+    image: george,
+  },
+  {
+    title: "Independent learning",
+    quote: [
+      "MathsOnline has been fantastic so far. The format is very rewarding, with immediate assessments and certificates and my 7-year-old son loves printing his certificates out. The lessons are short and concise, which perfectly suits my son’s attention span. Meanwhile, my daughter has finally mastered fractions!",
+      "As a busy home-educating mum, I’ve found the course to be a lifesaver. It encourages child-led, independent learning, giving me a much-needed breather. Overall, it offers great value for money and is genuinely rewarding for the children.",
+    ],
+    name: "Rachel Walters",
+    image: rachelWalters,
+  },
+];
+---
+
+<ul
+  class="section-container flex snap-x snap-mandatory scroll-px-5 items-start gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:gap-7 lg:overflow-visible lg:pb-0"
+>
+  {
+    testimonials.map((testimonial) => (
+      <li class="w-[85%] shrink-0 snap-start rounded-3xl bg-white p-7 sm:w-[45%] md:p-8 lg:w-auto">
+        <h3 class="text-xl font-bold">{testimonial.title}</h3>
+        {testimonial.quote.map((paragraph, i) => (
+          <p class:list={["text-lg leading-relaxed", i ? "mt-5" : "mt-3"]}>
+            {paragraph}
+          </p>
+        ))}
+        <div class="mt-8 flex items-center gap-4">
+          <Image
+            src={testimonial.image}
+            alt=""
+            width={70}
+            densities={[1, 2]}
+            class="size-17.5 rounded-full object-cover"
+          />
+          <p class="text-lg">
+            <strong class="block">{testimonial.name}</strong> UK
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

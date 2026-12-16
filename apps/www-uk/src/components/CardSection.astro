@@ -1,0 +1,32 @@
+---
+// A heading over a photo, and copy on the white card in it from desktop.
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  background: ImageMetadata;
+}
+
+const { background } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-brand-blue pt-12 md:pt-20">
+  <Image
+    src={background}
+    alt=""
+    layout="full-width"
+    class="absolute inset-0 -z-10 hidden size-full object-cover object-top lg:block"
+  />
+  <div
+    class="section-container text-center text-white [&_h2]:section-title [&_h2]:mx-auto [&_h2]:max-w-4xl [&_h2_span]:text-brand-teal"
+  >
+    <slot name="title" />
+  </div>
+  <div class="mt-10 bg-white py-10 md:mt-12 lg:bg-transparent lg:pt-20 lg:pb-24">
+    <div class="section-container">
+      <div class="space-y-6 text-lg lg:max-w-[48%] lg:pl-10">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>
