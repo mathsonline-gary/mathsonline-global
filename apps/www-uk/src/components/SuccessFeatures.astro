@@ -1,0 +1,109 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+import CtaLink from "@/components/CtaLink.astro";
+import checkIcon from "@/assets/images/Math-online-podcast-s4-icon-check.svg";
+
+interface Props {
+  background: ImageMetadata;
+}
+
+const card =
+  "rounded-3xl border-4 border-brand-blue bg-white p-6 text-lg md:p-8 [&_h3]:flex [&_h3]:items-center [&_h3]:gap-3 [&_h3]:text-xl [&_h3]:font-bold [&_p]:mt-5";
+---
+
+<section class="relative isolate overflow-hidden py-12 md:py-20">
+  <Image
+    src={Astro.props.background}
+    alt=""
+    layout="full-width"
+    class="absolute inset-0 -z-10 hidden size-full object-cover lg:block"
+  />
+  <div class="section-container">
+    <div
+      class="mx-auto max-w-4xl text-center [&_h2]:section-title [&_p]:mt-4 [&_p]:font-semibold [&_p]:text-brand-blue md:[&_p]:text-lg"
+    >
+      <slot />
+    </div>
+    <div
+      class="mx-auto mt-10 grid max-w-4xl items-start gap-6 md:grid-cols-2 md:gap-8"
+    >
+      <div class="grid gap-6 md:gap-8">
+        <div class={card}>
+          <h3>
+            <Image src={checkIcon} alt="" class="size-8 shrink-0" />
+            1500+ On-Demand Video Tutorials and Math Lessons
+          </h3>
+          <p>
+            Inside MathsOnline, your child has access to our comprehensive
+            library of video lessons. But don’t worry — they won’t feel like
+            they’re drowning with an information overload! Each lesson is short,
+            engaging and to-the-point to improve their clarity, focus and
+            retention.
+          </p>
+          <p>
+            Your child will learn faster because first, they are hearing each
+            concept explained through clear, spoken explanations. And second,
+            they are seeing it in action through simple diagrams and engaging
+            animations.
+          </p>
+          <p>
+            They can pause, rewind or repeat a lesson until they really get it,
+            catch up on lessons they haven’t understood, and learn without stress
+            in their own home.
+          </p>
+        </div>
+        <div class={card}>
+          <h3>
+            <Image src={checkIcon} alt="" class="size-8 shrink-0" />
+            2240+ Worksheets and Solutions
+          </h3>
+          <p>
+            The ability to set work out in clear, logical steps is an essential
+            skill to achieve top marks in written tests, and these worksheets
+            ensure they master it. Your child can put pen to paper and then
+            receive a mark for their work automatically, so they can review and
+            correct any mistakes before moving on!
+          </p>
+        </div>
+      </div>
+      <div class="grid gap-6 md:gap-8">
+        <div class={card}>
+          <h3>
+            <Image src={checkIcon} alt="" class="size-8 shrink-0" />
+            Interactive Questions to Test Their New Skills
+          </h3>
+          <p>
+            Through the use of Kinaesthetic learning (which is just a fancy way
+            of saying <u><em>doing</em></u> the maths), they get a chance to
+            practice their new skills, and get immediate feedback. With a huge
+            variety of questions and increased difficulty levels to match their
+            progress, it’s easy to track their progress and watch their
+            confidence increase with each correct answer.
+          </p>
+        </div>
+        <div class={card}>
+          <h3>
+            <Image src={checkIcon} alt="" class="size-8 shrink-0" />
+            Automatic Progress Reports
+          </h3>
+          <p>
+            As MathsOnline enables your child to learn maths independently, it
+            also simplifies your life through ongoing progress reports. These
+            reports provide insights into your child’s scores, completed
+            lessons, time and effort invested, and where more review is needed.
+            Plus you can celebrate the wins and successes with your child! Each
+            report is detailed and easy to understand, so you’ll know how
+            your child is tracking.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 text-center">
+      <CtaLink href="/trial" class="w-full md:w-auto">
+        Get Started With a FREE Trial
+      </CtaLink>
+    </div>
+  </div>
+</section>

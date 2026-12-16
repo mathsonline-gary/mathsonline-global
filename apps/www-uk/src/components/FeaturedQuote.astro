@@ -1,0 +1,31 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  image: ImageMetadata;
+  name: string;
+}
+
+const { image, name } = Astro.props;
+---
+
+<div class="section-container py-12 md:py-16">
+  <figure class="mx-auto flex max-w-3xl flex-col items-center gap-4 md:flex-row md:items-start md:gap-6">
+    <Image
+      src={image}
+      alt=""
+      width={70}
+      densities={[1, 2]}
+      class="size-8 shrink-0 rounded-full object-cover md:size-17.5"
+    />
+    <div class="text-center md:text-left">
+      <blockquote class="text-xl leading-relaxed">
+        <slot />
+      </blockquote>
+      <figcaption class="mt-6 text-sm md:text-lg">
+        <strong class="">{name}</strong> | UK
+      </figcaption>
+    </div>
+  </figure>
+</div>

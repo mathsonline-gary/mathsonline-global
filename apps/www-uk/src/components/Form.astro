@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"form">;
+---
+
+<form data-logged-form {...Astro.props}>
+  <slot />
+</form>
+
+<script>
+  // shortcut: logs instead of submitting; wire to the real endpoint when forms are built.
+  for (const form of document.querySelectorAll<HTMLFormElement>(
+    "form[data-logged-form]",
+  )) {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      console.log(Object.fromEntries(new FormData(form)));
+    });
+  }
+</script>

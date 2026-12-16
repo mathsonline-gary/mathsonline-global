@@ -1,7 +1,319 @@
 ---
+import { Image } from "astro:assets";
+import { cn } from "cn";
+
+import CtaBand from "@/components/CtaBand.astro";
+import CtaLink from "@/components/CtaLink.astro";
+import Testimonials from "@/components/Testimonials.astro";
+import TrustedBy from "@/components/TrustedBy.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import heroBackground from "@/assets/images/Math-Online-about-s1-hero-bg-img.jpg";
+import graduation from "@/assets/images/1989-Graduation-Photo-TIFF.jpg";
+import patAndSteve from "@/assets/images/1997-dad-and-steve-tiff.jpg";
+import tutoringCentre from "@/assets/images/1998-2000-tutoring-centre-tiff.jpg";
+import aca from "@/assets/images/2001-ACA-Screenshot-TIFF.jpg";
+import computerWorking from "@/assets/images/2002-2004-computer-working-tiff.jpg";
+import firstWebsite from "@/assets/images/unnamed.jpg";
+import maccasCrew from "@/assets/images/2007-2008-maccas-crew-launch-tiff.jpg";
+import maccasBag from "@/assets/images/2009-maccas-bag-tiff.jpg";
+import kiwi from "@/assets/images/2010-2011-nz-kiwi-tiff.jpg";
+import maccasAd from "@/assets/images/2012-maccas-ad-tiff.jpg";
+import ohioConvention from "@/assets/images/2013-ohio-convention-tiff.jpg";
+import map2014 from "@/assets/images/2014-2019-Map-for-2014-TIFF.jpg";
+import map2015 from "@/assets/images/2014-2019-Map-for-2015-TIFF.jpg";
+import map2016 from "@/assets/images/2014-2019-Map-for-2016-TIFF.jpg";
+import map2017 from "@/assets/images/2014-2019-Map-for-2017-TIFF.jpg";
+import map2018 from "@/assets/images/2014-2019-Map-for-2018-TIFF.jpg";
+import map2019 from "@/assets/images/2014-2019-Map-for-2019-TIFF.jpg";
+import teamZoom from "@/assets/images/2020-2021-team-zoom-tiff.jpg";
+import industryLeaders from "@/assets/images/2022-2023-industry-leaders-tiff.jpg";
+import team from "@/assets/images/today-team-photo-tiff.jpg";
+import todayBackground from "@/assets/images/Math-Online-about-s3-hero-bg-img.jpg";
+import testimonialsBackground from "@/assets/images/math-online-thank-you-for-the-weekly-reviews-s4-hero-bg-img.jpg";
+import enjoyMaths from "@/assets/images/Math-Online-about-s5-right-img-.jpg";
+
+const maps = [map2014, map2015, map2016, map2017, map2018, map2019];
+
+const timeline = [
+  {
+    year: "1989",
+    text: "Our co-founder Pat Murray started teaching high school maths at the age of 20! Newly married and working hard to get ahead, Pat also did after-hours tutoring. Safe to say, maths education became a huge part of his life.",
+    image: graduation,
+    alt: "Graduation Photo",
+  },
+  {
+    year: "1997",
+    text: "Realizing that he could be doing more to support his students, Pat started creating computer video lessons to use with his tutoring students. He teamed up with his software developer brother Steve Murray, who was then producing sophisticated Treasury software for large financial institutions. Thus the two brothers and co-founders took the first steps on the journey which would in time become MathsOnline.",
+    image: patAndSteve,
+    alt: "Pat and Steve",
+  },
+  {
+    year: "1998-2000",
+    text: "Two tutoring centers were established (with a business partner) where students had exclusive access to the newly created and innovative maths teaching software. Due to continued requests by both students and their parents, Pat and Steve decided to further develop the program into a stand-alone CD-ROM format. This way, many more families could benefit from the program, not just families which lived close to where we were operating the tutoring centers.",
+    image: tutoringCentre,
+    alt: "Tutoring Centre",
+  },
+  {
+    year: "2001",
+    text: "The ongoing and remarkable success of students using the maths program in both the centers and in school pilot schemes, led to it being featured several times on national TV in Australia. And vast numbers of new students across the country were quick to jump on board to get their own copies of the CD-ROM program — at just a fraction of the cost that many were already spending on private maths tutoring.",
+    image: aca,
+    alt: "ACA",
+  },
+  {
+    year: "2002 - 2004",
+    text: "The decision was made to close the tutoring centers, and to concentrate efforts fully on developing the software program. And since the world wide web (the internet) was becoming a pretty big thing, it made a lot of sense — to us at least — to try and figure out a way to stream our videos online. Not an easy task given that most homes only had dial-up internet in those days!",
+    image: computerWorking,
+    alt: "",
+  },
+  {
+    year: "2005-2006",
+    text: "As true internet pioneers in the education space, we launched MathsOnline in Australia – one of the world’s first online tutoring programs for students. Families around the country could now get help for their kids by streaming on-demand lessons direct to their homes. Seems so obvious now — it wasn’t way back then! It was also the first time the program left the shores of Australia, and hit the homes of students in the UK — a big moment for the company and the start of the next chapter of growth.",
+    image: firstWebsite,
+    alt: "",
+  },
+  {
+    year: "2007-2008",
+    text: "McDonald’s Australia approached us to provide MathsOnline as a benefit to their school-aged crew members. This initiative proved to be an outstanding success and as a direct result…",
+    image: maccasCrew,
+    alt: "Macca's Crew",
+  },
+  {
+    year: "2009",
+    text: "A 3-year deal with McDonald’s was signed to provide MathsOnline for free to all Australian high school students and schools. McDonald’s invested heavily in this world-first initiative and it still remains to date one of the most remarkable positive contributions by a private company to maths education ever seen.",
+    image: maccasBag,
+    alt: "",
+  },
+  {
+    year: "2010-2011",
+    text: "MathsOnline expanded into New Zealand schools and homes, and we saw further proof of just how universally helpful this simple and practical maths tutoring program could be for everyone — not just for the Aussie and UK kids! Today our MathsBuddy program is in 360+ schools, with tens of thousands of kids using it at home across all parts of New Zealand.",
+    image: kiwi,
+    alt: "",
+  },
+  {
+    year: "2012",
+    text: "The successful 3-year partnership with McDonald’s Australia concludes. The number of students currently using MathsOnline as their online tutor continues to grow, and the program is now also used in schools and homes in South Africa and Kenya.",
+    image: maccasAd,
+    alt: "Maccas Ad",
+  },
+  {
+    year: "2013",
+    text: "In 2013, we hit the shores of the USA, launching CTCMath with much success. This tailored version of MathsOnline was designed specifically for homeschooling families. Today, more than 13,800 homeschooling families depend on MathsOnline for their kids’ education.",
+    image: ohioConvention,
+    alt: "",
+  },
+  {
+    year: "2014-2019",
+    text: "MathsOnline continued to grow globally, with schools and homes in countries around the world taking advantage of its simple, yet powerful teaching and reporting capabilities. Winning multiple awards, most notably in the USA and UK, Pat’s teaching style combined with Steve’s innovative software ensured kids got the best possible instruction and support to help them uncover their potential to learn and love maths.",
+  },
+  {
+    year: "2020-2021",
+    text: "Covid hit, and MathsOnline became an essential resource for so many parents stuck at home and desperate for more support with their kid’s maths education. Many more schools relied on MathsOnline to support their students’ learning when they couldn’t do so in the classroom. Thankfully, that’s exactly what MathsOnline is designed for, and hundreds of thousands of students were able to maintain and even improve their results despite the incredible difficulties and disruptions.",
+    image: teamZoom,
+    alt: "",
+  },
+  {
+    year: "2022-2023",
+    text: "After the challenges of extended lock-downs and the on-going difficulties that our kids have had to face, we look to produce even more effective tools and resources to help them continue to succeed.",
+    image: industryLeaders,
+    alt: "Industry Leaders",
+  },
+];
 ---
 
-<BaseLayout title="About">
-  <div>About</div>
+<BaseLayout
+  title="Transform Your Child's Maths Journey with MathsOnline's Tried, Tested, and Proven Worldwide"
+  description="Discover the MathOnline method that's been tried, tested, and proven by hundreds of thousands of students worldwide. Join us on a journey that started with one classroom and evolved into a global success story. Get started with a FREE trial today and help your child excel in math without stress or pressure"
+>
+  <section
+    class="relative isolate overflow-hidden bg-brand-blue-deep px-5 py-8 text-center text-white md:py-16"
+  >
+    <Image
+      src={heroBackground}
+      alt=""
+      layout="full-width"
+      priority
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div class="mx-auto max-w-3xl">
+      <h1 class="text-4xl font-bold md:text-5xl">
+        Real Results. Trusted by 291,537 Students Across the Globe.
+      </h1>
+      <div class="mt-6 hidden space-y-7 text-xl md:block">
+        <p>
+          When Pat Murray saw that the traditional classroom wasn’t helping all
+          his students succeed, he set out to create a better way. He knew that
+          many children simply needed lessons explained in a calm, clear, and
+          structured way, without the pressure or confusion that often comes
+          with a busy classroom.
+        </p>
+        <p>That simple idea became MathsOnline.</p>
+        <p>
+          Today, the program has helped struggling learners find confidence,
+          capable students move ahead at their own pace, and families take the
+          stress out of homework time. Parents have told us it has made a real
+          difference, not just in marks, but in mindset.
+        </p>
+      </div>
+      <CtaLink href="/trial" class="mt-6 w-full md:mt-10 md:w-auto md:px-18">
+        Start Your Free Trial Today
+      </CtaLink>
+    </div>
+  </section>
+
+  <section class="py-10 md:py-20">
+    <div class="hidden md:block">
+      <TrustedBy />
+    </div>
+    <div class="mx-auto max-w-reading px-5 text-center md:mt-14">
+      <h2 class="section-title">The Story Behind MathsOnline</h2>
+      <p class="mt-4 text-xl">
+        You’ll find MathsOnline (in varying names and forms) in 7 countries,
+        1300+ schools and 18,000+ homes across the globe. But our journey
+        started in just ONE classroom…
+      </p>
+    </div>
+
+    <ol
+      class="section-container relative mt-16 grid gap-12 before:absolute before:inset-y-0 before:left-1/2 before:hidden before:border-l-4 before:border-dashed before:border-brand-teal md:gap-y-16 md:before:block"
+    >
+      {
+        timeline.map((entry, index) => (
+          <li class="relative grid items-center gap-6 md:grid-cols-2 md:gap-24">
+            <span
+              aria-hidden="true"
+              class="absolute top-1/4 left-1/2 hidden size-6 -translate-x-1/2 rounded-full border-4 border-white bg-brand-blue shadow md:block"
+            />
+            <div
+              class={cn(
+                "text-center md:text-left",
+                index % 2 === 0 && "md:order-last",
+              )}
+            >
+              <h3 class="text-heading-lg font-extrabold text-brand-blue">
+                {entry.year}
+              </h3>
+              <p class="mt-4 text-xl">{entry.text}</p>
+            </div>
+            {entry.image ? (
+              <Image
+                src={entry.image}
+                alt={entry.alt}
+                width={600}
+                densities={[1, 2]}
+                class="order-first w-full rounded-3xl md:order-none"
+              />
+            ) : (
+              <ul
+                class="order-first flex snap-x snap-mandatory overflow-x-auto rounded-3xl border-10 border-neutral-800 md:order-none"
+                aria-label="Where MathsOnline was used, 2014 to 2019"
+              >
+                {maps.map((map, i) => (
+                  <li class="w-full shrink-0 snap-center">
+                    <Image
+                      src={map}
+                      alt={`World map, ${2014 + i}`}
+                      width={600}
+                      densities={[1, 2]}
+                      class="w-full"
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="relative isolate px-5 text-center">
+    <h3 class="text-heading-lg font-extrabold text-brand-blue">Today</h3>
+    <h4 class="mt-6 text-2xl font-semibold">Sydney Team</h4>
+    <Image
+      src={team}
+      alt=""
+      width={1180}
+      densities={[1, 2]}
+      class="mx-auto mt-6 w-full max-w-295 rounded-3xl"
+    />
+    <div class="relative -mx-5 -mt-24 px-5 pt-34 pb-16 md:-mt-40 md:pt-50">
+      <div class="absolute inset-0 -z-10 bg-brand-blue">
+        <Image
+          src={todayBackground}
+          alt=""
+          layout="full-width"
+          class="hidden size-full object-cover md:block"
+        />
+      </div>
+      <p class="mx-auto max-w-4xl text-2xl text-white">
+        Today, the team at MathsOnline is more committed than ever to our
+        mission: helping your child succeed in their maths studies, reduce
+        stress, and achieve lasting results both in and out of the classroom.
+        We’ve seen families just like yours experience real change, and we’d
+        love to help you do the same.
+      </p>
+      <CtaLink href="/trial" class="mt-10 w-full md:w-auto">
+        Get Started With a FREE Trial
+      </CtaLink>
+    </div>
+  </section>
+
+  <section class="relative isolate bg-brand-mist py-14 md:py-20">
+    <Image
+      src={testimonialsBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <h2 class="section-title mb-8 px-5 text-center">
+      Why Families Love MathsOnline
+    </h2>
+    <Testimonials />
+  </section>
+
+  <section
+    class="section-container grid items-center gap-10 py-16 md:grid-cols-2"
+  >
+    <div>
+      <h2 class="section-title">
+        Helping More Students Succeed{" "}
+        <span class="text-brand-blue">
+          And Enjoy Maths Too!
+        </span>
+      </h2>
+      <div class="mt-8 space-y-7 text-xl">
+        <p>
+          In a noisy, distracting, and often overwhelming classroom, your child
+          might struggle to focus or miss out on the support they need, right
+          when they need it. That’s why MathsOnline offers fun, self-paced and
+          on-demand lessons so your child can build a strong foundation in maths
+          that lasts a lifetime.
+        </p>
+        <p>
+          Whether your child needs to catch up, stay on track with their year
+          level, or move ahead for a greater challenge, MathsOnline gives them
+          the tools for real progress. They’ll gain the skills to improve their
+          results in class, and you’ll enjoy happier, more confident kids who
+          genuinely look forward to learning maths.
+        </p>
+      </div>
+    </div>
+    <Image
+      src={enjoyMaths}
+      alt=""
+      width={520}
+      densities={[1, 2]}
+      class="w-full rounded-[3rem]"
+    />
+  </section>
+
+  <CtaBand>
+    <h2>Join 291,537 Students Succeeding With<br />MathsOnline</h2>
+    <p>
+      No matter your child’s age or ability, MathsOnline can help them build
+      skills, improve their results, and grow in confidence. Start your free
+      trial today and let them experience the difference for themselves.
+    </p>
+    <CtaLink href="/trial" class="mt-10">Get a FREE Trial</CtaLink>
+  </CtaBand>
 </BaseLayout>

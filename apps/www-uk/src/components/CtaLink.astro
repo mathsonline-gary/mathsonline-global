@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { buttonVariants } from "@workspace/ui/components/button";
+import { cn } from "cn";
+import { ArrowRightIcon } from "lucide-react";
+
+type Props = HTMLAttributes<"a"> & HTMLAttributes<"button">;
+
+const { class: className, ...attributes } = Astro.props;
+const Tag = attributes.href ? "a" : "button";
+---
+
+<Tag
+  type={Tag === "button" ? "button" : undefined}
+  {...attributes}
+  class={cn(
+    buttonVariants({ size: "lg" }),
+    "h-auto min-h-16 gap-2 rounded-sm bg-brand-teal px-5 py-3 text-center text-base font-extrabold whitespace-normal text-brand-navy hover:bg-brand-teal/80 sm:text-lg md:gap-3 md:px-10 md:text-xl [&_svg:not([class*='size-'])]:size-6",
+    className,
+  )}
+>
+  <slot />
+  <ArrowRightIcon aria-hidden="true" />
+</Tag>

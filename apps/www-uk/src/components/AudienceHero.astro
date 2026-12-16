@@ -1,0 +1,68 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+interface Props {
+  image: ImageMetadata;
+  ukSpelling?: boolean;
+}
+
+const { image, ukSpelling = false } = Astro.props;
+const brand = ukSpelling ? "MathsOnline" : "MathOnline";
+
+const stats = [
+  ["33", "33", "Years Helping Students Learn"],
+  ["291,000", "291k", `Students Mastering ${ukSpelling ? "Maths" : "Math"}`],
+  ["1,453", "1.45k", "Video Tutorials"],
+  ["18,320", "18.3k", `Families Using ${brand} at Home`],
+  ["1,392", "1.39k", `Schools Using ${brand} Globally`],
+];
+const shortLabels = [
+  "Years Helping Students Learn",
+  "Students Mastering Math",
+  "Video Tutorials",
+  "Families Using MathOnline at Home",
+  "Schools Using MathOnline Globally",
+];
+---
+
+<section class="relative isolate overflow-hidden bg-brand-blue-deep text-white">
+  <Image
+    src={image}
+    alt=""
+    layout="full-width"
+    priority
+    class="aspect-4/3 w-full object-cover object-[85%_center] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:size-full lg:object-[70%_center]"
+  />
+  <div class="section-container pb-12 lg:pt-24">
+    <div
+      class="max-w-xl lg:max-w-190 [&_.kicker]:font-bold [&_.kicker]:text-heading-sm [&_.kicker]:leading-tight [&_.kicker]:text-brand-teal [&_.tagline]:mt-6 [&_.tagline]:font-bold [&_.tagline]:text-2xl [&_.tagline]:leading-tight [&_h1]:mt-2 [&_h1]:text-hero [&_h1]:leading-none [&_h1]:font-bold [&_h1+div]:mt-6 [&_h1+div]:space-y-6 [&_h1+div]:text-lg lg:[&_h1+div]:max-w-182"
+    >
+      <slot />
+    </div>
+    <dl
+      class="mt-12 grid grid-cols-3 gap-y-8 text-center md:grid-cols-5 lg:hidden"
+    >
+      {
+        stats.map(([, short], i) => (
+          <div class="flex flex-col px-1">
+            <dt class="order-2 mt-1 text-sm">{shortLabels[i]}</dt>
+            <dd class="order-1 text-heading-sm font-bold">{short}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <dl
+      class="mt-14 hidden divide-x divide-white/30 text-center lg:flex"
+    >
+      {
+        stats.map(([value, , label]) => (
+          <div class="flex flex-1 flex-col px-4">
+            <dt class="order-2 mt-3 text-lg">{label}</dt>
+            <dd class="order-1 text-heading-lg font-bold">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

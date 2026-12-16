@@ -1,0 +1,348 @@
+---
+import AudienceFaq from "@/components/AudienceFaq.astro";
+import AudienceHero from "@/components/AudienceHero.astro";
+import CardSection from "@/components/CardSection.astro";
+import ConorQuote from "@/components/ConorQuote.astro";
+import CtaLink from "@/components/CtaLink.astro";
+import MeetPat from "@/components/MeetPat.astro";
+import MembershipPlans from "@/components/MembershipPlans.astro";
+import MoneyBackGuarantee from "@/components/MoneyBackGuarantee.astro";
+import ProblemsSection from "@/components/ProblemsSection.astro";
+import QuotesSection from "@/components/QuotesSection.astro";
+import ReasonCards from "@/components/ReasonCards.astro";
+import SplitSection from "@/components/SplitSection.astro";
+import StruggleSection from "@/components/StruggleSection.astro";
+import SuccessFeatures from "@/components/SuccessFeatures.astro";
+import Testimonials from "@/components/Testimonials.astro";
+import ThriveSection from "@/components/ThriveSection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import heroImage from "@/assets/images/Math-online-junior-middle-school-s1-hero-bg-img.jpg";
+import introImage from "@/assets/images/Math-online-junior-middle-school-s3-right-img.jpg";
+import problemsBackground from "@/assets/images/Math-online-junior-middle-school-s4-hero-bg-img.jpg";
+import criticalBackground from "@/assets/images/Math-online-junior-middle-school-s5-hero-bg-img.jpg";
+import struggleBackground from "@/assets/images/Math-online-junior-middle-school-s6-hero-bg-img.jpg";
+import thriveBackground from "@/assets/images/math-online-home-s5-hero-bg-img-junior.jpg";
+import featuresBackground from "@/assets/images/Math-online-elementary-school-s8-hero-bg-img.jpg";
+import familiesBackground from "@/assets/images/Math-online-elementary-school-s9-hero-bg-img.jpg";
+import lessonsImage from "@/assets/images/Math-online-junior-middle-school-s8-left-img.jpg";
+import lessonsBackground from "@/assets/images/Math-online-elementary-school-s10-hero-bg-img.jpg";
+import reasonsImage from "@/assets/images/Math-online-podcast-s4-center-bg-img.png";
+import guaranteeBackground from "@/assets/images/Math-online-elementary-school-s13-hero-101-bg-img-junior.jpg";
+import quotesBackground from "@/assets/images/Math-online-elementary-school-s14-hero-bg-img.jpg";
+
+const problems = [
+  {
+    question:
+      "Has your child consistently struggled with maths, and always been behind their peers?",
+    answer:
+      "And as a result, they have low-confidence in their own ability to excel in maths…",
+  },
+  {
+    question:
+      "Have you found your child struggling with time management, and keeping up with homework assignments?",
+    answer:
+      "And as multiple classes compete for their attention, they’re under an unrealistic pressure to fit everything in…",
+  },
+  {
+    question: "Is your child lacking motivation and interest in learning maths?",
+    answer:
+      "And as learning maths becomes more complex and advanced, they’re expecting to fail…",
+  },
+  {
+    question:
+      "Do you feel like you have limited access to resources to help support their learning?",
+    answer:
+      "And you don’t know where to turn for tutoring help or online tools…",
+  },
+  {
+    question:
+      "Is your child struggling to transition from concrete to more abstract thinking?",
+    answer: "And concepts like algebra and problem solving just won’t stick…",
+  },
+  {
+    question:
+      "Are you feeling anxiety and pressure to ensure your child is keeping up with their grade-level?",
+    answer: "And you want to know they’re on-track with their peers…",
+  },
+];
+
+const outcomes = [
+  "Grow in confidence and capability",
+  "Feel excited to tackle their homework and learn new skills",
+  "Develop a strong foundation that will set them up for success",
+  "Create healthy study habits and routines that will serve them for life",
+];
+---
+
+<BaseLayout
+  title="Empower Your Middle School Student with MathsOnline"
+  description="Boost your middle school child's math confidence and skills with MathOnline. Our engaging, on-demand lessons help them catch up, keep up, or excel in math. Ditch the stress and help your child succeed in middle school and beyond. Start a FREE trial and watch their confidence soar!"
+>
+  <AudienceHero image={heroImage}>
+    <p class="kicker">
+      Effective &amp; Engaging Math Tutoring for Middle School Students
+    </p>
+    <h1>Give Your Child the Support They Need to Master Key Stage 3 Maths</h1>
+    <div>
+      <p>
+        Whether your child needs help to catch up, keep up, or charge ahead in
+        their maths studies, MathsOnline is the affordable, at-home solution
+        they’ll love!
+      </p>
+      <p>
+        With unlimited access to engaging, self-paced and on-demand maths
+        lessons and support, your child will actually enjoy learning maths and
+        grow in confidence every day. Ditch the homework anxiety and stress, and
+        set your child up for success in high school and beyond.
+      </p>
+    </div>
+    <CtaLink href="/trial" class="mt-8 w-full md:w-auto md:px-14">
+      Get Started With a FREE Trial
+    </CtaLink>
+    <p class="tagline">Get 30 Days Unlimited Access to Every MathsOnline Lesson</p>
+  </AudienceHero>
+
+  <ConorQuote />
+
+  <SplitSection image={introImage}>
+    <h2>
+      Is Your Key Stage 3 Child Struggling With Their Maths Homework and
+      Confidence?
+    </h2>
+    <div>
+      <p>
+        A solid foundation of maths knowledge is a gift that will serve your
+        child throughout their life. And as a parent, you want to know your
+        child is learning all the essential skills they need to thrive
+        throughout the rest of their school life, and beyond.
+      </p>
+      <p>
+        So when in reality your child is struggling to keep up with their peers
+        in maths and achieve the results you know they’re capable of, it can
+        break your heart!
+      </p>
+      <p>
+        Key Stage 3 is the perfect time for them to develop their problem
+        solving skills, build confidence in their abilities, and even start to
+        open the door for future math related careers. So you might be
+        wondering…
+      </p>
+    </div>
+  </SplitSection>
+
+  <ProblemsSection background={problemsBackground} problems={problems}>
+    <h2 slot="title">
+      How Can You Support Their Progress When it Feels Like They’ve Hit a Wall,
+      and Can’t Move Forward?
+    </h2>
+    <p slot="title">
+      As maths concepts become more abstract and advanced in middle school, many
+      children find themselves struggling to keep up. As a result, your child
+      might be find it hard to concentrate, and then can miss out on the
+      personalized help they need to thrive.
+    </p>
+    <p slot="title">
+      <strong>Do you resonate with any of these challenges?</strong>
+    </p>
+    <p>
+      If this is what homework time looks and feels like in your home, you’re
+      not alone. No matter how committed you are to seeing your child thrive,
+      the reality is that most parents lack either the time or the knowledge
+      needed to help their child fully grow in their skills and confidence.
+    </p>
+    <p>
+      <strong>
+        And as a result, it can feel like you’re both swimming upstream with no
+        help in sight!
+      </strong>
+    </p>
+  </ProblemsSection>
+
+  <CardSection background={criticalBackground}>
+    <h2 slot="title">
+      Key Stage 3 is a Critical Time for Developing the Skills They Need to
+      Thrive Later in Life
+    </h2>
+    <p>
+      Key Stage 3 is typically when students build upon the foundations laid in
+      elementary school, and learn more advanced skills to prepare them for high
+      school. They learn to solve more complex problems, develop critical
+      thinking skills, and master algebra, geometry, statistics and more.
+    </p>
+    <p>
+      It’s important they keep up with their peers, and are challenged in a
+      healthy way. Or unfortunately, chances are they’ll fall behind, and become
+      discouraged and disengaged from maths in the future.
+    </p>
+    <p>
+      If your child is falling behind in maths, lacking confidence, and homework
+      time is often ending in tears, there is hope! Intervention and the right
+      extra support can prevent maths difficulties from becoming more
+      significant, and affecting their academic progress further down the line.
+    </p>
+  </CardSection>
+
+  <StruggleSection background={struggleBackground} outcomes={outcomes}>
+    <h2 slot="title">
+      Learning Maths in Key Stage 3 Can be a Positive Experience for Your Child,
+    </h2>
+    <p slot="title" class="font-bold text-heading-sm text-brand-blue">
+      Even if They’ve Struggled Before
+    </p>
+    <p slot="title">
+      The right type of extra support can transform your child’s experience of
+      maths forever. You will see your child…
+    </p>
+    <p slot="outro">
+      And above all, you can watch your child experience a lasting sense of
+      pride, knowing they are smart, and capable of achieving whatever they put
+      their mind to! So, if you’re ready to help your child swap frustration and
+      pressure for results and confidence, you’re in the perfect place.
+    </p>
+    <h2>
+      MathsOnline can Help Build Skills, Get Better Grades, and Grow Their
+      Capabilities and Confidence
+    </h2>
+    <div>
+      <p>
+        Whether your child needs to catch up, keep up, or charge ahead with
+        maths, MathsOnline is the affordable, at-home resource they need.
+        Inside, they’ll have engaging, self-paced and on-demand lessons, created
+        by expert maths teacher Pat Murray, with 33+ years experience helping
+        students master maths.
+      </p>
+      <p>
+        Pat’s engaging, bite-sized, and hands-on lessons come with the ability
+        to pause and rewind each video. Your child can continue to practice
+        their new skills until they stick, and enjoy being in the driver’s seat
+        of their own learning.
+      </p>
+      <p>
+        Enjoy peace of mind knowing your child has everything they need to
+        develop a strong foundation of maths, stay on-track with their peers,
+        and build lasting confidence in themselves.
+      </p>
+    </div>
+  </StruggleSection>
+
+  <ThriveSection
+    background={thriveBackground}
+    cta="I Want to Help My Child Master Maths"
+  >
+    <h2 slot="title">
+      Breakthrough the Challenges and Transform Your Child’s Experience With
+      Maths
+    </h2>
+  </ThriveSection>
+
+  <SuccessFeatures background={featuresBackground}>
+    <h2>Join the MathsOnline Success Club!</h2>
+    <p class="font-bold text-2xl">291,300 Students Already This Year…</p>
+    <h2>Become the Next Member to Start Achieving Remarkable Results!</h2>
+    <p>Let’s Take a Closer Look at What Your Child Will Have Access to Inside</p>
+  </SuccessFeatures>
+
+  <QuotesSection background={familiesBackground}>
+    <h2 slot="title">Hear From These Transformed Families</h2>
+    <Testimonials />
+  </QuotesSection>
+
+  <SplitSection
+  image={lessonsImage}
+  background={lessonsBackground}
+  imageFirst
+>
+    <h2>
+      From Reception to Graduation… They’ll Always Have Access to EVERY Lesson
+      They Need Along the Way
+    </h2>
+    <div>
+      <p>
+        Did you know that every rule and principle in maths builds upon each
+        other, step-by-step? If even a few crucial building blocks are missed,
+        your child can fall further and further behind and struggle to catch up.
+      </p>
+      <p>
+        With MathsOnline, they get a helping hand and friendly tutor in every
+        stage of their learning journey. Plus, you’ll have access to the entire
+        curriculum — not only the Key Stage 3 lessons — so your child is able to
+        go back or charge ahead at any stage.
+      </p>
+    </div>
+    <CtaLink href="/trial" class="cta w-full md:w-auto">
+      Start My FREE Trial Today
+    </CtaLink>
+  </SplitSection>
+
+  <ReasonCards image={reasonsImage}>
+    <h2 slot="title">
+      291,300+ Students Have Used MathsOnline to Rapidly Improve Their Grades,
+      Capabilities and Confidence
+    </h2>
+    <p slot="title">Here’s what sets MathsOnline apart</p>
+    <p slot="affordable">
+      With MathOnline, your child will experience the same benefits of a private
+      tutor, without the hefty price tag. While some tutors will charge big
+      money (even up to $100/hour), your child receives full support and
+      resources from MathOnline, for as little as $4 a week.
+    </p>
+  </ReasonCards>
+
+  <MeetPat kicker="Meet the Creator">
+    <p>
+      After decades of teaching maths to students (from reception to college)
+      it became crystal clear that an even better way to teach math was long
+      overdue. So, I set out to create it!
+    </p>
+  </MeetPat>
+
+  <MembershipPlans
+    plans={[
+      {
+        name: "Single Membership",
+        audience: "for 1 child including",
+        save: "$162",
+        monthly: "£18.95",
+        yearly: "£119",
+        yearlySave: "£108",
+      },
+      {
+        name: "Family Membership",
+        audience: "for more than 1 child including",
+        save: "$182",
+        monthly: "£29.95",
+        yearly: "£199",
+        yearlySave: "£160",
+      },
+    ]}
+  />
+
+  <MoneyBackGuarantee background={guaranteeBackground}>
+    <h2>Try MathsOnline Risk-Free With our 100% Money-Back Guarantee</h2>
+    <p>
+      We’re so confident that MathsOnline will transform your child’s
+      experience and confidence with maths, we’ve made it easy for you to join
+      with peace of mind and see for yourself. Put MathsOnline’s proven
+      strategies to work, and if for whatever reason you’re not completely
+      satisfied with your program, just email or call us within 365 days and
+      you’ll receive a full refund.
+    </p>
+    <h3>Your satisfaction is guaranteed.</h3>
+    <p>
+      That’s a full year to put MathsOnline to the test. No weasel clauses or
+      hidden meanings here. If you’re not happy then neither are we. Our
+      friendly staff will cheerfully return your money and we’ll still be
+      friends!
+    </p>
+  </MoneyBackGuarantee>
+
+  <QuotesSection background={quotesBackground}>
+    <h2 slot="title">
+      Hear From Students Who Have Rapidly Improved Their Maths Results and
+      Confidence<br />With MathsOnline
+    </h2>
+    <Testimonials />
+  </QuotesSection>
+
+  <AudienceFaq />
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import { Image } from "astro:assets";
+
+import kim from "@/assets/images/Screenshot-2024-08-27-132220-e1724761385480.png";
+import cathy from "@/assets/images/lady6.jpg";
+import lucy from "@/assets/images/lady5.jpg";
+---
+
+<ul
+  class="section-container flex snap-x snap-mandatory scroll-px-5 items-start gap-4 overflow-x-auto pb-4 lg:grid lg:grid-cols-3 lg:gap-7 lg:overflow-visible lg:pb-0"
+>
+  <li class="w-[85%] shrink-0 snap-start rounded-3xl bg-white p-7 sm:w-[45%] md:p-8 lg:w-auto">
+    <h3 class="text-xl font-bold">Making maths accessible and enjoyable</h3>
+    <p class="mt-3 text-lg leading-relaxed">
+      I signed my children up for MathsOnline as part of their home education
+      programme. All three were struggling with maths, and I found it difficult
+      to help them since it’s been years since I last worked with formal maths.
+      MathsOnline provides clear, easy-to-understand lessons that make the work
+      more manageable and tailored to their level. I’m so pleased I signed up
+      and maths is no longer a dreaded subject but one that has become
+      accessible and enjoyable for all of them. Thank you! I highly recommend
+      it.
+    </p>
+    <div class="mt-8 flex items-center gap-4">
+      <Image
+        src={kim}
+        alt=""
+        width={70}
+        densities={[1, 2]}
+        class="size-17.5 rounded-full object-cover"
+      />
+      <p class="text-lg"><strong class="block">Kim</strong> UK</p>
+    </div>
+  </li>
+  <li class="w-[85%] shrink-0 snap-start rounded-3xl bg-white p-7 sm:w-[45%] md:p-8 lg:w-auto">
+    <h3 class="text-xl font-bold">
+      Effective, independent maths learning with strong foundational support
+    </h3>
+    <p class="mt-3 text-lg leading-relaxed">
+      I have two children using MathsOnline, one in KS2 and one preparing for
+      GCSEs. It has been an excellent resource both as a stand-alone programme
+      for home educators and as a supplement for school students. For many in
+      school, it’s a lifesaver, clarifying topics that have always been a bit
+      murky.
+    </p>
+    <p class="mt-5 text-lg leading-relaxed">
+      In my experience, MathsOnline is money well spent.
+    </p>
+    <div class="mt-8 flex items-center gap-4">
+      <Image
+        src={cathy}
+        alt=""
+        width={70}
+        densities={[1, 2]}
+        class="size-17.5 rounded-full object-cover"
+      />
+      <p class="text-lg"><strong class="block">Cathy</strong> UK</p>
+    </div>
+  </li>
+  <li class="w-[85%] shrink-0 snap-start rounded-3xl bg-white p-7 sm:w-[45%] md:p-8 lg:w-auto">
+    <h3 class="text-xl font-bold">Independent learning</h3>
+    <p class="mt-3 text-lg leading-relaxed">
+      A fantastic resource! It allows my children to learn independently and
+      methodically, while we can be confident they are being taught the correct
+      methods. The videos are engaging, clearly explained, and just the right
+      length to keep their attention. Afterwards, they answer questions pitched
+      at the perfect level, and we can easily track their progress. I highly
+      recommend this resource to anyone looking to help their children advance
+      in maths.
+    </p>
+    <div class="mt-8 flex items-center gap-4">
+      <Image
+        src={lucy}
+        alt=""
+        width={70}
+        densities={[1, 2]}
+        class="size-17.5 rounded-full object-cover"
+      />
+      <p class="text-lg"><strong class="block">Lucy Miles</strong> UK</p>
+    </div>
+  </li>
+</ul>

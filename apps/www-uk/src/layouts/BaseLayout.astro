@@ -1,21 +1,43 @@
 ---
-import { Font } from "astro:assets";
-import { MATHSONLINE_AU_URL, PUBLIC_ASSETS_URL } from "astro:env/client";
+import { Font, getImage } from "astro:assets";
+import { MATHSONLINE_AU_URL } from "astro:env/client";
 import { ArrowUpIcon } from "lucide-react";
 
-import Header from "@/components/Header";
+import Header, { type HeaderImages } from "@/components/Header";
 import { Button } from "@workspace/ui/components/button";
 import Footer from "@/layouts/Footer.astro";
 import "@/styles/global.css";
+import logo from "@/assets/images/mathsonline-uk-logo.png";
+import primary from "@/assets/images/elem-bg-default2-1.jpg";
+import primaryHover from "@/assets/images/elem-bg-hover-2.jpg";
+import secondary from "@/assets/images/senior-bg-default-1.jpg";
+import secondaryHover from "@/assets/images/senior-bg-hover-1.jpg";
 
 interface Props {
   title?: string;
+  description?: string;
+  hideHeaderFooter?: boolean;
 }
 
-const { title } = Astro.props;
+const { title = "MathsOnline", description, hideHeaderFooter = false } = Astro.props;
 
-const imagesUrl = `${PUBLIC_ASSETS_URL.replace(/\/+$/, "")}/uk`;
 const learningPlatformUrl = MATHSONLINE_AU_URL.replace(/\/+$/, "");
+// build.format "file" makes the build's pathname /about.html; the site serves it at /about.
+const pathname = Astro.url.pathname.replace(/(\/index)?\.html$/, "") || "/";
+const canonical = new URL(pathname, Astro.site);
+
+// The header is a React island, which cannot use <Image>: it gets optimised URLs instead.
+const headerImages = Object.fromEntries(
+  await Promise.all(
+    Object.entries({
+      logo: { src: logo, width: 360 },
+      primary: { src: primary, width: 288 },
+      primaryHover: { src: primaryHover, width: 288 },
+      secondary: { src: secondary, width: 288 },
+      secondaryHover: { src: secondaryHover, width: 288 },
+    }).map(async ([key, options]) => [key, (await getImage(options)).src]),
+  ),
+) as HeaderImages;
 ---
 
 <!doctype html>
@@ -31,25 +53,31 @@ const learningPlatformUrl = MATHSONLINE_AU_URL.replace(/\/+$/, "");
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <Font cssVariable="--font-caveat-brush" />
-    <title>{title ? `${title} | MathsOnline` : "MathsOnline"}</title>
+    <Font cssVariable="--font-open-sans" preload />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
   </head>
   <body>
-    <Header
-      client:load
-      currentPath={Astro.url.pathname}
-      imagesUrl={imagesUrl}
-      learningPlatformUrl={learningPlatformUrl}
-    />
+    {
+      !hideHeaderFooter && (
+        <Header
+          client:load
+          currentPath={pathname}
+          images={headerImages}
+          learningPlatformUrl={learningPlatformUrl}
+        />
+      )
+    }
     <main>
       <slot />
     </main>
-    <Footer imagesUrl={imagesUrl} />
+    {!hideHeaderFooter && <Footer />}
 
     <Button
       id="back-to-top"
       aria-label="Back to top"
-      className="invisible fixed right-5 bottom-5 size-14 rounded-sm bg-black text-cyan-400 opacity-0 shadow-2xl transition-all duration-1000 hover:bg-black hover:text-cyan-300 data-visible:visible data-visible:opacity-100 [&_svg:not([class*='size-'])]:size-7"
+      className="invisible fixed right-5 bottom-5 size-14 rounded-sm bg-black text-brand-sky opacity-0 shadow-2xl transition-all duration-1000 hover:bg-black hover:text-brand-sky-light data-visible:visible data-visible:opacity-100 [&_svg:not([class*='size-'])]:size-7"
     >
       <ArrowUpIcon />
     </Button>

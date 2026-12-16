@@ -5,5 +5,5 @@ import { baseConfig } from "@workspace/eslint-config/base";
 export default defineConfig([
   baseConfig,
   astro.configs.recommended,
-  globalIgnores([".astro/**"]),
+  globalIgnores([".astro/**", "scripts/**"]),
 ]);

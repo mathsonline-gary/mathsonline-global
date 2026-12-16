@@ -1,0 +1,260 @@
+---
+import { Image } from "astro:assets";
+
+import CtaLink from "@/components/CtaLink.astro";
+import Testimonials from "@/components/Testimonials.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import heroBackground from "@/assets/images/math-online-how-to-create-a-lesson-s1-hero-bg-img.jpg";
+import stepsBackground from "@/assets/images/math-online-how-to-create-a-lesson-s3-hero-bg-img.jpg";
+import decide from "@/assets/images/math-online-how-to-create-a-lesson-s3-right-1-img.jpg";
+import record from "@/assets/images/math-online-how-to-create-a-lesson-s3-right-2-img.jpg";
+import visuals from "@/assets/images/math-online-how-to-create-a-lesson-s3-right-3-img.jpg";
+import cutting from "@/assets/images/math-online-how-to-create-a-lesson-s3-right-4-img.jpg";
+import final from "@/assets/images/math-online-how-to-create-a-lesson-s3-right-5-img.jpg";
+import masteredBackground from "@/assets/images/math-online-how-to-create-a-lesson-s4-hero-bg-img.jpg";
+import mastered from "@/assets/images/math-online-how-to-create-a-lesson-s4-right-img.jpg";
+import testimonialsBackground from "@/assets/images/math-online-thank-you-for-the-weekly-reviews-s4-hero-bg-img.jpg";
+import ctaBackground from "@/assets/images/math-online-how-to-create-a-lesson-s6-hero-bg-img.jpg";
+import cta from "@/assets/images/math-online-how-to-create-a-lesson-s6-right-img.jpg";
+
+const steps = [
+  {
+    title: "Decide What to Teach",
+    paragraphs: [
+      "The first step is to decide how many ideas we want to cover, and what examples are best used to teach your child. Then, we draft up the questions, examples, diagrams and worked solutions.",
+      "Drawing from 33+ years of experience teaching math, we aim to craft every question clearly, simply and concisely!",
+    ],
+    image: decide,
+    alt: "A teacher planning a lesson at his laptop",
+  },
+  {
+    title: "Record The First Draft of The Lesson",
+    paragraphs: [
+      "Next, Pat records himself teaching the examples live, using the simplest and most effective ways he knows how to teach.",
+      "Committed to providing the most engaging lessons for your child, Pat will then review this first draft and the examples he’s used to make sure he’s as clear, succinct, and fast as (humanly!) possible.",
+    ],
+    image: record,
+    alt: "A teacher recording a lesson with a headset",
+  },
+  {
+    title: "Add Visuals to Bring the Lesson to Life",
+    paragraphs: [
+      "From diagrams, to drawings, to simple animations — we are super intentional to add the exact right number of visuals needed to maximize understanding of the examples and ensure engagement.",
+    ],
+    image: visuals,
+    alt: "A student watching a lesson with charts on a laptop",
+  },
+  {
+    title: "The Cutting Floor",
+    paragraphs: [
+      "The next step is we ask ourselves: is there any way we can make this lesson even clearer and simpler? We look to remove any repetitive or potentially distracting information.",
+      "We know a child’s attention span is limited. And we don’t want to waste a minute of it.",
+    ],
+    image: cutting,
+    alt: "An editor reviewing a lesson on screen",
+  },
+  {
+    title: "Creating the Final Lesson",
+    paragraphs: [
+      "When we are satisfied with the examples and editing, we meticulously create the actual lesson step-by-step. Our methods are unique and have been developed over the last two decades.",
+      "Once we’ve got all the visuals right, next we add the voice. With 300+ transitions in a 5-minute lesson, perfectly syncing them with the natural voice-over was a daunting task that took us years to perfect.",
+    ],
+    image: final,
+    alt: "A presenter recording the final lesson on camera",
+  },
+];
+---
+
+<BaseLayout
+  title="Behind the Scenes: How MathOnline Creates Effective Math Lessons"
+  description="Discover MathOnline's winning formula for creating engaging math lessons in half the time. Co-founder Pat Murray shares the step-by-step process, from concept to final lesson, tailored to help your child succeed in math. Experience the MathOnline difference today!"
+>
+  <section class="relative isolate bg-brand-blue-deep pt-8 pb-28 text-center text-white md:pt-10 lg:pb-36">
+    <Image
+      src={heroBackground}
+      alt=""
+      layout="full-width"
+      priority
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <h1 class="section-container text-3xl font-bold md:text-5xl">
+      How We Create a MathOnline Lesson
+    </h1>
+  </section>
+
+  <section
+    class="relative mx-2.5 -mt-20 rounded-t-[3rem] bg-white pt-8 pb-12 text-center md:pb-16 lg:-mt-24"
+  >
+    <div class="section-container">
+      <p class=" text-xl font-bold md:text-heading">
+        Our Goal With Every Lesson is Simple
+      </p>
+      <h2 class="mt-2 font-bold text-heading text-brand-blue md:text-heading-lg">
+        Teach a Concept Twice as Well…
+      </h2>
+      <h2 class="text-3xl font-bold md:text-5xl">in Only Half the Time!</h2>
+      <p class="mx-auto mt-6 max-w-2xl md:text-xl">
+        Hear from expert math teacher and MathOnline co-founder Pat Murray as he
+        shares his winning formula to an effective math lesson with you.
+      </p>
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/XHOmBV4js_E"
+        title="How we create a MathOnline lesson"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+        class="mx-auto mt-8 aspect-video w-full max-w-277 rounded-3xl md:mt-10"
+      ></iframe>
+      <p class="mx-auto mt-8 max-w-2xl md:text-xl">
+        Each video lesson goes for about 5 or 6 minutes — a bit shorter for
+        elementary students, a little longer for high schoolers. And is
+        carefully crafted to best communicate even the most complex of math
+        concepts in the simplest, most engaging way possible.
+      </p>
+    </div>
+  </section>
+
+  <section class="relative isolate pb-12 md:pb-20">
+    <Image
+      src={stepsBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div class="section-container">
+      <h2 class="section-title mx-auto max-w-237 text-center">
+        Here’s the Steps We Go Through to Bring a MathOnline Lesson to Life
+      </h2>
+      <ol
+        class="relative mx-auto mt-10 grid max-w-5xl gap-6 before:absolute before:inset-y-16 before:left-0 before:hidden before:border-l before:border-dashed before:border-brand-blue md:mt-14 lg:pl-16 lg:before:block"
+      >
+        {
+          steps.map((step, index) => (
+            <li class="relative grid items-center gap-6 rounded-3xl bg-brand-mist p-6 md:p-10 lg:grid-cols-[1fr_auto] lg:pl-12">
+              <span
+                aria-hidden="true"
+                class="absolute -top-5 left-1/2 flex size-12 -translate-x-1/2 items-center justify-center rounded-full bg-brand-sky text-2xl font-bold text-white lg:top-1/2 lg:-left-7 lg:size-14 lg:-translate-y-1/2 lg:translate-x-0"
+              >
+                {index + 1}
+              </span>
+              <div class="space-y-5 text-center md:text-xl lg:text-left">
+                <h3 class="text-xl font-bold">{step.title}</h3>
+                {step.paragraphs.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+              <Image
+                src={step.image}
+                alt={step.alt}
+                width={356}
+                densities={[1, 2]}
+                class="mx-auto w-full max-w-sm rounded-2xl lg:w-89"
+              />
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="relative isolate overflow-hidden py-12 lg:py-24">
+    <Image
+      src={masteredBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-x-0 top-0 -z-10 hidden w-full lg:block"
+    />
+    <div class="section-container grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+      <div>
+        <p class="font-bold text-2xl text-brand-blue md:text-heading-lg">
+          Tailored for Triumph
+        </p>
+        <h2 class="section-title">
+          We've Mastered These 5 Steps to Set Your Child on the Road to
+          Excellence!
+        </h2>
+        <div class="mt-6 space-y-6 md:text-xl">
+          <p>
+            And unlike the ordinary video lessons that other companies produce,
+            your child will feel the MathOnline difference…
+          </p>
+          <p>Why? Because it was created with them in mind!</p>
+          <p>
+            We’re not teaching in front of a large classroom or to tens of
+            thousands of students worldwide.
+          </p>
+          <p>
+            Instead, we have spent countless hours crafting and refining this
+            one lesson to make it feel like we’re right beside your child,
+            helping them out and cheering them on to succeed… because we are.
+          </p>
+        </div>
+        <CtaLink href="/trial" class="mt-8 w-full md:w-auto">
+          Get Started Today
+        </CtaLink>
+      </div>
+      <Image
+        src={mastered}
+        alt=""
+        width={680}
+        densities={[1, 2]}
+        class="w-full lg:hidden"
+      />
+    </div>
+  </section>
+
+  <section class="relative isolate bg-brand-mist py-12 md:py-20">
+    <Image
+      src={testimonialsBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <h2 class="section-title section-container mb-8 text-center">
+      Hear Why These Parents &amp; Students Love MathOnline’s Lessons
+    </h2>
+    <Testimonials />
+  </section>
+
+  <section
+    class="relative isolate overflow-hidden bg-brand-blue-deep pt-12 text-white lg:py-24"
+  >
+    <Image
+      src={ctaBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div class="section-container">
+      <div class="lg:max-w-177">
+        <h2 class="text-heading leading-tight font-bold lg:text-heading-lg">
+          Ready to Get Started and See for Yourself the Difference MathOnline
+          Can Make to Your Child’s Learning?
+        </h2>
+        <div class="mt-6 space-y-6 md:text-lg lg:max-w-126">
+          <p>
+            Swap your child’s math anxiety and homework-time tears for a feeling
+            of excitement at learning math! See their confidence soar as they
+            develop new skills, solve new problems, and build a sense of belief
+            in themselves that will last a lifetime.
+          </p>
+          <p>
+            Check out MathOnline today for FREE and discover just how
+            transformational the right support and resources can be to unlock
+            your child’s path to success!
+          </p>
+        </div>
+        <CtaLink href="/trial" class="mt-8 w-full md:w-auto">
+          Get Started Today
+        </CtaLink>
+      </div>
+    </div>
+    <Image
+      src={cta}
+      alt=""
+      width={780}
+      densities={[1, 2]}
+      class="mt-10 w-full lg:hidden"
+    />
+  </section>
+</BaseLayout>

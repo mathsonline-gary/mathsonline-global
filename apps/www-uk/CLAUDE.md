@@ -5,10 +5,12 @@
 The `MOL_UK` storefront. The rules every storefront follows are under "Storefronts" in
 `../../.claude/CLAUDE.md`; the vocabulary is in `../../CONTEXT.md`. What follows holds for this app.
 
-- **Components are React** (`.tsx`); `.astro` files only compose pages and layouts.
-- **On marketing pages, the header is the one island** (`client:load`): shadcn's navigation menu and
-  sheet need React in the browser. Everything else renders to HTML with no framework JS, so a React
-  component without a `client:` directive is the default, not the exception.
+- **Marketing pages are `.astro` markup** (`docs/adr/0001-astro-markup-for-marketing-pages.md`):
+  copy inline, Tailwind, `<Image>` from `src/assets/`. A section on two or more pages becomes an
+  `.astro` component; no content collection or JSON for these pages.
+- **React is for what hydrates**: the header (`client:load`), interactive sections and the flow
+  forms. Reach for HTML and CSS first (`<details>`, scroll-snap); add an island, `client:visible`,
+  only when the behaviour needs JS. shadcn primitives render in `.astro` with no `client:` directive.
 - **Add shadcn components from here** with `pnpm dlx shadcn@latest add <component>`; it installs
   into `packages/ui`. `src/styles/global.css` imports the shared base and adds only the UK brand:
   its colours, fonts and the `@source` for the flow forms.

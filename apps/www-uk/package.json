@@ -12,7 +12,6 @@
     "check-types": "astro check"
   },
   "dependencies": {
-    "@astrojs/node": "catalog:",
     "@astrojs/react": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
@@ -31,6 +30,7 @@
     "@workspace/eslint-config": "workspace:*",
     "eslint": "catalog:",
     "eslint-plugin-astro": "3.2.3",
+    "playwright": "1.66.0",
     "typescript": "catalog:"
   }
 }

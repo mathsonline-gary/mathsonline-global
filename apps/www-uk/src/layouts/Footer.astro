@@ -1,9 +1,7 @@
 ---
-interface Props {
-  imagesUrl: string;
-}
+import { Image } from "astro:assets";
 
-const { imagesUrl } = Astro.props;
+import logo from "@/assets/images/mathsonline-uk-logo.png";
 
 const columns = [
   [
@@ -25,7 +23,7 @@ const phone = "+44 20 1234 5678";
   <div class="mx-auto flex max-w-screen-xl">
     <div class="hidden md:flex md:w-1/2">
       <a href="/" aria-label="MathsOnline home">
-        <img src={`${imagesUrl}/logo.png`} alt="MathsOnline" class="h-20" />
+        <Image src={logo} alt="MathsOnline" height={80} class="h-20 w-auto" />
       </a>
     </div>
     <nav

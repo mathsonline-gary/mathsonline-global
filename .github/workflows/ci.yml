@@ -73,6 +73,7 @@ jobs:
 
       - run: pnpm turbo run lint check-types test build ${{ github.event_name == 'pull_request' && '--affected' || '' }}
         env:
+          API_URL: http://localhost/api/v2
           # phpunit.xml defaults to in-memory SQLite; these override it to test against Postgres.
           DB_CONNECTION: pgsql
           DB_HOST: 127.0.0.1

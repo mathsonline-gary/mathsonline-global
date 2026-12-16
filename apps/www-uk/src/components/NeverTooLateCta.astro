@@ -1,0 +1,28 @@
+---
+import type { ComponentProps } from "astro/types";
+
+import CtaBand from "@/components/CtaBand.astro";
+import CtaLink from "@/components/CtaLink.astro";
+
+type Props = ComponentProps<typeof CtaLink>;
+---
+
+<CtaBand>
+  <h2>
+    It’s Never too Late to Help Your Child Ditch the Math Anxiety and Transform
+    Their Results
+  </h2>
+  <p>
+    Learning and understanding math happens over time, and while it’s easy to
+    fall behind, it’s just as easy to catch-up again with the right teacher!
+    MathOnline can help your child rewrite their experience of math without
+    stress or pressure.
+  </p>
+  <p>
+    <strong
+      >Get started today and watch your child’s grades and confidence grow
+      fast!</strong
+    >
+  </p>
+  <CtaLink class="mt-10" {...Astro.props}>Get Started With a FREE Trial</CtaLink>
+</CtaBand>

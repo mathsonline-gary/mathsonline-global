@@ -1,0 +1,238 @@
+---
+import { Image } from "astro:assets";
+
+import CtaLink from "@/components/CtaLink.astro";
+import MembershipPlans from "@/components/MembershipPlans.astro";
+import NeverTooLateCta from "@/components/NeverTooLateCta.astro";
+import QuotesSection from "@/components/QuotesSection.astro";
+import ReasonCards from "@/components/ReasonCards.astro";
+import Testimonials from "@/components/Testimonials.astro";
+import ThriveSection from "@/components/ThriveSection.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import heroImage from "@/assets/images/Math-online-podcast-s1-hero-bg-img.jpg";
+import mcdonalds from "@/assets/images/math-online-home-s1-McDonalds-Logo-1968-present-.jpg";
+import google from "@/assets/images/math-online-home-s1-Google-.jpg";
+import todayTonight from "@/assets/images/math-online-home-s1-today-tonight.jpg";
+import smartMedia from "@/assets/images/math-online-home-s1-smart-media.jpg";
+import topWebsites from "@/assets/images/math-online-home-s1-Top-1-eduactional-websites.jpg";
+import parentsPopular from "@/assets/images/math-online-home-s1-Parents-popular.jpg";
+import topPicks from "@/assets/images/math-online-home-s1-top2-top-picks.jpg";
+import accessBackground from "@/assets/images/Math-online-podcast-s3-hero-bg-img.jpg";
+import sticker from "@/assets/images/Math-online-podcast-s3-sticker.svg";
+import checkIcon from "@/assets/images/Math-online-podcast-s4-icon-check.svg";
+import reasonsBackground from "@/assets/images/Math-online-podcast-s6-hero-bg-img-.jpg";
+import reasonsImage from "@/assets/images/Math-online-podcast-s4-center-bg-img.png";
+import benefitsBackground from "@/assets/images/Math-online-podcast-s5-hero-bg-img.jpg";
+import quotesBackground from "@/assets/images/math-online-thank-you-for-the-weekly-reviews-s4-hero-bg-img.jpg";
+
+const stats = [
+  { value: "33", label: "Years Helping Students Learn" },
+  { value: "290,000", label: "Students Mastering Math" },
+  { value: "1,400", label: "Video Tutorials" },
+  { value: "18,320", label: "Families Using MathOnline at Home" },
+  { value: "1,386", label: "Schools Using MathOnline Globally" },
+];
+
+const logos = [
+  { src: mcdonalds, alt: "McDonald's" },
+  { src: google, alt: "Google" },
+  { src: todayTonight, alt: "Today Tonight" },
+  { src: smartMedia, alt: "Academics' Choice Smart Media award winner" },
+  { src: topWebsites, alt: "Top educational websites" },
+  { src: parentsPopular, alt: "Parents’ popular pick" },
+  { src: topPicks, alt: "Top picks" },
+];
+
+const access = [
+  "1400+ video tutorials and on-demand math lessons",
+  "Interactive questions to test their new skills with immediate marking",
+  "2240+ worksheets and solutions to put their new knowledge to the test",
+  "Ongoing progress reports to track how they are going",
+  "Support every step of the way as they grow in knowledge and confidence!",
+];
+---
+
+<BaseLayout title="Podcast - MathsOnline">
+  <section class="relative isolate overflow-hidden bg-brand-blue-deep text-white">
+    <Image
+      src={heroImage}
+      alt=""
+      layout="full-width"
+      priority
+      class="aspect-4/3 w-full object-cover object-[85%_center] lg:absolute lg:inset-0 lg:-z-10 lg:aspect-auto lg:size-full lg:object-right"
+    />
+    <div class="section-container pb-12 lg:pt-24">
+      <div class="max-w-xl lg:max-w-152">
+        <p class="font-bold text-heading-sm leading-tight text-brand-teal">
+          As featured on [podcast name]:
+        </p>
+        <h1 class="mt-2 text-hero font-bold">
+          Help Your Child Transform Their Math Results and Watch Their
+          Confidence Soar With a FREE Trial of MathOnline
+        </h1>
+        <p class="mt-6 text-lg">
+          With every lesson they need from Elementary School to graduation,
+          they’ll be able to catch up, keep up or charge ahead in their math
+          education with confidence — and actually enjoy learning along the way.
+        </p>
+        <CtaLink href="/trial" class="mt-8 w-full md:w-auto md:px-14">
+          Start My FREE Trial Now
+        </CtaLink>
+      </div>
+      <dl
+        class="mt-12 flex flex-wrap justify-center gap-y-8 text-center md:mt-14 md:flex-nowrap md:divide-x md:divide-white/30"
+      >
+        {
+          stats.map((stat) => (
+            <div class="flex basis-1/3 flex-col px-1 md:flex-1 md:px-4">
+              <dt class="order-2 mt-2 lg:text-lg">{stat.label}</dt>
+              <dd class="order-1 text-heading-sm font-bold md:text-4xl lg:text-heading-lg">
+                {stat.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section-container py-12 text-center md:py-16">
+    <p class="mx-auto max-w-xl text-lg font-bold">
+      Over two decades, MathOnline has been <span class="text-brand-blue"
+        >featured</span
+      > in the media <span class="text-brand-blue">globally</span> and sponsored
+      by brands including
+    </p>
+    <ul
+      class="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-6"
+    >
+      {
+        logos.map((logo) => (
+          <li>
+            <Image
+              src={logo.src}
+              alt={logo.alt}
+              height={80}
+              densities={[1, 2]}
+              class="h-14 w-auto md:h-20"
+            />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-14 text-2xl font-bold md:text-3xl">
+      Join the MathOnline Success Club!
+    </p>
+    <p class="mt-2 font-bold text-2xl text-brand-blue md:text-heading">
+      291,300 Students Already This Year…
+    </p>
+    <h2 class="section-title mx-auto mt-2 max-w-3xl">
+      Become Our Next Valued Member to Start Achieving Remarkable Results!
+    </h2>
+  </section>
+
+  <section class="relative isolate overflow-hidden pb-12 md:pb-20">
+    <Image
+      src={accessBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 hidden size-full object-cover object-right lg:block"
+    />
+    <div class="section-container">
+      <div class="lg:max-w-[45%]">
+        <p class="text-center font-semibold text-brand-blue">
+          Here’s What Your Child Will Have Access to Inside:
+        </p>
+        <ul class="mt-8 space-y-4">
+          {
+            access.map((item) => (
+              <li class="relative ml-4 rounded-2xl bg-brand-sky-light py-4 pr-4 pl-9 font-semibold">
+                <Image
+                  src={checkIcon}
+                  alt=""
+                  class="absolute top-1/2 -left-4 size-8 -translate-y-1/2"
+                />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-8">
+          A strong foundation of math is a gift that will last your child a
+          lifetime. Claim their FREE 30 day trial today and let’s get started
+          together.
+        </p>
+        <div class="mt-8 flex items-center gap-6">
+          <CtaLink href="/trial" class="w-full md:w-auto">
+            Claim My FREE Trial Offer Now
+          </CtaLink>
+          <p
+            class="hidden -rotate-6 font-bold text-2xl leading-none text-brand-blue lg:block"
+          >
+            satisfaction guaranteed!
+          </p>
+        </div>
+      </div>
+      <Image
+        src={sticker}
+        alt="100% satisfaction guarantee"
+        class="mx-auto mt-10 w-40 lg:hidden"
+      />
+    </div>
+  </section>
+
+  <MembershipPlans
+    plans={[
+      {
+        name: "Single Membership",
+        audience: "for 1 child including",
+        save: "$162",
+        monthly: "$29.97",
+        yearly: "$197",
+        yearlySave: "$162",
+      },
+      {
+        name: "Family Membership",
+        audience: "for more than 1 child including",
+        save: "$182",
+        monthly: "$39.97",
+        yearly: "$297",
+        yearlySave: "$182",
+      },
+    ]}
+    subject="math"
+  />
+
+  <ReasonCards image={reasonsImage} background={reasonsBackground}>
+    <h2 slot="title">
+      Why Parents and Students Choose MathOnline to Rapidly Improve Their Grades
+      and Confidence…
+    </h2>
+    <p slot="visual">
+      When your child is able to both see and hear a new concept, it’s proven to
+      help them learn faster and retain more. That’s why in every lesson we
+      combine clear, spoken explanations, with simple diagrams and engaging
+      animations. This helps your child get the most out of the lessons and
+      learn more.
+    </p>
+    <p slot="affordable">
+      With MathOnline, your child will experience the same benefits of a private
+      tutor, without the hefty price tag. While some tutors will charge big
+      money (even up to $100/hour), your child receives full support and
+      resources from MathOnline, for as little as $4 a week.
+    </p>
+  </ReasonCards>
+
+  <ThriveSection
+    background={benefitsBackground}
+    cardsHeading="With a 30 Day FREE Trial of MathOnline, Your Child can..."
+    cta="Claim My FREE Trial Offer Now"
+  />
+
+  <QuotesSection background={quotesBackground}>
+    <h2 slot="title">Hear Why These Parents &amp; Students Love MathOnline’s Lessons</h2>
+    <Testimonials />
+  </QuotesSection>
+
+  <NeverTooLateCta href="/trial" />
+</BaseLayout>

@@ -1,25 +1,8 @@
 ---
-import { unwrap } from "@workspace/api-client";
-import { PurchaseForm } from "@workspace/purchase";
+import { Font } from "astro:assets";
 
-import { BRAND_CODE } from "../config/brand";
-import { api } from "../lib/api";
+import { Purchase } from "../components/Purchase";
 import "../styles/global.css";
-
-export const prerender = false;
-
-const params = Astro.url.searchParams;
-const client = api();
-const path = { brandCode: BRAND_CODE } as const;
-
-const [{ data: brand }, { data: pricing }] = await Promise.all([
-  client.GET("/brands/{brandCode}", { params: { path } }).then(unwrap),
-  client
-    .GET("/brands/{brandCode}/pricing", {
-      params: { path, query: { promotion_code: params.get("tr_id") ?? undefined } },
-    })
-    .then(unwrap),
-]);
 ---
 
 <html lang="en-GB">
@@ -29,16 +12,12 @@ const [{ data: brand }, { data: pricing }] = await Promise.all([
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="robots" content="noindex" />
-    <title>Join {brand.name}</title>
+    <Font cssVariable="--font-open-sans" preload />
+    <title>Join MathsOnline</title>
   </head>
   <body>
     <main class="mx-auto max-w-3xl p-4 md:p-8">
-      <PurchaseForm
-        client:load
-        brand={brand}
-        pricing={pricing}
-        preselectedPricingCode={params.get("plan_id") ?? undefined}
-      />
+      <Purchase client:only="react" />
     </main>
   </body>
 </html>
