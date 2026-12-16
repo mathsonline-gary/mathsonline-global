@@ -1,0 +1,18 @@
+---
+// Questions and answers as <details>, styled like WordPress's accordion: a plus that turns into
+// a minus, a rule between questions.
+import { cn } from "cn";
+
+interface Props {
+  class?: string;
+}
+---
+
+<div
+  class={cn(
+    "divide-y divide-border [&_a]:wrap-anywhere [&_a]:text-brand-blue [&_a]:underline [&_details>div]:space-y-4 [&_details>div]:pb-8 [&_details>div]:pl-6 [&_details>div]:leading-relaxed [&_li]:mt-3 [&_ol]:list-decimal [&_ol]:pl-9 [&_summary]:relative [&_summary]:cursor-pointer [&_summary]:list-none [&_summary]:py-5 [&_summary]:pl-6 [&_summary]: [&_summary]:text-lg [&_summary]:leading-tight [&_summary]:font-bold [&_summary]:before:absolute [&_summary]:before:left-0 [&_summary]: [&_summary]:before:text-2xl [&_summary]:before:leading-none [&_summary]:before:font-light [&_summary]:before:text-brand-blue [&_summary]:before:content-['+'] [&_summary::-webkit-details-marker]:hidden [&_details[open]>summary]:before:content-['–'] [&_ul]:list-disc [&_ul]:pl-9",
+    Astro.props.class,
+  )}
+>
+  <slot />
+</div>

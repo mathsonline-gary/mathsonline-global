@@ -11,6 +11,7 @@
   --color-brand-sky-light: #daf2ff; /* light sky surface */
   --color-brand-mist: #f6f6ff; /* light lavender surface */
   --color-brand-teal: #6bfbce; /* calls to action */
+  --color-brand-pink: #db2777; /* the yearly saving on membership plans */
 
   --font-sans: var(--font-open-sans);
 
@@ -26,7 +27,8 @@
   --text-hero: clamp(2.5rem, 1.5rem + 3vw, 3.5rem);
   --text-hero--line-height: 1;
 
-  --shadow-glow: 0 0 60px color-mix(in srgb, var(--color-brand-sky) 36%, transparent);
+  --shadow-glow: 0 0 60px
+    color-mix(in srgb, var(--color-brand-sky) 36%, transparent);
 
   /* Content widths: Elementor's boxed width, a reading column, and the cap for full-bleed bands. */
   --container-section: 71.25rem;

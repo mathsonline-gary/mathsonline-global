@@ -1,0 +1,61 @@
+---
+// "With MathsOnline, your child can…": the eight benefit cards. The caller writes the heading.
+import { Image } from "astro:assets";
+import { cn } from "cn";
+
+import personIcon from "@/assets/images/math-online-home-s5-person-icon-img.svg";
+import videoIcon from "@/assets/images/math-online-home-s5-video-icon-img.svg";
+import laptopIcon from "@/assets/images/math-online-home-s5-laptop-icon-img.svg";
+import peopleIcon from "@/assets/images/math-online-home-s5-people-icon-img.svg";
+import worksheetIcon from "@/assets/images/math-online-home-s5-video-worksheet-img.svg";
+import examIcon from "@/assets/images/math-online-home-s5-video-classroom-exam-img.svg";
+import recordIcon from "@/assets/images/math-online-home-s5-record-img.svg";
+import rewardIcon from "@/assets/images/math-online-home-s5-reward-img.svg";
+
+interface Props {
+  class?: string;
+}
+
+const benefits = [
+  {
+    icon: personIcon,
+    text: "Retain information better with clear spoken explanations & videos.",
+  },
+  {
+    icon: videoIcon,
+    text: "Pause, rewind or repeat videos until they really understand.",
+  },
+  {
+    icon: laptopIcon,
+    text: "Stay engaged with short, engaging and to-the-point videos.",
+  },
+  {
+    icon: peopleIcon,
+    text: "Stay focused, free from classroom distractions and other students.",
+  },
+  {
+    icon: worksheetIcon,
+    text: "Improve their understanding with worksheets and adaptive questions.",
+  },
+  {
+    icon: examIcon,
+    text: "Build confidence that carries into the classroom and exams.",
+  },
+  {
+    icon: recordIcon,
+    text: "Record results for easy-to-track progress and growth.",
+  },
+  { icon: rewardIcon, text: "Enjoy learning with fun incentives and rewards." },
+];
+---
+
+<ul class={cn("grid gap-4 sm:grid-cols-2 lg:grid-cols-4", Astro.props.class)}>
+  {
+    benefits.map((benefit) => (
+      <li class="rounded-[20px] border border-brand-sky bg-white p-6 text-lg leading-snug shadow-glow md:p-8 md:text-xl">
+        <Image src={benefit.icon} alt="" class="h-13 w-auto" />
+        <p class="mt-4 md:mt-6">{benefit.text}</p>
+      </li>
+    ))
+  }
+</ul>
