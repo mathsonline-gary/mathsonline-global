@@ -1,23 +1,10 @@
 ---
-import { Font } from "astro:assets";
-
-import { Purchase } from "../components/Purchase";
-import "../styles/global.css";
+import { Purchase } from "@/components/Purchase";
+import PurchaseLayout from "@/layouts/PurchaseLayout.astro";
 ---
 
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="robots" content="noindex" />
-    <Font cssVariable="--font-open-sans" preload />
-    <title>Join MathsOnline</title>
-  </head>
-  <body>
-    <main class="mx-auto max-w-3xl p-4 md:p-8">
-      <Purchase client:only="react" />
-    </main>
-  </body>
-</html>
+<PurchaseLayout title="Join MathsOnline">
+  <main class="mx-auto max-w-3xl p-4 md:p-8">
+    <Purchase client:only="react" />
+  </main>
+</PurchaseLayout>

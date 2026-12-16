@@ -4,8 +4,8 @@ import { unwrap } from "@workspace/api-client";
 import { PurchaseForm } from "@workspace/purchase";
 import { RECAPTCHA_SITE_KEY } from "astro:env/client";
 
-import { BRAND_CODE } from "../config/brand";
-import { api } from "../lib/api";
+import { BRAND_CODE } from "@/config/brand";
+import { api } from "@/lib/api";
 
 type Props = Parameters<typeof PurchaseForm>[0];
 
