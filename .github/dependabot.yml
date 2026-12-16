@@ -12,15 +12,13 @@ updates:
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
     groups:
-      # Dependabot puts an update in the first group it matches, so these precede
-      # npm-minor-and-patch and each group's majors move together.
+      # Each group's packages ship majors together and break when split, so their majors share a PR.
       react:
         patterns:
           - react
           - react-dom
           - "@types/react"
           - "@types/react-dom"
-      # Each pair ships its majors together, and one without the other breaks.
       tailwind:
         patterns:
           - tailwindcss

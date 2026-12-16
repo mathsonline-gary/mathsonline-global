@@ -19,9 +19,9 @@ catalog:
   # Shared dev tooling, kept in step so every package lints, type-checks and tests alike, and so
   # the majors @workspace/eslint-config depends on are held in one place.
   eslint: ^10.17.0
-  # Held on 6 (Dependabot ignores its majors); 6.0.x is the last 6 release. 7 ships no compiler JS API (only `unstable/*`),
-  # which typescript-eslint (peer <6.1.0), @astrojs/check (^5 || ^6) and openapi-typescript all
-  # run on. Lift the hold when all three support 7.
+  # Held on 6: 7 ships no compiler JS API (only `unstable/*`), which typescript-eslint,
+  # @astrojs/check and openapi-typescript all run on. Lift the hold, and Dependabot's ignore,
+  # when all three support 7.
   typescript: ^6.0.3
   vitest: ^5.1.2
 
