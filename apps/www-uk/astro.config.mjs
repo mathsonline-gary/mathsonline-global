@@ -2,10 +2,15 @@
 import { defineConfig, envField, fontProviders } from "astro/config";
 
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  integrations: [react()],
+  integrations: [
+    react(),
+    // The checkout is noindex, so it stays out of the sitemap.
+    sitemap({ filter: (page) => !page.endsWith("/purchase") }),
+  ],
 
   site: "https://www.mathsonline.co",
 
