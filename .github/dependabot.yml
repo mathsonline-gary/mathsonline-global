@@ -8,8 +8,7 @@ updates:
     cooldown:
       default-days: 1
     ignore:
-      # TypeScript is held on 6: typescript-eslint, @astrojs/check and openapi-typescript do not
-      # yet support 7. Remove this when they do, along with the note in pnpm-workspace.yaml.
+      # TypeScript is held on 6: pnpm-workspace.yaml names the blockers. Remove this with that hold.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
     groups:

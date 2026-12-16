@@ -77,7 +77,7 @@ CI uses no secrets, so pull requests from forks run it. `.github/workflows/**` i
 integrations included (`astro`, `@astrojs/*`), so one app upgrades without the others following.
 
 **The catalog holds only what must resolve to one version**, not whatever two packages happen to
-use. There is one, the default `catalog:` in `pnpm-workspace.yaml`, grouped by comments that say
+use. It is the single default `catalog:` in `pnpm-workspace.yaml`, grouped by comments that say
 why: the React runtime and types (`packages/ui` and `packages/purchase` ship `.tsx` that each app
 compiles, so a second copy breaks hooks or JSX types), Tailwind (the UI package's CSS imports
 `tailwindcss` while the app's Vite plugin compiles it), and the shared dev tooling (`typescript`,
@@ -96,7 +96,7 @@ is tested against, and also as a dev dependency for its own tests: `react`/`reac
 `packages/ui` and `packages/purchase`, `eslint` in `@workspace/eslint-config`, each as `catalog:`.
 Internal packages are `workspace:*`.
 
-**Every version is `^x.y.z`**, the form `pnpm add`, `astro add` and `shadcn add` write. `^` holds a
+**Every npm version is `^x.y.z`**, the form `pnpm add`, `astro add` and `shadcn add` write. `^` holds a
 `0.x` dependency to its minor. `pnpm-lock.yaml`, installed with `--frozen-lockfile` in CI, fixes
 the exact resolved versions.
 
