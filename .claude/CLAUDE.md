@@ -84,9 +84,12 @@ compiles, so a second copy breaks hooks or JSX types), Tailwind (the UI package'
 `eslint`, `vitest`, so every package lints, type-checks and tests alike). A package uses an entry
 as `catalog:`.
 
-**No named catalogs for grouping.** They are the fallback for one case: when one app needs a
-tooling major the others cannot take, that app gets a named catalog (`catalog:<name>`), never a
-hand pin, and the shared packages' source must pass `check-types` under both versions.
+**No named catalogs for grouping.** They are for one case: a major migrating piecemeal, when some
+apps take a new major of a catalog entry and others cannot yet. The default catalog keeps the old
+major, and the apps that move first use a named catalog for the new one (`catalog:react20`), never
+a hand pin. While both majors live, the shared packages declare a peer range covering both, pass
+`check-types` and tests under each, and every app still loads one React. When the last app moves,
+the default catalog takes the new major and the named catalog is deleted.
 
 **Root-only tools** (prettier and its plugins, husky, lint-staged, turbo) stay in the root
 `package.json`, not in the catalog.
