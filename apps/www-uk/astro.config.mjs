@@ -11,7 +11,10 @@ export default defineConfig({
 
   server: { port: 3002 },
 
+  // As WordPress did: /about, with /about/ 301ing to it. Pages build as about.html so a static
+  // host serves /about without redirecting it to /about/.
   trailingSlash: "never",
+  build: { format: "file" },
 
   // The WordPress slugs this app renamed; the header and footer link to the new routes.
   redirects: {

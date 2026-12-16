@@ -20,4 +20,6 @@ pnpm --filter www-uk build    # static files in dist/, to serve from any web ser
 The site is fully static, with no server of its own. Anything that depends on the request, such as
 checkout's pricing, loads in the browser from the API (`src/components/Purchase.tsx`). The old
 WordPress slugs in `astro.config.mjs` redirect with a meta-refresh page, not a 301, unless the web
-server in front adds its own.
+server in front adds its own. Pages build as `about.html`; the web server serves `/about` from it
+and 301s `/about/` to `/about`, as WordPress does (nginx: `try_files $uri $uri.html =404;` plus
+`rewrite ^/(.+)/$ /$1 permanent;`).
