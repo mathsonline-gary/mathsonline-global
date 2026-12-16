@@ -73,8 +73,7 @@ export default function Header({
       hoverImage: images.secondaryHover,
     },
   ];
-  const path = currentPath.replace(/(.)\/$/, "$1");
-  const isCurrent = (href: string) => path === href;
+  const isCurrent = (href: string) => currentPath === href;
 
   return (
     <header className="sticky top-0 z-40 bg-background shadow">

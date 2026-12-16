@@ -28,13 +28,13 @@ baseline comes from production; staging stands in only while production is not r
 ```bash
 pnpm exec playwright install chromium   # once
 node scripts/wordpress/snapshot.mjs https://www.mathsonline.co baseline
-pnpm build && PORT=3002 node dist/server/entry.mjs &   # needs API_URL set; the demo pages never call it
+pnpm build && pnpm exec astro preview --port 3002 &   # build needs API_URL set; the pages never call it
 node scripts/wordpress/snapshot.mjs http://localhost:3002 local
 node scripts/wordpress/verify.mjs baseline local   # writes .wordpress/report.md
 ```
 
-For other pages, pass the WordPress paths to both snapshots; this app's 301s from the WordPress
-slugs to its own routes keep the two snapshots' keys the same:
+For other pages, pass the WordPress paths to both snapshots; this app's redirects from the
+WordPress slugs to its own routes keep the two snapshots' keys the same:
 
 ```bash
 node scripts/wordpress/snapshot.mjs https://www.mathsonline.co baseline-rest /faq,/contact

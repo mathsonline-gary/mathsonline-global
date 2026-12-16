@@ -20,13 +20,11 @@ interface Plan {
 interface Props {
   plans: Plan[];
   subject?: string;
-  join?: { label: string; href: string };
 }
 
 const {
   plans,
   subject = "maths",
-  join = { label: "Join MathsOnline", href: "/purchase" },
 } = Astro.props;
 
 const features = [
@@ -88,8 +86,8 @@ const features = [
                 (Save {plan.yearlySave})
               </span>
             </p>
-            <CtaLink href={join.href} class="mt-6 w-full">
-              {join.label}
+            <CtaLink href="/purchase" class="mt-6 w-full">
+              Join MathsOnline
             </CtaLink>
           </li>
         ))

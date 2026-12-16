@@ -22,7 +22,9 @@ interface Props {
 const { title = "MathsOnline", description, hideHeaderFooter = false } = Astro.props;
 
 const learningPlatformUrl = MATHSONLINE_AU_URL.replace(/\/+$/, "");
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// build.format "file" makes the build's pathname /about.html; the site serves it at /about.
+const pathname = Astro.url.pathname.replace(/(\/index)?\.html$/, "") || "/";
+const canonical = new URL(pathname, Astro.site);
 
 // The header is a React island, which cannot use <Image>: it gets optimised URLs instead.
 const headerImages = Object.fromEntries(
@@ -61,7 +63,7 @@ const headerImages = Object.fromEntries(
       !hideHeaderFooter && (
         <Header
           client:load
-          currentPath={Astro.url.pathname}
+          currentPath={pathname}
           images={headerImages}
           learningPlatformUrl={learningPlatformUrl}
         />

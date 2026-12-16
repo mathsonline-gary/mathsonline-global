@@ -68,3 +68,13 @@ const trialTypes = [
     }
   </ul>
 </dialog>
+
+<script>
+  // shortcut: Safari before 26.2 has no invoker commands (commandfor); delete once it is negligible.
+  if (!("command" in HTMLButtonElement.prototype)) {
+    const dialog = document.querySelector<HTMLDialogElement>("#trial-type");
+    for (const button of document.querySelectorAll('[commandfor="trial-type"]')) {
+      button.addEventListener("click", () => dialog?.showModal());
+    }
+  }
+</script>
