@@ -1,7 +1,279 @@
 ---
+import LegalText from "@/components/LegalText.astro";
+import PageHero from "@/components/PageHero.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import heroBackground from "@/assets/images/math-online-faqs-s1-hero-bg-img.jpg";
 ---
 
-<BaseLayout title="Privacy Policy | MathsOnline">
-  <div>Privacy Policy</div>
+<BaseLayout title="MathsOnline" description="Your Online Maths Curriculum">
+  <PageHero image={heroBackground}>
+    <h1>Privacy Policy</h1>
+  </PageHero>
+
+  <LegalText>
+    <ol>
+      <li>
+        <h4>Data Controller</h4>
+        <p>
+          The data controller for your personal information is:{" "}
+          <strong>Mathematics.com.au Pty Ltd</strong><br />
+          Suite 7, 4-10 Hillcrest Road<br />
+          Pennant Hills NSW 2120<br />
+          Australia
+        </p>
+      </li>
+      <li>
+        <h4>Personal Information We Collect</h4>
+        <p>
+          We may collect personal information in connection with the operation
+          of our Website and provision of our Services, including:
+        </p>
+        <ul>
+          <li>
+            Your name, email address, residential address, and telephone number.
+          </li>
+          <li>
+            Names of students using our Services (aliases or pseudonyms may be
+            used).
+          </li>
+          <li>
+            Payment details (processed securely by third parties such as Stripe
+            or PayPal – we do not store credit card information).
+          </li>
+          <li>
+            Login credentials (name, email address for login and password
+            reset).
+          </li>
+          <li>
+            Information you provide in online forms, surveys, message boards,
+            forums, or newsletters.
+          </li>
+          <li>
+            Information provided if you contact us offline (by phone, email, or
+            post).
+          </li>
+          <li>Usage data about your interaction with our Website and Services.</li>
+        </ul>
+        <p>
+          We will only collect personal information where it is necessary for
+          the purposes set out in this Privacy Policy.
+        </p>
+      </li>
+      <li>
+        <h4>Unsolicited Personal Information</h4>
+        <p>
+          If we receive personal information that we did not request, we will
+          determine whether it is reasonably necessary for our functions. If
+          not, we will securely delete or de-identify it.
+        </p>
+      </li>
+      <li>
+        <h4>How We Use Your Personal Information</h4>
+        <p>
+          We will only use your personal information for the purposes disclosed
+          at the time of collection, or as otherwise permitted under law. These
+          purposes include:
+        </p>
+        <ul>
+          <li>To provide and manage our Services.</li>
+          <li>To manage subscriptions, trials, and payments.</li>
+          <li>
+            To manage our business relationships with customers, service
+            providers, and business contacts.
+          </li>
+          <li>To respond to enquiries and provide customer support.</li>
+          <li>To generate analytics and improve the Website and Services.</li>
+          <li>
+            To advertise and market our Services, including sending newsletters
+            and targeted campaigns (your personal data will not appear in
+            marketing campaigns).
+          </li>
+          <li>To administer, maintain, and improve our operations.</li>
+          <li>To seek feedback on your use of our Services.</li>
+          <li>To comply with legal obligations or defend legal rights.</li>
+        </ul>
+      </li>
+      <li>
+        <h4>With Whom We Share Your Personal Information</h4>
+        <p>We may share your personal information with:</p>
+        <ul>
+          <li>
+            Service providers engaged to support, improve, and market our
+            Services (e.g., email delivery, CRM, payments).
+          </li>
+          <li>
+            Professional advisors (lawyers, accountants, auditors, consultants).
+          </li>
+          <li>Authorities or regulators when required by law.</li>
+          <li>
+            Third parties in the context of actual or proposed business
+            transfers.
+          </li>
+        </ul>
+        <p>
+          We may also disclose aggregated, non-identifiable information about
+          Website usage. We will never sell your personal information.
+        </p>
+      </li>
+      <li>
+        <h4>Data Processors</h4>
+        <p>
+          We may use third-party service providers (“data processors”), which
+          may have access to personal information in order to perform services
+          for us. Examples include:
+        </p>
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr>
+                <th>Service Provider</th>
+                <th>Location</th>
+                <th>Services Provided</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Google</td>
+                <td>United States</td>
+                <td>Analytics and online advertising</td>
+              </tr>
+              <tr>
+                <td>PayPal</td>
+                <td>United States</td>
+                <td>Payment processing</td>
+              </tr>
+              <tr>
+                <td>Mailgun</td>
+                <td>United States</td>
+                <td>Email delivery service</td>
+              </tr>
+              <tr>
+                <td>Stripe</td>
+                <td>United States</td>
+                <td>Payment processing</td>
+              </tr>
+              <tr>
+                <td>HubSpot</td>
+                <td>United States</td>
+                <td>CRM and automation</td>
+              </tr>
+              <tr>
+                <td>Keap</td>
+                <td>United States</td>
+                <td>CRM and automation</td>
+              </tr>
+              <tr>
+                <td>Amazon Web Services (AWS)</td>
+                <td>Australia</td>
+                <td>Data storage and hosting</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </li>
+      <li>
+        <h4>Cookies</h4>
+        <p>
+          Cookies are small text files placed on your device. We use session and
+          persistent cookies to identify and track registered users. We comply
+          with the{" "}
+          <strong>Privacy and Electronic Communications Regulations (PECR)</strong
+          >. This means that non-essential cookies (such as analytics) will only
+          be set with your consent. Most browsers allow you to manage or block
+          cookies. If you disable cookies, you may not be able to access full
+          functionality of our Services.
+        </p>
+      </li>
+      <li>
+        <h4>Your Rights</h4>
+        <p>Under the UK GDPR, you have the following rights:</p>
+        <ul>
+          <li><strong>Access</strong>: to obtain a copy of your personal information.</li>
+          <li>
+            <strong>Rectification</strong>: to correct inaccurate or incomplete
+            data.
+          </li>
+          <li><strong>Erasure</strong>: to request deletion of your data.</li>
+          <li><strong>Restriction</strong>: to limit how we process your data.</li>
+          <li>
+            <strong>Portability</strong>: to receive your data in a structured,
+            machine-readable format.
+          </li>
+          <li>
+            <strong>Objection</strong>: to object to processing, including
+            direct marketing.
+          </li>
+          <li>
+            <strong>Withdraw Consent</strong>: to withdraw consent where
+            processing is based on consent.
+          </li>
+        </ul>
+        <p>To exercise these rights, please contact us (see Contact Us section).</p>
+      </li>
+      <li>
+        <h4>Children’s Privacy</h4>
+        <p>
+          Our Services are intended for parents, guardians, and teachers, but
+          children use the platform. Children under 18 should use the Services
+          only with parental or guardian consent. We take measures consistent
+          with the <strong>UK Age Appropriate Design Code</strong> to safeguard
+          children’s data. We do not knowingly collect personal information from
+          children under 13 without parental consent. Parents may request access
+          to, or deletion of, their child’s information at any time.
+        </p>
+      </li>
+      <li>
+        <h4>Security and Retention of Personal Information</h4>
+        <p>
+          Your personal information is stored securely in Australia by{" "}
+          <strong>AC3</strong> and <strong>AWS</strong>, with ISO-certified
+          infrastructure. Access is restricted to authorised personnel. Data in
+          transit is encrypted via SSL. We will retain your data for as long as
+          needed for the purposes described in this Privacy Policy, or as
+          required by law. Our general practice is to retain customer data
+          during the customer relationship and for{" "}
+          <strong>five (5) years after services end</strong>, unless longer
+          retention is required by law.
+        </p>
+      </li>
+      <li>
+        <h4>Making a Complaint</h4>
+        <p>
+          If you have concerns about how we handle your data, please contact us
+          first (see Contact Us section). We will respond promptly. If you are
+          not satisfied, you may lodge a complaint with the{" "}
+          <strong>Information Commissioner’s Office (ICO)</strong>:{" "}
+          <a href="https://ico.org.uk">https://ico.org.uk</a>
+        </p>
+      </li>
+      <li>
+        <h4>Links to Other Sites</h4>
+        <p>
+          This Privacy Policy does not apply to third-party websites. If you
+          follow links to other sites, their privacy policies will apply.
+        </p>
+      </li>
+      <li>
+        <h4>Changes to this Privacy Policy</h4>
+        <p>
+          We may update this Privacy Policy from time to time. Updates will be
+          published on this page, with a revised effective date. Please review
+          periodically.
+        </p>
+      </li>
+      <li>
+        <h4>Contact Us</h4>
+        <p>
+          For questions, requests, or complaints regarding this Privacy Policy:{" "}
+          <strong>Mathematics.com.au Pty Ltd</strong><br />
+          Suite 7, 4–10 Hillcrest Road<br />
+          Pennant Hills NSW 2120<br />
+          Australia<br />
+          Email: <a href="mailto:privacy@mathsonline.com.au"
+            >privacy@mathsonline.com.au</a
+          >
+        </p>
+      </li>
+    </ol>
+  </LegalText>
 </BaseLayout>
