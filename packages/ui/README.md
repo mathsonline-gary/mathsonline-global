@@ -18,7 +18,7 @@ The CLI writes it to `src/components/` and its CSS variables to `src/styles/glob
 
 `cn` is imported from shadcn's `cn` package, as everything the CLI generates does, in this package
 and in an app. The CLI adds that dependency to this package only, so an app that uses `cn` declares
-`"cn": "catalog:"` itself; pnpm does not let it borrow this package's. `lib/utils.ts` stays because
+`cn` itself; pnpm does not let it borrow this package's. `lib/utils.ts` stays because
 `components.json` names it.
 
 ## Rules

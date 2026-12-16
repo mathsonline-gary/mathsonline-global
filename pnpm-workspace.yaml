@@ -4,28 +4,26 @@ packages:
 
 strictPeerDependencies: false
 
-savePrefix: ""
 minimumReleaseAge: 1440
 
 catalog:
-  "@astrojs/check": 0.9.12
-  "@astrojs/react": 7.1.10
-  "@base-ui/react": 1.9.0
-  "@tailwindcss/vite": 4.3.5
-  "@types/react": 19.3.3
-  "@types/react-dom": 19.3.0
-  astro: 7.5.1
-  class-variance-authority: 0.7.1
-  cn: 0.5.2
-  eslint: 10.17.0
-  lucide-react: 1.91.0
-  react: 19.3.1
-  react-dom: 19.3.1
-  tailwindcss: 4.3.5
-  # 6.0.x, the last 6 release. 7 ships no compiler JS API (only `unstable/*`), which
-  # typescript-eslint (peer <6.1.0), @astrojs/check (^5 || ^6) and openapi-typescript all run on.
-  typescript: 6.0.3
-  vitest: 5.1.2
+  # React runtime and types: packages/ui and packages/purchase ship .tsx source each app compiles,
+  # so a second copy breaks hooks at runtime or JSX types at check time.
+  "@types/react": ^19.3.3
+  "@types/react-dom": ^19.3.0
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  # Tailwind: packages/ui's CSS imports tailwindcss while each app's Vite plugin compiles it.
+  "@tailwindcss/vite": ^4.3.5
+  tailwindcss: ^4.3.5
+  # Shared dev tooling, kept in step so every package lints, type-checks and tests alike, and so
+  # the majors @workspace/eslint-config depends on are held in one place.
+  eslint: ^10.17.0
+  # Held on 6 (Dependabot ignores its majors). 7 ships no compiler JS API (only `unstable/*`),
+  # which typescript-eslint (peer <6.1.0), @astrojs/check (^5 || ^6) and openapi-typescript all
+  # run on. Lift the hold when all three support 7.
+  typescript: ^6.0.3
+  vitest: ^5.1.2
 
 allowBuilds:
   # Install-time analytics, pulled in transitively by Prism. Declined — but the entry is required,
