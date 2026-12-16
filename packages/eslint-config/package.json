@@ -6,10 +6,13 @@
   "exports": {
     "./base": "./base.js"
   },
+  "peerDependencies": {
+    "eslint": "catalog:"
+  },
   "devDependencies": {
-    "@eslint/js": "10.0.1",
+    "@eslint/js": "^10.0.1",
     "eslint": "catalog:",
-    "eslint-config-prettier": "10.2.0",
-    "typescript-eslint": "8.75.0"
+    "eslint-config-prettier": "^10.2.0",
+    "typescript-eslint": "^8.75.0"
   }
 }

@@ -73,22 +73,39 @@ CI uses no secrets, so pull requests from forks run it. `.github/workflows/**` i
 
 ## Dependencies
 
-**A dependency used by two or more packages goes through the catalog** in `pnpm-workspace.yaml`,
-and each of those packages declares it as `catalog:`, so one change upgrades every package. So
-does one that must resolve to a single copy once a second app arrives (`react`, `react-dom`, their
-types, `typescript`, `tailwindcss`: two Reacts break hooks at runtime), and one that must move in
-step with another package's dependency, and one every storefront will use (`astro` and its
-integrations): it enters the catalog with the first storefront, so the next one starts on the same
-version. Any other dependency one package uses stays in that package's `package.json`. An entry
-stays in the catalog when its use drops back to one package: moving it out and in again is churn,
-not information.
+**Each package declares its own dependencies by default**, a storefront's framework and its
+integrations included (`astro`, `@astrojs/*`), so one app upgrades without the others following.
 
-**Every version is exact**, in the catalog and in each `package.json`: no `^` or `~`. Tools that
-write `package.json` themselves (`shadcn add`, `astro add`) write `^`, so remove it by hand after
-running them.
+**The catalog holds only what must resolve to one version**, not whatever two packages happen to
+use. It is the single default `catalog:` in `pnpm-workspace.yaml`, grouped by comments that say
+why: the React runtime and types (`packages/ui` and `packages/purchase` ship `.tsx` that each app
+compiles, so a second copy breaks hooks or JSX types), Tailwind (the UI package's CSS imports
+`tailwindcss` while the app's Vite plugin compiles it), and the shared dev tooling (`typescript`,
+`eslint`, `vitest`, so every package lints, type-checks and tests alike). A package uses an entry
+as `catalog:`.
 
-When a tool does not yet support a dependency's newest major, pin the latest version it does
-support and say why in a comment beside the catalog entry.
+**No named catalogs for grouping.** They are for one case: a major migrating piecemeal, when some
+apps take a new major of a catalog entry and others cannot yet. The default catalog keeps the old
+major, and the apps that move first use a named catalog for the new one (`catalog:react20`), never
+a hand pin. While both majors live, the shared packages declare a peer range covering both, pass
+`check-types` and tests under each, and every app still loads one React. When the last app moves,
+the default catalog takes the new major and the named catalog is deleted.
+
+**Root-only tools** (prettier and its plugins, husky, lint-staged, turbo) stay in the root
+`package.json`, not in the catalog.
+
+**A shared package declares what its consumer must provide as a peer**, starting at the version it
+is tested against, and also as a dev dependency for its own tests: `react`/`react-dom` in
+`packages/ui` and `packages/purchase`, `eslint` in `@workspace/eslint-config`, each as `catalog:`.
+Internal packages are `workspace:*`.
+
+**Every npm version is `^x.y.z`**, the form `pnpm add`, `astro add` and `shadcn add` write. `^` holds a
+`0.x` dependency to its minor. `pnpm-lock.yaml`, installed with `--frozen-lockfile` in CI, fixes
+the exact resolved versions.
+
+**A dependency held below a major** keeps its range on the old major, with a comment beside it
+naming the blocker and a Dependabot `ignore` for its `version-update:semver-major` in
+`.github/dependabot.yml`. Remove both when the blocker clears.
 
 ## Tests
 

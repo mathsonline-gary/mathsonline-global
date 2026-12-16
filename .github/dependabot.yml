@@ -7,15 +7,26 @@ updates:
       interval: weekly
     cooldown:
       default-days: 1
+    ignore:
+      # TypeScript is held on 6: pnpm-workspace.yaml names the blockers. Remove this with that hold.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
-      # Dependabot puts an update in the first group it matches, so `react` precedes
-      # npm-minor-and-patch and its majors move with its types.
+      # Each group's packages ship majors together and break when split, so their majors share a PR.
       react:
         patterns:
           - react
           - react-dom
           - "@types/react"
           - "@types/react-dom"
+      tailwind:
+        patterns:
+          - tailwindcss
+          - "@tailwindcss/vite"
+      eslint:
+        patterns:
+          - eslint
+          - "@eslint/js"
       npm-minor-and-patch:
         update-types: [minor, patch]
 
