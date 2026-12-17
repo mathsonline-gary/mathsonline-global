@@ -8,11 +8,18 @@ new-order form only; each other flow's form arrives with that flow.
 import { PurchaseForm } from "@workspace/purchase";
 ---
 
-<PurchaseForm client:load brand={brand} pricing={pricing} preselectedPricingCode={planId} />
+<PurchaseForm
+  client:load
+  pricing={pricing}
+  preselectedPricingCode={planId}
+  termsUrl="https://www.example.com/terms-and-conditions"
+  recaptchaSiteKey={siteKey}
+/>
 ```
 
-`brand` and `pricing` are the `/api/v2` payloads as they arrive, snake_case and nested: there is no
-mapping layer between the wire and these props.
+`pricing` is the `/api/v2` payload as it arrives, snake_case and nested: there is no mapping layer
+between the wire and it. Every other prop is the plain value a component needs: the storefront
+decides where it comes from (membership, its own config), and the components fetch nothing.
 
 ## Rules
 

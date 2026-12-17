@@ -27,17 +27,21 @@ const pathname = Astro.url.pathname.replace(/(\/index)?\.html$/, "") || "/";
 const canonical = new URL(pathname, Astro.site);
 
 // The header is a React island, which cannot use <Image>: it gets optimised URLs instead.
-const headerImages = Object.fromEntries(
-  await Promise.all(
-    Object.entries({
-      logo: { src: logo, width: 360 },
-      primary: { src: primary, width: 288 },
-      primaryHover: { src: primaryHover, width: 288 },
-      secondary: { src: secondary, width: 288 },
-      secondaryHover: { src: secondaryHover, width: 288 },
-    }).map(async ([key, options]) => [key, (await getImage(options)).src]),
+const logoImage = await getImage({ src: logo, width: 360 });
+const headerImages = {
+  logo: {
+    src: logoImage.src,
+    width: logoImage.attributes.width,
+    height: logoImage.attributes.height,
+  },
+  ...Object.fromEntries(
+    await Promise.all(
+      Object.entries({ primary, primaryHover, secondary, secondaryHover }).map(
+        async ([key, src]) => [key, (await getImage({ src, width: 288 })).src],
+      ),
+    ),
   ),
-) as HeaderImages;
+} as HeaderImages;
 ---
 
 <!doctype html>
@@ -46,7 +50,6 @@ const headerImages = Object.fromEntries(
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="robots" content="noindex" />
     <meta
       name="classification"
       content="education, e-learning, tuition, tutorial"
@@ -57,6 +60,7 @@ const headerImages = Object.fromEntries(
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
     {

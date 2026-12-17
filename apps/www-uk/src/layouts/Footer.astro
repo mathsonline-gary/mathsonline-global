@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 
 import logo from "@/assets/images/mathsonline-uk-logo.png";
+import { SUPPORT_PHONE } from "@/config/brand";
 
 const columns = [
   [
@@ -15,8 +16,6 @@ const columns = [
   ],
   [{ href: "/contact", label: "Contact" }],
 ];
-
-const phone = "+44 20 1234 5678";
 ---
 
 <footer class="bg-background px-8 py-8 sm:px-6 md:px-8 md:py-15 2xl:py-20">
@@ -52,6 +51,6 @@ const phone = "+44 20 1234 5678";
     <span class="hidden md:inline" aria-hidden="true">•</span>
     <a href="/privacy-policy">Privacy Policy</a>
     <span class="hidden md:inline" aria-hidden="true">•</span>
-    <a href={`tel:${phone.replaceAll(" ", "")}`}>{phone}</a>
+    <a href={`tel:${SUPPORT_PHONE.replace(/\D/g, "")}`}>{SUPPORT_PHONE}</a>
   </div>
 </footer>

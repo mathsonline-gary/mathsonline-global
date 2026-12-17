@@ -2,10 +2,14 @@
 import { defineConfig, envField, fontProviders } from "astro/config";
 
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  integrations: [react()],
+  integrations: [
+    react(),
+    sitemap({ filter: (page) => !page.endsWith("/purchase") }),
+  ],
 
   site: "https://www.mathsonline.co",
 
@@ -36,6 +40,11 @@ export default defineConfig({
         access: "public",
         url: true,
         default: "https://www.mathsonline.com.au",
+      }),
+      RECAPTCHA_SITE_KEY: envField.string({
+        context: "client",
+        access: "public",
+        optional: true,
       }),
     },
   },

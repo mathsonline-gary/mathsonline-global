@@ -21,7 +21,7 @@ import {
 import { cn } from "cn";
 
 export interface HeaderImages {
-  logo: string;
+  logo: { src: string; width: number; height: number };
   primary: string;
   primaryHover: string;
   secondary: string;
@@ -81,9 +81,9 @@ export default function Header({
         <div className="mx-auto flex w-full max-w-screen-2xl items-center justify-between py-2 lg:py-3">
           <a href="/" aria-label="MathsOnline home">
             <img
-              src={images.logo}
+              {...images.logo}
               alt="MathsOnline"
-              className="h-14 w-auto object-contain lg:h-18"
+              className="h-14 w-auto lg:h-18"
             />
           </a>
 
