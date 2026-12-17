@@ -43,7 +43,7 @@ What an application composes from them stays in that application until a second 
 
 ## Getting started
 
-Requires Node 26 and pnpm 11. The back end additionally needs PHP 8.5 and Composer.
+Requires Node 22.23.4 or later (Astro's minimum) and pnpm 11. The back end additionally needs PHP 8.5 and Composer.
 
 ```bash
 pnpm install
