@@ -1,0 +1,256 @@
+---
+import type { ImageMetadata } from "astro";
+import { Image, getImage } from "astro:assets";
+import { cn } from "cn";
+import { MenuIcon } from "lucide-react";
+
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NavigationMenuVariants,
+} from "@/components/starwind/navigation-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/starwind/sheet";
+import { Button } from "@/components/starwind/button";
+import logo from "@/assets/images/mathsonline-uk-logo.png";
+import primary from "@/assets/images/elem-bg-default2-1.jpg";
+import primaryHover from "@/assets/images/elem-bg-hover-2.jpg";
+import secondary from "@/assets/images/senior-bg-default-1.jpg";
+import secondaryHover from "@/assets/images/senior-bg-hover-1.jpg";
+import teacher from "@/assets/images/teacher-bg-default.png";
+import teacherHover from "@/assets/images/teacher-bg-hover.png";
+
+interface Props {
+  currentPath: string;
+  learningPlatformUrl: string;
+}
+
+const { currentPath, learningPlatformUrl } = Astro.props;
+
+const pages = [
+  { href: "/about", label: "About" },
+  { href: "/testimonials", label: "Testimonials" },
+  { href: "/faqs", label: "FAQs" },
+  { href: "/contact", label: "Contact" },
+];
+
+const joinNow = { href: "/purchase", label: "Join Now" };
+
+const logins = [
+  { path: "/login/student", label: "Student Login" },
+  { path: "/login/teacher", label: "Teacher Login" },
+  { path: "/login/parent", label: "Parent Login" },
+];
+
+const tile = async (src: ImageMetadata) =>
+  `url('${(await getImage({ src, width: 288 })).src}')`;
+
+const audiences = [
+  {
+    href: "/elementary-school",
+    label: "Primary",
+    image: await tile(primary),
+    hoverImage: await tile(primaryHover),
+  },
+  {
+    href: "/high-school",
+    label: "Secondary",
+    image: await tile(secondary),
+    hoverImage: await tile(secondaryHover),
+  },
+  {
+    href: "/for-teachers",
+    label: "For Teachers",
+    image: await tile(teacher),
+    hoverImage: await tile(teacherHover),
+  },
+];
+
+const isCurrent = (href: string) => currentPath === href;
+
+const linkStyle = cn(
+  NavigationMenuVariants.navigationMenuTrigger(),
+  "bg-transparent text-lg! font-light hover:bg-transparent! hover:text-brand-blue focus:bg-transparent! data-active:bg-transparent data-active:text-brand-blue data-[state=open]:bg-transparent",
+);
+
+const mobileLink =
+  "block border-b border-border py-4 hover:text-brand-blue aria-[current=page]:text-brand-blue";
+const mobileNested = cn(mobileLink, "px-10 py-3 last:border-b-0");
+---
+
+<header class="sticky top-0 z-40 bg-background shadow">
+  <div class="section-container">
+    <div
+      class="mx-auto flex w-full max-w-screen-2xl items-center justify-between py-2 lg:py-3"
+    >
+      <a href="/" aria-label="MathsOnline home">
+        <Image
+          src={logo}
+          width={360}
+          alt="MathsOnline"
+          loading="eager"
+          class="h-14 w-auto lg:h-18"
+        />
+      </a>
+
+      <NavigationMenu align="end" class="hidden lg:flex">
+        <NavigationMenuList class="gap-4">
+          <NavigationMenuItem value="audiences">
+            <NavigationMenuTrigger class={linkStyle} showIcon={false}>
+              Who is it for?
+            </NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul class="grid w-120 grid-cols-3 gap-2 p-4">
+                {
+                  audiences.map((audience) => (
+                    <li>
+                      <NavigationMenuLink
+                        href={audience.href}
+                        active={isCurrent(audience.href)}
+                        class="group/audience flex-col items-start text-lg! font-medium hover:bg-transparent data-active:bg-transparent data-active:text-brand-blue"
+                      >
+                        <span
+                          aria-hidden="true"
+                          class="block size-36 bg-(image:--image) bg-cover bg-center transition duration-300 group-hover/audience:bg-(image:--hover-image)"
+                          style={{
+                            "--image": audience.image,
+                            "--hover-image": audience.hoverImage,
+                          }}
+                        />
+                        {audience.label}
+                      </NavigationMenuLink>
+                    </li>
+                  ))
+                }
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+
+          {
+            pages.map((page) => (
+              <NavigationMenuItem>
+                <a
+                  href={page.href}
+                  aria-current={isCurrent(page.href) ? "page" : undefined}
+                  data-active={isCurrent(page.href) ? "" : undefined}
+                  class={linkStyle}
+                >
+                  {page.label}
+                </a>
+              </NavigationMenuItem>
+            ))
+          }
+
+          <NavigationMenuItem>
+            <a
+              href={joinNow.href}
+              aria-current={isCurrent(joinNow.href) ? "page" : undefined}
+              data-active={isCurrent(joinNow.href) ? "" : undefined}
+              class={cn(linkStyle, "font-bold")}
+            >
+              {joinNow.label}
+            </a>
+          </NavigationMenuItem>
+
+          <NavigationMenuItem value="login">
+            <NavigationMenuTrigger
+              class={cn(linkStyle, "font-bold")}
+              showIcon={false}
+            >
+              Login
+            </NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul class="flex w-64 flex-col px-6 py-2">
+                {
+                  logins.map((login) => (
+                    <li class="border-b border-border last:border-b-0">
+                      <NavigationMenuLink
+                        href={`${learningPlatformUrl}${login.path}`}
+                        class="rounded-none px-0 py-4 text-lg! hover:bg-transparent hover:text-brand-blue"
+                      >
+                        {login.label}
+                      </NavigationMenuLink>
+                    </li>
+                  ))
+                }
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+        </NavigationMenuList>
+      </NavigationMenu>
+
+      <Sheet class="lg:hidden">
+        <SheetTrigger asChild>
+          <Button variant="ghost" size="icon-lg" aria-label="Open navigation menu">
+            <MenuIcon className="size-7" />
+          </Button>
+        </SheetTrigger>
+        <SheetContent side="right" class="overflow-y-auto">
+          <SheetHeader>
+            <SheetTitle>Menu</SheetTitle>
+          </SheetHeader>
+          <nav aria-label="Main" class="flex flex-col text-lg">
+            <div class="border-b border-border">
+              <p class="px-6 pt-4 pb-2">Who is it for?</p>
+              <div class="flex flex-col bg-muted/50">
+                {
+                  audiences.map((audience) => (
+                    <a
+                      href={audience.href}
+                      aria-current={isCurrent(audience.href) ? "page" : undefined}
+                      class={mobileNested}
+                    >
+                      {audience.label}
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+            {
+              pages.map((page) => (
+                <a
+                  href={page.href}
+                  aria-current={isCurrent(page.href) ? "page" : undefined}
+                  class={cn(mobileLink, "px-6")}
+                >
+                  {page.label}
+                </a>
+              ))
+            }
+            <a
+              href={joinNow.href}
+              aria-current={isCurrent(joinNow.href) ? "page" : undefined}
+              class={cn(mobileLink, "px-6 font-bold")}
+            >
+              {joinNow.label}
+            </a>
+            <div class="border-b border-border">
+              <p class="px-6 pt-4 pb-2 font-bold">Login</p>
+              <div class="flex flex-col bg-muted/50">
+                {
+                  logins.map((login) => (
+                    <a
+                      href={`${learningPlatformUrl}${login.path}`}
+                      class={mobileNested}
+                    >
+                      {login.label}
+                    </a>
+                  ))
+                }
+              </div>
+            </div>
+          </nav>
+        </SheetContent>
+      </Sheet>
+    </div>
+  </div>
+</header>

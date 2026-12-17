@@ -11,9 +11,17 @@ The `MOL_UK` storefront. The rules every storefront follows are under "Storefron
   `AudienceStats`), a list rendered from data (`Testimonials`) or a primitive (`CtaLink`). A
   section whose copy differs per page stays in each page, its layout repeated, never a shell
   filled through slots or props.
-- **React is for what hydrates**: the header (`client:load`), interactive sections and the flow
-  forms. Reach for HTML and CSS first (`<details>`, scroll-snap); add an island, `client:visible`,
-  only when the behaviour needs JS. shadcn primitives render in `.astro` with no `client:` directive.
-- **Add shadcn components from here** with `pnpm dlx shadcn@latest add <component>`; it installs
-  into `packages/ui`. `src/styles/global.css` imports the shared base and adds only the UK brand:
-  its colours, fonts and the `@source` for the flow forms.
+- **React is for what hydrates**: interactive sections and the flow forms. Reach for HTML and CSS
+  first (`<details>`, scroll-snap), then a Starwind component; add an island, `client:visible`,
+  only when the behaviour needs React.
+- **Starwind UI for this app's own pages**, installed as source in `src/components/starwind` with
+  `pnpm dlx starwind@latest add <component>`. The header is Astro, on Starwind's navigation menu
+  and sheet. A Field needs an owning `Form.Root` (`@starwind-ui/astro/form`), or it shows native
+  validity errors on load.
+- **The flow forms stay shadcn**: `/purchase` renders `packages/purchase`, built on `packages/ui`.
+  Add shadcn components from here with `pnpm dlx shadcn@latest add <component>`; it installs into
+  `packages/ui`.
+- **Two stylesheets, one brand.** `src/styles/starwind.css` is the Tailwind entry for
+  `BaseLayout` (Starwind's theme); `src/styles/purchase.css` is the entry for `PurchaseLayout`
+  (the shared shadcn base and the `@source` for the flow forms). Both import `brand.css` (UK
+  colours, fonts, utilities) and map their own semantic tokens to it in `:root`.

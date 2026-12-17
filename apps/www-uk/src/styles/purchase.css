@@ -1,0 +1,17 @@
+/* /purchase only: the flow forms in packages/purchase are shadcn, so they keep its base. */
+@import "@workspace/ui/globals.css";
+@import "./brand.css";
+
+@source "../../../../packages/purchase/src";
+
+:root {
+  --foreground: var(--color-brand-navy);
+  --card-foreground: var(--color-brand-navy);
+  --popover-foreground: var(--color-brand-navy);
+  --primary: var(--color-brand-navy);
+  --primary-foreground: oklch(1 0 0);
+  --secondary-foreground: var(--color-brand-navy);
+  --accent: var(--color-brand-teal);
+  --accent-foreground: var(--color-brand-navy);
+  --ring: var(--color-brand-blue);
+}

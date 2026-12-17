@@ -1,19 +1,12 @@
 ---
-import { Font, getImage } from "astro:assets";
+import { Font } from "astro:assets";
 import { MATHSONLINE_AU_URL } from "astro:env/client";
 import { ArrowUpIcon } from "lucide-react";
 
-import Header, { type HeaderImages } from "@/components/Header";
-import { Button } from "@workspace/ui/components/button";
+import { Button } from "@/components/starwind/button";
+import Header from "@/components/Header.astro";
 import Footer from "@/layouts/Footer.astro";
-import "@/styles/global.css";
-import logo from "@/assets/images/mathsonline-uk-logo.png";
-import primary from "@/assets/images/elem-bg-default2-1.jpg";
-import primaryHover from "@/assets/images/elem-bg-hover-2.jpg";
-import secondary from "@/assets/images/senior-bg-default-1.jpg";
-import secondaryHover from "@/assets/images/senior-bg-hover-1.jpg";
-import teacher from "@/assets/images/teacher-bg-default.png";
-import teacherHover from "@/assets/images/teacher-bg-hover.png";
+import "@/styles/starwind.css";
 
 interface Props {
   title?: string;
@@ -27,30 +20,6 @@ const learningPlatformUrl = MATHSONLINE_AU_URL.replace(/\/+$/, "");
 // build.format "file" makes the build's pathname /about.html; the site serves it at /about.
 const pathname = Astro.url.pathname.replace(/(\/index)?\.html$/, "") || "/";
 const canonical = new URL(pathname, Astro.site);
-
-// The header is a React island, which cannot use <Image>: it gets optimised URLs instead.
-const logoImage = await getImage({ src: logo, width: 360 });
-const headerImages = {
-  logo: {
-    src: logoImage.src,
-    width: logoImage.attributes.width,
-    height: logoImage.attributes.height,
-  },
-  ...Object.fromEntries(
-    await Promise.all(
-      Object.entries({
-        primary,
-        primaryHover,
-        secondary,
-        secondaryHover,
-        teacher,
-        teacherHover,
-      }).map(
-        async ([key, src]) => [key, (await getImage({ src, width: 288 })).src],
-      ),
-    ),
-  ),
-} as HeaderImages;
 ---
 
 <!doctype html>
@@ -75,9 +44,7 @@ const headerImages = {
     {
       !hideHeaderFooter && (
         <Header
-          client:load
           currentPath={pathname}
-          images={headerImages}
           learningPlatformUrl={learningPlatformUrl}
         />
       )
@@ -90,7 +57,8 @@ const headerImages = {
     <Button
       id="back-to-top"
       aria-label="Back to top"
-      className="invisible fixed right-5 bottom-5 size-14 rounded-sm bg-black text-brand-sky opacity-0 shadow-2xl transition-all duration-1000 hover:bg-black hover:text-brand-sky-light data-visible:visible data-visible:opacity-100 [&_svg:not([class*='size-'])]:size-7"
+      size="icon"
+      class="invisible fixed right-5 bottom-5 size-14 rounded-sm bg-black text-brand-sky opacity-0 shadow-2xl transition-all duration-1000 hover:bg-black hover:text-brand-sky-light data-visible:visible data-visible:opacity-100 [&_svg:not([class*='size-'])]:size-7"
     >
       <ArrowUpIcon />
     </Button>

@@ -9,3 +9,6 @@ vendor/
 
 **/.agents/skills/
 **/.claude/skills/
+
+# Starwind components stay as its CLI writes them, so `starwind add --overwrite` diffs cleanly.
+apps/www-uk/src/components/starwind/

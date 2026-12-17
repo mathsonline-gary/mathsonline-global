@@ -1,7 +1,4 @@
-@import "@workspace/ui/globals.css";
-
-@source "../../../../packages/purchase/src";
-
+/* The UK brand, shared by starwind.css (marketing pages) and purchase.css (the flow forms). */
 @theme {
   --color-brand-navy: #00154a;
   --color-brand-blue: #1865f2;
@@ -31,18 +28,6 @@
   --container-section: 71.25rem;
   --container-reading: 49rem;
   --container-wide: 125rem;
-}
-
-:root {
-  --foreground: var(--color-brand-navy);
-  --card-foreground: var(--color-brand-navy);
-  --popover-foreground: var(--color-brand-navy);
-  --primary: var(--color-brand-navy);
-  --primary-foreground: oklch(1 0 0);
-  --secondary-foreground: var(--color-brand-navy);
-  --accent: var(--color-brand-teal);
-  --accent-foreground: var(--color-brand-navy);
-  --ring: var(--color-brand-blue);
 }
 
 @utility section-container {

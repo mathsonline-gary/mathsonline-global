@@ -15,7 +15,7 @@
     {
       "files": "apps/www-uk/**",
       "options": {
-        "tailwindStylesheet": "./apps/www-uk/src/styles/global.css"
+        "tailwindStylesheet": "./apps/www-uk/src/styles/starwind.css"
       }
     }
   ]
