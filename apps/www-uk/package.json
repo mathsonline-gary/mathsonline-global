@@ -20,9 +20,9 @@
     "@workspace/api-client": "workspace:*",
     "@workspace/purchase": "workspace:*",
     "@workspace/ui": "workspace:*",
-    "astro": "^7.5.1",
+    "astro": "^7.5.2",
     "cn": "^0.5.2",
-    "lucide-react": "^1.91.0",
+    "lucide-react": "^1.92.0",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

@@ -9,7 +9,7 @@ minimumReleaseAge: 1440
 catalog:
   # React runtime and types: packages/ui and packages/purchase ship .tsx source each app compiles,
   # so a second copy breaks hooks at runtime or JSX types at check time.
-  "@types/react": ^19.3.3
+  "@types/react": ^19.3.4
   "@types/react-dom": ^19.3.0
   react: ^19.3.1
   react-dom: ^19.3.1
