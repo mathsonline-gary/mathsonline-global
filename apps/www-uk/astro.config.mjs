@@ -8,7 +8,6 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   integrations: [
     react(),
-    // The checkout is noindex, so it stays out of the sitemap.
     sitemap({ filter: (page) => !page.endsWith("/purchase") }),
   ],
 
@@ -42,7 +41,6 @@ export default defineConfig({
         url: true,
         default: "https://www.mathsonline.com.au",
       }),
-      // The brand's reCAPTCHA site key, publishable. Unset, the purchase form renders no reCAPTCHA.
       RECAPTCHA_SITE_KEY: envField.string({
         context: "client",
         access: "public",

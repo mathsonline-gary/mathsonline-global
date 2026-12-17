@@ -16,7 +16,6 @@ export function Purchase() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
 
-    // Brand settings rarely change, so they come from config, not GET /brands/{brandCode}.
     api()
       .GET("/brands/{brandCode}/pricing", {
         params: {
