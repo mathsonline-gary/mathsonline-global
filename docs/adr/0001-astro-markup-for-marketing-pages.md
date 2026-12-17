@@ -22,8 +22,13 @@ files, so every image would need a `getImage()` pass in the route.
 On a storefront's marketing pages:
 
 - A page is an `.astro` file of plain markup, its copy inline, styled with Tailwind and the brand
-  theme. A section used on two or more pages becomes an `.astro` component; a section used once
-  stays in its page.
+  theme. A component holds only what is the same everywhere it appears: a section whose content
+  is identical on every page (the FAQ, the audience stats), a list whose item markup repeats and
+  takes its items as data (testimonial cards), or a primitive such as the CTA link. A section
+  whose layout repeats but whose copy differs stays in each page's markup, layout included: it is
+  not passed into a shared shell through slots and props. A section used once
+  stays in its page. (Amended 2026-12-17: it read "a section used on two or more pages becomes
+  an `.astro` component", which produced slot-and-prop shells that hid each page's markup.)
 - Static images use Astro's `<Image>` from local assets.
 - React is for what hydrates in the browser (`client:*`): the header, interactive sections and the
   flow forms. shadcn primitives from `packages/ui` may render inside `.astro` with no `client:`

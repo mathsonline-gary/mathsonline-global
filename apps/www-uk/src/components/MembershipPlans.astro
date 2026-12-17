@@ -8,27 +8,25 @@ import background from "@/assets/images/Math-online-podcast-s4-hero-bg-img.jpg";
 import cardBackground from "@/assets/images/Math-online-podcast-s4-inner-hero-bg-img.jpg";
 import checkIcon from "@/assets/images/Math-online-podcast-s4-icon-check.svg";
 
-interface Plan {
-  name: string;
-  audience: string;
-  save: string;
-  monthly: string;
-  yearly: string;
-  yearlySave: string;
-}
-
-interface Props {
-  plans: Plan[];
-  subject?: string;
-}
-
-const {
-  plans,
-  subject = "maths",
-} = Astro.props;
+const plans = [
+  {
+    name: "Single Membership",
+    audience: "for 1 child including",
+    monthly: "£18.95",
+    yearly: "£119",
+    yearlySave: "£108",
+  },
+  {
+    name: "Family Membership",
+    audience: "for more than 1 child including",
+    monthly: "£29.95",
+    yearly: "£199",
+    yearlySave: "£160",
+  },
+];
 
 const features = [
-  `1400+ video tutorials and on-demand ${subject} lessons`,
+  "1400+ video tutorials and on-demand maths lessons",
   "Interactive questions to test their new skills with immediate marking",
   "2240+ worksheets and solutions to put their new knowledge to the test",
   "Ongoing progress reports to track how they are going",
@@ -64,7 +62,7 @@ const features = [
             <ul class="mt-6 space-y-3 text-left text-sm text-brand-navy md:text-base">
               {[
                 ...features,
-                `Upgrade to a yearly membership and save ${plan.save}`,
+                `Upgrade to a yearly membership and save ${plan.yearlySave}`,
               ].map((feature) => (
                 <li class="relative ml-3 rounded-lg bg-white py-3 pr-4 pl-7">
                   <Image

@@ -21,8 +21,8 @@ export default defineConfig({
   build: { format: "file" },
 
   redirects: {
-    "/primary-school": "/primary",
-    "/secondary-school": "/secondary",
+    "/primary-school": "/elementary-school",
+    "/secondary-school": "/high-school",
     "/faq": "/faqs",
     "/termsconditions": "/terms-and-conditions",
     "/privacypolicy": "/privacy-policy",

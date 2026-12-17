@@ -1,19 +1,33 @@
 ---
-import LegalText from "@/components/LegalText.astro";
-import PageHero from "@/components/PageHero.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import heroBackground from "@/assets/images/math-online-faqs-s1-hero-bg-img.jpg";
+import { Image } from "astro:assets";
 ---
 
 <BaseLayout
   title="MathsOnline - Privacy Policy"
   description="How MathsOnline collects, uses and protects your personal information."
 >
-  <PageHero image={heroBackground}>
-    <h1>Privacy Policy</h1>
-  </PageHero>
+  <section
+    class="relative isolate overflow-hidden bg-brand-blue-deep py-5 text-center text-white md:py-16"
+  >
+    <Image
+      src={heroBackground}
+      alt=""
+      layout="full-width"
+      priority
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div
+      class="section-container [&_h1]:text-title [&_h1]:font-bold [&_p]:mx-auto [&_p]:mt-4 [&_p]:max-w-3xl [&_p]:text-lg md:[&_p]:text-xl"
+    >
+      <h1>Privacy Policy</h1>
+    </div>
+  </section>
 
-  <LegalText>
+  <div
+    class="section-container py-12 text-lg leading-snug md:py-16 md:text-xl md:leading-[1.4] [&_a]:underline [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-medium md:[&_h2]:text-heading-sm [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-medium md:[&_h3]:text-2xl [&_h4]:text-xl [&_h4]:font-bold md:[&_h4]:text-2xl md:[&_h4]:font-medium [&_li>ul]:mt-3 [&_ol]:list-decimal [&_ol]:pl-6 md:[&_ol]:pl-10 [&_ol>li]:mt-8 [&_ol>li>p]:mt-4 [&_p]:mt-4 [&_table]:mt-4 [&_table]:w-full [&_table]:border-collapse [&_table]:text-base [&_td]:border [&_td]:border-border [&_td]:p-3 [&_th]:border [&_th]:border-border [&_th]:p-3 [&_tr:nth-child(even)]:bg-muted [&_ul]:mt-2 [&_ul]:list-disc [&_ol_ul]:list-[circle] [&_a]:wrap-anywhere [&_ul]:pl-6 [&_ul>li]:mt-3"
+  >
     <ol>
       <li>
         <h4>Data Controller</h4>
@@ -41,7 +55,7 @@ import heroBackground from "@/assets/images/math-online-faqs-s1-hero-bg-img.jpg"
           </li>
           <li>
             Payment details (processed securely by third parties such as Stripe
-            or PayPal – we do not store credit card information).
+            or PayPal — we do not store credit card information).
           </li>
           <li>
             Login credentials (name, email address for login and password
@@ -278,5 +292,5 @@ import heroBackground from "@/assets/images/math-online-faqs-s1-hero-bg-img.jpg"
         </p>
       </li>
     </ol>
-  </LegalText>
+  </div>
 </BaseLayout>

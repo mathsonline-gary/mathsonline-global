@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import { cn } from "cn";
 
-import CtaBand from "@/components/CtaBand.astro";
 import CtaLink from "@/components/CtaLink.astro";
 import Testimonials from "@/components/Testimonials.astro";
 import TrustedBy from "@/components/TrustedBy.astro";
@@ -31,6 +30,7 @@ import team from "@/assets/images/today-team-photo-tiff.jpg";
 import todayBackground from "@/assets/images/Math-Online-about-s3-hero-bg-img.jpg";
 import testimonialsBackground from "@/assets/images/math-online-thank-you-for-the-weekly-reviews-s4-hero-bg-img.jpg";
 import enjoyMaths from "@/assets/images/Math-Online-about-s5-right-img-.jpg";
+import ctaBackground from "@/assets/images/math-online-home-s9-hero-bg-img.jpg";
 
 const maps = [map2014, map2015, map2016, map2017, map2018, map2019];
 
@@ -43,31 +43,31 @@ const timeline = [
   },
   {
     year: "1997",
-    text: "Realizing that he could be doing more to support his students, Pat started creating computer video lessons to use with his tutoring students. He teamed up with his software developer brother Steve Murray, who was then producing sophisticated Treasury software for large financial institutions. Thus the two brothers and co-founders took the first steps on the journey which would in time become MathsOnline.",
+    text: "Realising that he could be doing more to support his students, Pat started creating computer video lessons to use with his tutoring students. He teamed up with his software developer brother Steve Murray, who was then producing sophisticated Treasury software for large financial institutions. Thus the two brothers and co-founders took the first steps on the journey which would in time become MathsOnline.",
     image: patAndSteve,
     alt: "Pat and Steve",
   },
   {
     year: "1998-2000",
-    text: "Two tutoring centers were established (with a business partner) where students had exclusive access to the newly created and innovative maths teaching software. Due to continued requests by both students and their parents, Pat and Steve decided to further develop the program into a stand-alone CD-ROM format. This way, many more families could benefit from the program, not just families which lived close to where we were operating the tutoring centers.",
+    text: "Two tutoring centres were established (with a business partner) where students had exclusive access to the newly created and innovative maths teaching software. Due to continued requests by both students and their parents, Pat and Steve decided to further develop the programme into a stand-alone CD-ROM format. This way, many more families could benefit from the programme, not just families which lived close to where we were operating the tutoring centres.",
     image: tutoringCentre,
     alt: "Tutoring Centre",
   },
   {
     year: "2001",
-    text: "The ongoing and remarkable success of students using the maths program in both the centers and in school pilot schemes, led to it being featured several times on national TV in Australia. And vast numbers of new students across the country were quick to jump on board to get their own copies of the CD-ROM program — at just a fraction of the cost that many were already spending on private maths tutoring.",
+    text: "The ongoing and remarkable success of students using the maths programme in both the centres and in school pilot schemes, led to it being featured several times on national TV in Australia. And vast numbers of new students across the country were quick to jump on board to get their own copies of the CD-ROM programme — at just a fraction of the cost that many were already spending on private maths tutoring.",
     image: aca,
     alt: "ACA",
   },
   {
     year: "2002 - 2004",
-    text: "The decision was made to close the tutoring centers, and to concentrate efforts fully on developing the software program. And since the world wide web (the internet) was becoming a pretty big thing, it made a lot of sense — to us at least — to try and figure out a way to stream our videos online. Not an easy task given that most homes only had dial-up internet in those days!",
+    text: "The decision was made to close the tutoring centres, and to concentrate efforts fully on developing the software program. And since the world wide web (the internet) was becoming a pretty big thing, it made a lot of sense — to us at least — to try and figure out a way to stream our videos online. Not an easy task given that most homes only had dial-up internet in those days!",
     image: computerWorking,
     alt: "",
   },
   {
     year: "2005-2006",
-    text: "As true internet pioneers in the education space, we launched MathsOnline in Australia – one of the world’s first online tutoring programs for students. Families around the country could now get help for their kids by streaming on-demand lessons direct to their homes. Seems so obvious now — it wasn’t way back then! It was also the first time the program left the shores of Australia, and hit the homes of students in the UK — a big moment for the company and the start of the next chapter of growth.",
+    text: "As true internet pioneers in the education space, we launched MathsOnline in Australia — one of the world’s first online tutoring programmes for students. Families around the country could now get help for their kids by streaming on-demand lessons direct to their homes. Seems so obvious now — it wasn’t way back then! It was also the first time the programme left the shores of Australia, and hit the homes of students in the UK — a big moment for the company and the start of the next chapter of growth.",
     image: firstWebsite,
     alt: "",
   },
@@ -75,7 +75,7 @@ const timeline = [
     year: "2007-2008",
     text: "McDonald’s Australia approached us to provide MathsOnline as a benefit to their school-aged crew members. This initiative proved to be an outstanding success and as a direct result…",
     image: maccasCrew,
-    alt: "Macca's Crew",
+    alt: "Macca’s Crew",
   },
   {
     year: "2009",
@@ -85,13 +85,13 @@ const timeline = [
   },
   {
     year: "2010-2011",
-    text: "MathsOnline expanded into New Zealand schools and homes, and we saw further proof of just how universally helpful this simple and practical maths tutoring program could be for everyone — not just for the Aussie and UK kids! Today our MathsBuddy program is in 360+ schools, with tens of thousands of kids using it at home across all parts of New Zealand.",
+    text: "MathsOnline expanded into New Zealand schools and homes, and we saw further proof of just how universally helpful this simple and practical maths tutoring programme could be for everyone — not just for the Aussie and UK kids! Today our MathsBuddy programme is in 360+ schools, with tens of thousands of kids using it at home across all parts of New Zealand.",
     image: kiwi,
     alt: "",
   },
   {
     year: "2012",
-    text: "The successful 3-year partnership with McDonald’s Australia concludes. The number of students currently using MathsOnline as their online tutor continues to grow, and the program is now also used in schools and homes in South Africa and Kenya.",
+    text: "The successful 3-year partnership with McDonald’s Australia concludes. The number of students currently using MathsOnline as their online tutor continues to grow, and the programme is now also used in schools and homes in South Africa and Kenya.",
     image: maccasAd,
     alt: "Maccas Ad",
   },
@@ -121,8 +121,8 @@ const timeline = [
 ---
 
 <BaseLayout
-  title="Transform Your Child's Maths Journey with MathsOnline: Tried, Tested and Proven Worldwide"
-  description="Discover the MathOnline method that's been tried, tested, and proven by hundreds of thousands of students worldwide. Join us on a journey that started with one classroom and evolved into a global success story. Get started with a FREE trial today and help your child excel in math without stress or pressure"
+  title="Transform Your Child’s Maths Journey with MathsOnline: Tried, Tested and Proven Worldwide"
+  description="Discover the MathsOnline method that’s been tried, tested, and proven by hundreds of thousands of students worldwide. Join us on a journey that started with one classroom and evolved into a global success story. Get started with a FREE trial today and help your child excel in maths without stress or pressure"
 >
   <section
     class="relative isolate overflow-hidden bg-brand-blue-deep px-5 py-8 text-center text-white md:py-16"
@@ -148,7 +148,7 @@ const timeline = [
         </p>
         <p>That simple idea became MathsOnline.</p>
         <p>
-          Today, the program has helped struggling learners find confidence,
+          Today, the programme has helped struggling learners find confidence,
           capable students move ahead at their own pace, and families take the
           stress out of homework time. Parents have told us it has made a real
           difference, not just in marks, but in mindset.
@@ -307,13 +307,25 @@ const timeline = [
     />
   </section>
 
-  <CtaBand>
-    <h2>Join 291,537 Students Succeeding With<br />MathsOnline</h2>
-    <p>
-      No matter your child’s age or ability, MathsOnline can help them build
-      skills, improve their results, and grow in confidence. Start your free
-      trial today and let them experience the difference for themselves.
-    </p>
-    <CtaLink href="/trial" class="mt-10">Get a FREE Trial</CtaLink>
-  </CtaBand>
+  <section class="relative isolate overflow-hidden bg-brand-blue-deep text-white">
+    <Image
+      src={ctaBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 hidden size-full object-cover lg:block"
+    />
+    <div class="section-container py-12 md:py-16 lg:py-20">
+      <div
+        class="lg:max-w-160 [&_h2]:text-heading [&_h2]:font-bold lg:[&_h2]:text-heading-lg [&_p]:mt-6 [&_p]:max-w-sm [&_p]:text-lg lg:[&_p]:max-w-xs"
+      >
+        <h2>Join 291,537 Students Succeeding With<br />MathsOnline</h2>
+        <p>
+          No matter your child’s age or ability, MathsOnline can help them build
+          skills, improve their results, and grow in confidence. Start your free
+          trial today and let them experience the difference for themselves.
+        </p>
+        <CtaLink href="/trial" class="mt-10">Get a FREE Trial</CtaLink>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

@@ -43,7 +43,7 @@ export function Purchase() {
   if (failed) {
     return (
       <p role="alert">
-        We couldn't load the membership options. Please refresh the page.
+        We couldn’t load the membership options. Please refresh the page.
       </p>
     );
   }

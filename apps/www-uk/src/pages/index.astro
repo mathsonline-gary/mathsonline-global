@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 
-import CtaBand from "@/components/CtaBand.astro";
 import CtaLink from "@/components/CtaLink.astro";
 import Testimonials from "@/components/Testimonials.astro";
 import TrialTypeDialog from "@/components/TrialTypeDialog.astro";
@@ -34,6 +33,7 @@ import lessonsArrow from "@/assets/images/math-online-home-s5-parrow.svg";
 import trustBackground from "@/assets/images/math-online-home-s6-hero-bg-img-104.jpg";
 import checkIcon from "@/assets/images/Math-online-podcast-s4-icon-check.svg";
 import student from "@/assets/images/math-online-home-s6-center-101-img.png";
+import ctaBackground from "@/assets/images/math-online-home-s9-hero-bg-img.jpg";
 
 const stats = [
   { value: "33", label: "Years Helping Students Learn" },
@@ -73,7 +73,7 @@ const worries = [
   },
   {
     question: "Do you feel like you’re always forcing them to do maths homework?",
-    answer: "You just want it to feel less stressful—and maybe even enjoyable…",
+    answer: "You just want it to feel less stressful — and maybe even enjoyable…",
   },
   {
     question:
@@ -156,7 +156,7 @@ const reasonCard =
           Helping your child unlock better grades
         </h1>
         <p class="mt-6 hidden max-w-xl text-xl md:block">
-          Transform your child’s maths results with expert online tutoring—no
+          Transform your child’s maths results with expert online tutoring — no
           more stress, battles, or guesswork. Whether they need to catch up,
           stay on track, or get ahead, MathsOnline is the flexible, affordable
           solution they’ll actually want to use.
@@ -262,13 +262,13 @@ const reasonCard =
           {
             title: "Primary",
             text: "Help your child gain confidence and a solid grasp of maths from the very start.",
-            href: "/primary",
+            href: "/elementary-school",
             image: primaryCard,
           },
           {
             title: "Secondary",
             text: "Help your child master GCSE maths and keep doors open for future opportunities.",
-            href: "/secondary",
+            href: "/high-school",
             image: secondaryCard,
           },
         ].map((card) => (
@@ -378,7 +378,7 @@ const reasonCard =
         <div class="space-y-6 text-lg md:text-xl">
           <p>
             And most of all, is your child struggling to thrive in their maths
-            classroom—and you want a resource they actually enjoy, to help them
+            classroom — and you want a resource they actually enjoy, to help them
             catch up or move ahead with confidence?
           </p>
           <p>
@@ -388,7 +388,7 @@ const reasonCard =
           </p>
           <p class="font-bold">
             If any of the above sound familiar or you’re simply looking for an
-            affordable way to support your child’s maths—MathsOnline can help.
+            affordable way to support your child’s maths — MathsOnline can help.
           </p>
         </div>
         <div class="mt-8 flex items-center gap-4 md:mt-9">
@@ -571,19 +571,31 @@ const reasonCard =
     </div>
   </section>
 
-  <CtaBand>
-    <h2>
-      Now’s the Time to Help Your Child Beat Maths Stress and See Real Progress
-    </h2>
-    <p>
-      Learning and understanding maths takes time. While it’s easy to fall
-      behind, with the right support it’s just as easy to catch up. MathsOnline
-      helps your child build confidence and make real progress, without stress
-      or pressure.
-    </p>
-    <p>
-      <strong>Get started today and watch their results and confidence grow.</strong>
-    </p>
-    <CtaLink href="/trial" class="mt-10">Get Started With a FREE Trial</CtaLink>
-  </CtaBand>
+  <section class="relative isolate overflow-hidden bg-brand-blue-deep text-white">
+    <Image
+      src={ctaBackground}
+      alt=""
+      layout="full-width"
+      class="absolute inset-0 -z-10 hidden size-full object-cover lg:block"
+    />
+    <div class="section-container py-12 md:py-16 lg:py-20">
+      <div
+        class="lg:max-w-160 [&_h2]:text-heading [&_h2]:font-bold lg:[&_h2]:text-heading-lg [&_p]:mt-6 [&_p]:max-w-sm [&_p]:text-lg lg:[&_p]:max-w-xs"
+      >
+        <h2>
+          Now’s the Time to Help Your Child Beat Maths Stress and See Real Progress
+        </h2>
+        <p>
+          Learning and understanding maths takes time. While it’s easy to fall
+          behind, with the right support it’s just as easy to catch up. MathsOnline
+          helps your child build confidence and make real progress, without stress
+          or pressure.
+        </p>
+        <p>
+          <strong>Get started today and watch their results and confidence grow.</strong>
+        </p>
+        <CtaLink href="/trial" class="mt-10">Get Started With a FREE Trial</CtaLink>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

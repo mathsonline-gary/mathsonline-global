@@ -31,13 +31,14 @@ import step3 from "@/assets/images/Math-online-for-teachers-s7-icons-3-img.svg";
 import step4 from "@/assets/images/Math-online-for-teachers-s7-icons-4-img.svg";
 import questionIcon from "@/assets/images/math-online-home-s4-circle-question-sign-icon-img.svg";
 import ctaArrow from "@/assets/images/math-online-thank-you-for-contact-us-s3-arrow-icon-img.svg";
+import AudienceStats from "@/components/AudienceStats.astro";
 
 const stats = [
   { value: "33", label: "Years Helping Students Learn" },
-  { value: "290,000", label: "Students Mastering Math" },
-  { value: "1,400", label: "Video Tutorials" },
-  { value: "23,700", label: "Teachers Using MathsOnline" },
-  { value: "1,386", label: "Schools Using MathsOnline Globally" },
+  { value: "291,000", short: "291k", label: "Students Mastering Maths" },
+  { value: "1,453", short: "1.45k", label: "Video Tutorials" },
+  { value: "23,700", short: "23.7k", label: "Teachers Using MathsOnline" },
+  { value: "1,392", short: "1.39k", label: "Schools Using MathsOnline Globally" },
 ];
 
 const quotesLeft = [
@@ -189,20 +190,7 @@ const quoteMark = "absolute -right-3 -bottom-3 w-9";
           Start My FREE Trial
         </CtaLink>
       </div>
-      <dl
-        class="mt-12 flex flex-wrap justify-center gap-y-8 text-center md:flex-nowrap md:divide-x md:divide-white/30"
-      >
-        {
-          stats.map((stat) => (
-            <div class="flex basis-full flex-col px-2 md:flex-1 md:px-4">
-              <dt class="order-2 mt-2 lg:text-lg md:text-xl">{stat.label}</dt>
-              <dd class="order-1 text-heading-sm font-bold md:text-4xl lg:text-heading-lg">
-                {stat.value}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
+      <AudienceStats stats={stats} />
     </div>
   </section>
 
@@ -293,7 +281,7 @@ const quoteMark = "absolute -right-3 -bottom-3 w-9";
     <div class="section-container">
       <div class="mx-auto max-w-3xl text-center">
         <h2 class="section-title">
-          It Can Feel Like You're Running Into a Brick Wall...
+          It Can Feel Like You’re Running Into a Brick Wall…
         </h2>
         <p class="mt-4 text-lg md:text-xl">
           …when you don’t have the time or the resources to get this balance
@@ -382,7 +370,7 @@ const quoteMark = "absolute -right-3 -bottom-3 w-9";
     />
     <div class="section-container text-center">
       <h2 class="section-title mx-auto max-w-2xl">
-        Here's what your pupils have access to inside
+        Here’s what your pupils have access to inside
       </h2>
       <ul class="mt-14 grid gap-12 text-left md:grid-cols-2 lg:grid-cols-3 lg:gap-x-6">
         {
@@ -485,7 +473,7 @@ const quoteMark = "absolute -right-3 -bottom-3 w-9";
       <h2
         class="mx-auto mt-16 max-w-2xl text-center text-2xl leading-tight font-bold md:text-heading lg:mt-28"
       >
-        Once you've set the homework, here's how easy the next steps are
+        Once you’ve set the homework, here’s how easy the next steps are
       </h2>
       <ol class="mt-10 grid gap-5 text-brand-navy lg:max-w-xl">
         {

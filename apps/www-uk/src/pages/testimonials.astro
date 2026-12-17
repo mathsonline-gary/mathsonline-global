@@ -1,32 +1,112 @@
 ---
 import NeverTooLateCta from "@/components/NeverTooLateCta.astro";
-import PageHero from "@/components/PageHero.astro";
-import PrimaryTestimonials from "@/components/PrimaryTestimonials.astro";
-import SecondaryTestimonials from "@/components/SecondaryTestimonials.astro";
 import Testimonials from "@/components/Testimonials.astro";
 import TrialTypeDialog from "@/components/TrialTypeDialog.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import heroBackground from "@/assets/images/mathonline-testimonials-s1-hero-bg-img.jpg";
+import rachel from "@/assets/images/lady8.jpg";
+import george from "@/assets/images/abdulah-1.png";
+import rachelWalters from "@/assets/images/Deborah-1.jpg";
+import abdullah from "@/assets/images/colin.png";
+import lynsey from "@/assets/images/lady4.jpg";
+import rachael from "@/assets/images/lady6.jpg";
+import { Image } from "astro:assets";
+
+const primary = [
+  {
+    title: "Time-saving and effective learning at home",
+    quote: [
+      "I have been using MathsOnline as a parent (actually, a grandparent) for about four months now, and the more I use it, the more impressed I become. I show my kids the maths in my own way, and we go over the MOL worksheets together. I then send them off and assign a task on the program for them to complete.",
+      "I really like that they can repeat a worksheet until they get it right. They’re amazed that I can tell them exactly when they did the work and how well they performed. The reporting in MathsOnline is outstanding, and I can keep a complete profile of each of my ‘family’.",
+      "They also love receiving certificates for work well done. Before using MOL, I used to spend hours preparing worksheets, now they just fall off the printer! I can’t speak highly enough of MathsOnline.",
+    ],
+    name: "Rachel",
+    image: rachel,
+  },
+  {
+    title: "Clear explanations and effective exam revision",
+    quote: [
+      "This online programme is truly fantastic! It not only provides plenty of opportunity for practice but also offers clear, simple explanations supported by visual examples.",
+      "My son attends a highly academic school where there’s a strong focus on pushing ahead, but not enough time is spent consolidating foundational knowledge. We’ve used MathsOnline a few times so far, and it has already helped my son greatly with digital and analogue time, as well as fractions which are areas where he needed extra practice to build speed and confidence.",
+      "I’m very impressed with the layout for it’s user-friendly and aligns well with every aspect of the curriculum. It’s also brilliant as a revision tool for exams.",
+      "10 out of 10, definitely! Keep up the great work, and a huge thank you from George and his parents 🙂",
+    ],
+    name: "George Edwards",
+    image: george,
+  },
+  {
+    title: "Independent learning",
+    quote: [
+      "MathsOnline has been fantastic so far. The format is very rewarding, with immediate assessments and certificates and my 7-year-old son loves printing his certificates out. The lessons are short and concise, which perfectly suits my son’s attention span. Meanwhile, my daughter has finally mastered fractions!",
+      "As a busy home-educating mum, I’ve found the course to be a lifesaver. It encourages child-led, independent learning, giving me a much-needed breather. Overall, it offers great value for money and is genuinely rewarding for the children.",
+    ],
+    name: "Rachel Walters",
+    image: rachelWalters,
+  },
+];
+
+const secondary = [
+  {
+    title: "Homeschooling, Affordability",
+    quote: [
+      "I can’t say enough about how great this site is for understanding maths. I am homeschooling my son as he works towards his GCSEs, and MathsOnline has helped both of us so much. The fantastic videos break down maths in such simple terms, and the questions come with step-by-step solutions — not just answers.",
+      "The price is very affordable compared to getting a tutor, especially when money is tight. My son reminded me that he used this site in primary school and said he loved the maths videos, now I can see why.",
+      "10/10 — I couldn’t possibly give it anything less!",
+    ],
+    name: "Abdullah",
+    image: abdullah,
+  },
+  {
+    title: "Motivating",
+    quote: [
+      "I purchased my subscription for my daughter Jess, who seemed to have lost confidence in her maths ability. She is loving the easy-to-follow tutorials and, if she still feels unsure about a topic, she completes additional questions. She also loves that she can print and keep the certificates in a folder and is motivated by the percentage marks for each section.",
+      "I am a secondary school teacher (not in maths) and have found the tutorials really useful. The methods for teaching maths concepts have changed a lot! I was so impressed that I added my younger son to the subscription as well.",
+    ],
+    name: "Lynsey Ritc",
+    image: lynsey,
+  },
+  {
+    title: "Engaging, Fosters a love of learning",
+    quote: [
+      "I signed up my 13-year-old son who was struggling with maths, and I can’t believe he told me tonight that he really enjoys doing the lessons and believe me, this is amazing for a 13-year-old to say! I find the site easy to navigate, and it sends me information and certificates that I pass on to his maths teacher. Overall, as a previous Maths Whizz user, I am very pleased with this course.",
+    ],
+    name: "Rachael Stewart",
+    image: rachael,
+  },
+];
 ---
 
 <BaseLayout
   title="MathsOnline - Testimonials"
   description="What parents and students say about MathsOnline."
 >
-  <PageHero image={heroBackground}>
-    <h1 class="mx-auto max-w-4xl">
-      See First Hand the Transforming Power of MathOnline
-    </h1>
-  </PageHero>
+  <section
+    class="relative isolate overflow-hidden bg-brand-blue-deep py-5 text-center text-white md:py-16"
+  >
+    <Image
+      src={heroBackground}
+      alt=""
+      layout="full-width"
+      priority
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div
+      class="section-container [&_h1]:text-title [&_h1]:font-bold [&_p]:mx-auto [&_p]:mt-4 [&_p]:max-w-3xl [&_p]:text-lg md:[&_p]:text-xl"
+    >
+      <h1 class="mx-auto max-w-4xl">
+        See First Hand the Transforming Power of MathsOnline
+      </h1>
+    </div>
+  </section>
 
   <section class="bg-muted py-12 md:py-16">
-    <h1 class="mb-8 px-5 text-center text-2xl font-bold md:mb-12 md:text-4xl">
+    <h2 class="mb-8 px-5 text-center text-2xl font-bold md:mb-12 md:text-4xl">
       Testimonials
-    </h1>
+    </h2>
     <div class="space-y-8">
       <Testimonials />
-      <PrimaryTestimonials />
-      <SecondaryTestimonials />
+      <Testimonials testimonials={primary} />
+      <Testimonials testimonials={secondary} />
     </div>
   </section>
 

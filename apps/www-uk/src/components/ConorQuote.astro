@@ -1,21 +1,32 @@
 ---
-import FeaturedQuote from "@/components/FeaturedQuote.astro";
+import { Image } from "astro:assets";
+
 import conor from "@/assets/images/conor-1.png";
-
-interface Props {
-  quoted?: boolean;
-}
-
-const mark = Astro.props.quoted === false ? "" : '"';
 ---
 
-<FeaturedQuote image={conor} name="Conor">
-  <p>
-    {mark}Absolutely fantastic website, really helped me out in my maths. I got
-    this so I could take my maths test for the Royal Navy, and I’m pleased to
-    report I’ve passed! They’ve plenty of websites that help you, but I've found
-    MathsOnline offers more in lessons, and better yet, explains the question
-    and the answer. Really good value for money, excellent questions with plenty
-    of topics too choose from.{mark}
-  </p>
-</FeaturedQuote>
+<div class="section-container py-12 md:py-16">
+  <figure class="mx-auto flex max-w-3xl flex-col items-center gap-4 md:flex-row md:items-start md:gap-6">
+    <Image
+      src={conor}
+      alt=""
+      width={70}
+      densities={[1, 2]}
+      class="size-8 shrink-0 rounded-full object-cover md:size-17.5"
+    />
+    <div class="text-center md:text-left">
+      <blockquote class="text-xl leading-relaxed">
+        <p>
+          Absolutely fantastic website, really helped me out in my maths. I got
+          this so I could take my maths test for the Royal Navy, and I’m pleased to
+          report I’ve passed! They’ve plenty of websites that help you, but I’ve found
+          MathsOnline offers more in lessons, and better yet, explains the question
+          and the answer. Really good value for money, excellent questions with plenty
+          of topics too choose from.
+        </p>
+      </blockquote>
+      <figcaption class="mt-6 text-sm md:text-lg">
+        <strong>Conor</strong> | UK
+      </figcaption>
+    </div>
+  </figure>
+</div>

@@ -1,12 +1,13 @@
 ---
-import FaqList from "@/components/FaqList.astro";
 import { INFO_EMAIL } from "@/config/brand";
 ---
 
 <section class="bg-brand-mist py-12 md:py-20">
   <div class="section-container">
     <h2 class="section-title text-center">Frequently Asked Questions</h2>
-    <FaqList class="mx-auto mt-8 max-w-4xl md:mt-12">
+    <div
+      class="divide-y divide-border [&_a]:wrap-anywhere [&_a]:text-brand-blue [&_a]:underline [&_details>div]:space-y-4 [&_details>div]:pb-8 [&_details>div]:pl-6 [&_details>div]:leading-relaxed [&_li]:mt-3 [&_ol]:list-decimal [&_ol]:pl-9 [&_summary]:relative [&_summary]:cursor-pointer [&_summary]:list-none [&_summary]:py-5 [&_summary]:pl-6 [&_summary]:text-lg [&_summary]:leading-tight [&_summary]:font-bold [&_summary]:before:absolute [&_summary]:before:left-0 [&_summary]:before:text-2xl [&_summary]:before:leading-none [&_summary]:before:font-light [&_summary]:before:text-brand-blue [&_summary]:before:content-['+'] [&_summary::-webkit-details-marker]:hidden [&_details[open]>summary]:before:content-['–'] [&_ul]:list-disc [&_ul]:pl-9 mx-auto mt-8 max-w-4xl md:mt-12"
+    >
       <details open>
         <summary>How does MathsOnline work?</summary>
         <div>
@@ -14,7 +15,7 @@ import { INFO_EMAIL } from "@/config/brand";
             MathsOnline is an online maths tutoring service that provides
             students with access to over 1,400 tutorials, interactive questions,
             and worksheets. Students can log in to the platform and choose the
-            resources they want to use to learn or practice math concepts. They
+            resources they want to use to learn or practise maths concepts. They
             can also submit their work for marking and receive reports on their
             progress.
           </p>
@@ -27,13 +28,13 @@ import { INFO_EMAIL } from "@/config/brand";
           <ol>
             <li>
               <strong>Students (Primary to Secondary)</strong>: Whether you’re in
-              primary or secondary school, MathsOnline helps you learn, practice,
-              and master math concepts at your own pace.
+              primary or secondary school, MathsOnline helps you learn, practise,
+              and master maths concepts at your own pace.
             </li>
             <li>
               <strong>Parents</strong>: If you’re looking to support your
               child’s education, MathsOnline is a great tool for extra tutoring,
-              personalized learning plans, and homework help.
+              personalised learning plans, and homework help.
             </li>
             <li>
               <strong>Teachers</strong>: MathsOnline works as a fantastic
@@ -43,7 +44,7 @@ import { INFO_EMAIL } from "@/config/brand";
             <li>
               <strong>Tutors</strong>: MathsOnline provides structured content
               and interactive tools that make lessons more engaging, helping you
-              track your students’ progress and customize support.
+              track your students’ progress and customise support.
             </li>
           </ol>
         </div>
@@ -160,15 +161,15 @@ import { INFO_EMAIL } from "@/config/brand";
         </div>
       </details>
       <details>
-        <summary>What if I'm not satisfied with MathsOnline?</summary>
+        <summary>What if I’m not satisfied with MathsOnline?</summary>
         <div>
           <p>
             MathsOnline offers a <strong>12 month money-back guarantee</strong>.
-            If you’re not fully satisfied with the program, simply email us and
-            we’ll refund your payment right away—no questions asked.
+            If you’re not fully satisfied with the programme, simply email us and
+            we’ll refund your payment right away — no questions asked.
           </p>
           <p>
-            We want you to feel confident in your decision, and if the program
+            We want you to feel confident in your decision, and if the programme
             doesn’t meet your expectations, we’ll make it right.
           </p>
         </div>
@@ -184,7 +185,7 @@ import { INFO_EMAIL } from "@/config/brand";
             <li>
               <strong>Head to the Registration Page</strong> at <a
                 href="/purchase"
-                ><strong>https://www.MathsOnline.co/purchase</strong></a
+                ><strong>https://www.mathsonline.co/purchase</strong></a
               > and select the membership plan that best fits your needs.
             </li>
             <li>
@@ -216,6 +217,6 @@ import { INFO_EMAIL } from "@/config/brand";
           </p>
         </div>
       </details>
-    </FaqList>
+    </div>
   </div>
 </section>

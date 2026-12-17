@@ -1,889 +1,903 @@
 ---
-import FaqList from "@/components/FaqList.astro";
 import NeverTooLateCta from "@/components/NeverTooLateCta.astro";
-import PageHero from "@/components/PageHero.astro";
 import TrialTypeDialog from "@/components/TrialTypeDialog.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import heroBackground from "@/assets/images/math-online-faqs-s1-hero-bg-img.jpg";
 import { INFO_EMAIL } from "@/config/brand";
+import { Image } from "astro:assets";
 ---
 
 <BaseLayout
   title="MathsOnline - Frequently Asked Questions"
   description="Answers to the most common questions about MathsOnline."
 >
-  <PageHero image={heroBackground}>
-    <h1>Frequently Answered Questions</h1>
-    <p class="hidden md:block">
-      If you have any queries or concerns, this section is designed to address
-      them. Take a look below for the most common questions and their
-      corresponding answers.
-    </p>
-  </PageHero>
+  <section
+    class="relative isolate overflow-hidden bg-brand-blue-deep py-5 text-center text-white md:py-16"
+  >
+    <Image
+      src={heroBackground}
+      alt=""
+      layout="full-width"
+      priority
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div
+      class="section-container [&_h1]:text-title [&_h1]:font-bold [&_p]:mx-auto [&_p]:mt-4 [&_p]:max-w-3xl [&_p]:text-lg md:[&_p]:text-xl"
+    >
+      <h1>Frequently Answered Questions</h1>
+      <p class="hidden md:block">
+        If you have any queries or concerns, this section is designed to address
+        them. Take a look below for the most common questions and their
+        corresponding answers.
+      </p>
+    </div>
+  </section>
 
   <section class="section-container py-8 md:py-14">
-    <FaqList class="mx-auto max-w-210">
-        <details open>
-          <summary>How can my child join the MathsOnline program?</summary>
-          <div>
-            <p>Enrolling your child in <strong>MathsOnline</strong> is a simple
-              process. Just follow these steps:</p>
-            <ol>
-              <li><strong>Head to the</strong> <strong>Registration</strong>{" "}
-                <strong>Page</strong> at <strong><a
-                href="/purchase">https://www.mathsonline.co/purchase</a></strong>{" "}
-                and select the membership plan that best fits your needs.</li>
-              <li><strong>Create Your Account</strong>. Follow the on-screen
-                instructions to set up your account. After registering, you’ll
-                receive an email containing your <strong>Membership
-                Details</strong>.</li>
-              <li><strong>Access the Parent Portal</strong>. Use the{" "}
-                <strong>Membership details</strong> sent to your email to log into
-                the <strong>Parent Portal</strong>. Here, you can create{" "}
-                <strong>Student Accounts</strong> for each of your children.</li>
-            </ol>
-            <p>Are you a <strong>teacher</strong> looking to register your
-              class?</p>
-            <p>Fill out our <strong>school account form</strong> at <strong><a
-              href="/trial">https://www.mathsonline.co/trial</a></strong> to take
-              advantage of our <strong>complimentary trial</strong> with no
-              obligations. Upon submitting the form, you’ll receive instructions
-              for setting up and getting started with your <strong>free trial
-              school account</strong>.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Does a MathsOnline membership provide my kids with access to
-            all grade-level content?</summary>
-          <div>
-            <p>Absolutely! Your membership offers you <strong>unlimited
-              access</strong> to the full and comprehensive range of educational
-              content, covering all levels from <strong>Reception to Year
-              13</strong>. With a full membership, you gain the flexibility to{" "}
-              <strong>explore lessons across any grade level</strong>. This
-              all-inclusive access supports your child’s needs. Allowing them to
-              review previous material, engage with your current grade-level
-              content, or even get challenged with more advanced topics. This
-              approach ensures that you can fully customise your child’s program
-              to align with <strong>individual educational goals at exactly the
-              right pace</strong>.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What is my investment in a MathsOnline membership?</summary>
-          <div>
-            <p>You have the option to choose from several flexible membership
-              plans.</p>
-            <p><strong>Monthly Memberships</strong></p>
-            <ul>
-              <li>Single Student Membership:&nbsp; £18.95&nbsp;per month.</li>
-              <li>Family Plan (for 2 or more students): £29.95 per month.</li>
-            </ul>
-            <p><strong>Longer Term</strong> <strong>Memberships (Best
-              Value)</strong></p>
-            <ul>
-              <li>12 Month Single Student Membership: £119</li>
-              <li>12 Month Family Plan (for 2 or more students): £199</li>
-            </ul>
-            <p>You can explore and compare all available <strong>membership
-              options</strong> on our website at <a
-              href="/purchase"><strong>https://www.mathsonline.co/purchase</strong></a>.
-              Additionally, we provide a <strong>12-month money-back
-              guarantee</strong> on all memberships, ensuring that you can invest
-              in your child’s education with absolute confidence.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How do I renew my MathsOnline membership?</summary>
-          <div>
-            <p>Renewing your <strong>MathsOnline membership</strong> is a
-              straightforward process which ensures you continue to have
-              uninterrupted access.</p>
-            <p><strong>Monthly Memberships</strong>: These are set to auto-renew
-              each month, providing you with continuous access without any action
-              required on your part. If you wish to discontinue, you can cancel
-              the auto-renewal at any time.</p>
-            <p><strong>Annual Memberships</strong>: About two weeks before your
-              membership expires, you will receive a renewal notice <strong>via
-              email</strong> with detailed instructions on how to renew. If you
-              prefer to renew earlier, you can do so at any time, and any
-              additional time will be added to your existing membership
-              period.</p>
-            <p>To <strong>renew your membership</strong>, simply visit our renewal
-              page at <a
-              href="/purchase/renew"><strong>https://www.mathsonline.co/purchase/renew</strong></a>{" "}
-              and follow the on-screen instructions. To ensure your child’s data
-              remains consistent and uninterrupted, please make sure to{" "}
-              <strong>use the</strong> <strong>same email address</strong> that
-              you originally used to register.</p>
-            <p>If you have any questions or need assistance with the renewal
-              process, our customer support team is ready to help you. You can
-              reach out by emailing <a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What if I need to cancel your membership?</summary>
-          <div>
-            <p><strong>Cancelling your MathsOnline membership</strong> is
-              straightforward and hassle-free.</p>
-            <p><strong>To cancel</strong>, send an email to us at <a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.
-              Please <strong>include the email address</strong> associated with{" "}
-              <strong>your membership</strong> to facilitate the process.</p>
-            <p>Once we receive your cancellation request, we will promptly cease
-              further payments. Your membership will continue to be active until
-              the end of the last paid period, after which it will not renew.</p>
-            <p>There are no fees for cancelling your membership. If you have any
-              questions or need help during the cancellation process, our customer
-              support team is readily available to provide you with prompt
-              assistance.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How can I change my MathsOnline membership type or upgrade to a
-            12-month plan?</summary>
-          <div>
-            <p>You can easily <strong>change your membership</strong> type{" "}
-              <strong>or upgrade to a 12-month plan</strong> at any time. To
-              initiate the change, please email us <a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
-            <p>Please include any relevant details about your current membership
-              to expedite the process.</p>
-            <p>Our dedicated customer support team is ready to assist you with
-              tailored advice based on your specific account needs. Whether you
-              want to switch to a different membership type or upgrade to a
-              12-month plan, we’re here to make sure the transition is smooth and
-              seamless.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How can I extend my membership, and what are the key details
-            about its expiration?</summary>
-          <div>
-            <p>Extending your MathsOnline membership is simple.</p>
-            <p><strong>Monthly Memberships:</strong> These auto-renew each month,
-              providing you with continuous, uninterrupted access. If you wish to
-              stop, you <strong>can cancel this auto-renewal anytime</strong>.</p>
-            <p><strong>Annual Memberships</strong>: About two weeks before your
-              membership is set to expire, you will receive a renewal notice via
-              email. This notice will provide you with simple instructions on how
-              to renew. If you prefer to renew earlier, you can do so at any time,
-              and we will add the additional time to your existing membership
-              duration.</p>
-            <p>To renew your membership at your convenience, visit our renewal
-              page at <strong><a
-              href="/purchase/renew">https://www.mathsonline.co/purchase/renew</a></strong>{" "}
-              and follow the prompts. To maintain continuity of your child’s
-              reports and progress, please use the same email address you
-              registered with.</p>
-            <p>If you have any questions or need assistance with the renewal
-              process, our customer support team is readily available. You can
-              contact them by emailing <a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What topics in mathematics does the program cover?</summary>
-          <div>
-            <p>The program offers you a <strong>comprehensive mathematics
-              curriculum</strong> thatspans from <strong>Reception to Year
-              13</strong>, covering all the essential topics your child needs to
-              fully master the concepts at each level. The curriculum is
-              meticulously designed to provide thorough instruction and extensive
-              practice in <strong>every key area of mathematics</strong>, ensuring
-              you to build a solid foundation and excel throughout your
-              mathematical journey. This broad coverage prepares your child for
-              academic success, and enhances their problem-solving skills across
-              various real-world scenarios.</p>
-            <p><a
-              href="https://cdn.mathsonline.com.au/lesson_lists/MathsOnline_United_Kingdom_Curriculum_Complete_Lesson_List.xlsx"><strong>Click
-              here</strong></a> to download our complete lesson list, including
-              outcome codes.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Does the program's content align with national and state
-            educational standards?</summary>
-          <div>
-            <p>Yes, our content is aligned with educational standards. This
-              alignment guarantees that the material provided is of the highest
-              quality and adheres to the specific criteria set by educational
-              authorities. We continuously monitor and update our content to
-              incorporate any changes or new developments in these standards,
-              ensuring that your child receives the most relevant and current
-              educational outcomes. Our commitment to maintaining alignment with
-              these standards reflects our dedication to providing you with
-              educational excellence and best practices.</p>
-            <p>Click <strong><a
-              href="https://maths-avmh-s3-01.s3.ap-southeast-2.amazonaws.com/lesson_lists/ConquerMaths_United_Kingdom_Curriculum_Complete_Lesson_List.xlsx">here</a>
-              </strong>to download our complete lesson list.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How does the program accommodate various learning styles and
-            paces?</summary>
-          <div>
-            <p>At MathsOnline, we understand that your child has unique learning
-              preferences and the need to progress at their own pace. Our program
-              is specifically designed to be flexible, allowing your child to
-              learn in a way that best suits their individual needs.</p>
-            <p><strong>Self-Paced Learning</strong>: You can navigate through the
-              material at your own speed, taking the time you need to fully
-              understand each concept without feeling rushed.</p>
-            <p><strong>Diverse Instructional Methods</strong>: We offer a range of
-              teaching techniques to match different learning styles:</p>
-            <p><strong>Auditory Learners</strong>: Our video tutorials integrate
-              synchronized audio with animations, effectively engaging you if you
-              learn best by listening.</p>
-            <p><strong>Kinesthetic Learners</strong>: We provide interactive
-              questions and printable worksheets after each tutorial to support
-              hands-on learning, which is crucial if you learn best by doing.</p>
-            <p>By incorporating a variety of educational approaches and resources,
-              MathOnline aims to deliver a personalized and effective learning
-              experience that helps you thrive.</p>
-            <p>If you require more personalised advice, please contact our
-              customer support team at <a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Does the program provide practice exercises and
-            tests?</summary>
-          <div>
-            <p>Yes, MathsOnline offers an extensive array of practice exercises
-              and tests to both reinforce learning and effectively measure
-              progress. Our platform is equipped with diverse tools specifically
-              designed to support your child’s unique way of learning.</p>
-            <p><strong>Features include:</strong></p>
-            <p><strong>Interactive Questions</strong>: These are designed for
-              practice and to internalize new concepts.</p>
-            <p><strong>Diagnostic Tests</strong>: These assessments help identify
-              your child’s current proficiency levels and pinpoint areas for
-              improvement.</p>
-            <p><strong>Weekly Revision Tasks</strong>: Regular tasks ensure
-              continuous review and help your child retain previously learned
-              material.</p>
-            <p><strong>Customisable Exams and Question Sets</strong>: Easily
-              tailor tests and quizzes to focus on specific areas, providing
-              targeted practice where it’s needed most.</p>
-            <p><strong>Engaging Learning Games</strong>: These games make learning
-              fun and interactive, helping to maintain your engagement.</p>
-            <p>With these comprehensive tools, you will have ample opportunities
-              for targeted practice and assessment, enhancing your understanding
-              and mastery of mathematics.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What support is available if help is needed with a specific
-            question or lesson?</summary>
-          <div>
-            <p>At MathsOnline, we recognize that difficulties with certain math
-              concepts often stem from gaps in foundational knowledge. Our
-              platform is designed to help build a strong mathematical foundation,
-              upon which your child can successfully learn more complex
-              concepts.</p>
-            <p><strong>Support options include:</strong></p>
-            <p><strong>Comprehensive Access</strong>: Lessons and content from any
-              previous grade level is available to reinforce fundamental concepts
-              that support your child’s current learning.</p>
-            <p><strong>Video Tutorials</strong>: Lessons can be rewatched as many
-              times as needed to ensure concepts are fully understood.</p>
-            <p><strong>Real-Time Feedback</strong>: Our system provides you with
-              immediate feedback and detailed solutions to help you understand
-              your mistakes and learn the correct approaches.</p>
-            <p><strong>Customer Support</strong>: Our dedicated customer support
-              team is always ready to answer any specific questions or address
-              your concerns.</p>
-            <p>By providing these varied support resources, MathsOnline aims to
-              empower your child with confidence and to achieve academic
-              success.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Are printable worksheets available for additional
-            practice?</summary>
-          <div>
-            <p>Yes, MathsOnline provides a <strong>range of printable
-              worksheets</strong> that complement and enhance your child’s
-              learning experience. These worksheets are crafted to reinforce the
-              concepts taught in the program, offering further practice
-              opportunities that help consolidate understanding. Whether used for
-              homework, supplementary exercises, or extra practice sessions, you
-              will find the printable worksheets serve as an invaluable resource
-              to support your child.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What types of educational resources are available to support
-            learning?</summary>
-          <div>
-            <p>MathsOnline provides a rich array of educational resources tailored
-              to enrich learning. These resources include:</p>
-            <p><strong>Instructional Videos</strong>: Our engaging videos cover a
-              broad spectrum of mathematical concepts, providing clear and concise
-              explanations to help your child understand and master the basics
-              right up to more complex ideas.</p>
-            <p><strong>Interactive Online Questions</strong>: These dynamic
-              exercises provide hands-on practice with instant feedback,
-              identifying learning progress and areas needing improvement.</p>
-            <p><strong>Printable Worksheets</strong>: Specifically designed to
-              reinforce the lessons taught and offer additional practice.</p>
-            <p>Each of these resources is thoughtfully curated to support various
-              learning styles and enhance your child’s mastery of mathematical
-              concepts, ensuring a comprehensive and effective learning
-              journey.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Is the program designed to be accessible to children with
-            disabilities?</summary>
-          <div>
-            <p>Yes, MathsOnline is committed to inclusivity and accessibility for
-              all students, including those with diverse learning needs and
-              abilities. Our platform is designed to create an inclusive learning
-              environment where every student can thrive. We offer:</p>
-            <p><strong>Personalized Support</strong>: Our dedicated support team
-              works closely with students to provide tailored accommodations that
-              meet their specific needs.</p>
-            <p><strong>Adaptive Resources</strong>: We ensure that all our
-              educational materials are accessible, supporting various learning
-              abilities and helping each child succeed in their mathematical
-              journey.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Can I access the program on multiple devices?</summary>
-          <div>
-            <p>Yes, MathsOnline is designed to maximize flexibility and
-              convenience, allowing you to access the program across multiple
-              devices. You can seamlessly continue your learning on:</p>
-            <p><strong>Computers</strong>: Ideal for home study sessions.</p>
-            <p><strong>Tablets</strong>: Perfect for interactive learning and
-              on-the-go review.</p>
-            <p><strong>Smartphones</strong>: While not recommended for the best
-              user experience, they can be used for quick revisions or when other
-              devices are unavailable.</p>
-            <p>This multi-device access ensures that students can engage with the
-              educational content anytime and anywhere, adapting to their
-              preferred learning environments and schedules.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What are the minimum device or system requirements needed to
-            use the program effectively?</summary>
-          <div>
-            <p>To ensure a smooth and effective learning experience with
-              MathsOnline, your device will need to meet the following
-              requirements:</p>
-            <p>Internet Access: A stable internet connection is essential for
-              accessing all features of the program.</p>
-            <p>Updated System and Browser: We recommend using the latest system
-              updates and modern browsers to ensure optimal performance and
-              compatibility. This helps in maintaining a seamless learning
-              experience by taking advantage of the latest software enhancements
-              and security features.</p>
-            <p>Keeping your device up to date allows you to maximize the
-              educational tools and resources offered by MathsOnline, ensuring
-              that your learning experience is both productive and enjoyable.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How frequently is the program updated, and will these updates
-            affect my current settings?</summary>
-          <div>
-            <p>MathsOnline is regularly updated to enhance functionality,
-              introduce new educational content, and improve the overall user
-              experience. We are committed to maintaining a platform that is both
-              current and effective for meeting the educational needs of our
-              users.</p>
-            <p>Typically, these updates do not impact your personal settings.
-              Should an update potentially affect how you use the program or
-              require changes to your settings, we will provide advance notice to
-              help you prepare and make any necessary adjustments. Our primary
-              goal is to ensure that updates enhance your learning journey without
-              disrupting it.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How can I recover my password or resolve login
-            issues?</summary>
-          <div>
-            <p>If you encounter any difficulties with logging in or need to reset
-              your password, we’ve made the process straightforward and
-              secure:</p>
-            <p><strong>For Parents and Teachers</strong>: Visit our password reset
-              page <strong><a
-              href="https://www.mathsonline.com.au/login/reset_password_request/2">here</a></strong>{" "}
-              to begin the password reset procedure.</p>
-            <p><strong>For Parents Managing a Child’s Account</strong>: You can
-              update login credentials directly through the Parent Portal under
-              your child’s profile section.</p>
-            <p><strong>For School Accounts</strong>: Teachers can provide or
-              update login credentials as necessary via the Teachers Portal.</p>
-            <p>If you need further assistance, our dedicated support team is
-              readily available. Send an email to <a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How can I update my payment or billing information?</summary>
-          <div>
-            <p>Updating your payment or billing information is straightforward.
-              Please contact our customer support team directly at&nbsp;<a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>&nbsp;for
-              personalized assistance. Our dedicated team will guide you through
-              the process of updating your details to ensure that your access to
-              our program remains uninterrupted.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What are the steps to add or remove a student from my
-            account?</summary>
-          <div>
-            <p>Managing student profiles within your account is simple and can be
-              done directly through the Parent Portal. Here’s how to proceed:</p>
-            <p><strong>Log In</strong>: Access the <strong>Parent Portal</strong>{" "}
-              using your login credentials.</p>
-            <p><strong>Navigate to Profiles</strong>: Go to the <strong>‘Student
-              Profile and Results’</strong> section to view existing student
-              profiles.</p>
-            <p><strong>Modify Profiles</strong>:</p>
-            <p><strong>To Add a Student</strong>: Click on the <strong>“Add
-              Student”</strong> icon. Follow the prompts to enter the necessary
-              information and <strong>create a new profile</strong>.</p>
-            <p><strong>To Remove a Student</strong>: Select the{" "}
-              <strong>“Edit”</strong> or <strong>“Delete”</strong> option next to
-              the student’s profile you wish to remove. Follow the prompts to{" "}
-              <strong>confirm the removal</strong>.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How do I manage email subscriptions or unsubscribe from
-            newsletters?</summary>
-          <div>
-            <p>Managing your email preferences or opting out of newsletters is
-              straightforward with a few simple steps:</p>
-            <p><strong>Manage Specific Subscriptions</strong>:</p>
-            <p>Log into the <strong>Parent Portal</strong> using your
-              credentials.</p>
-            <p>Navigate to your <strong>account holder settings</strong>.</p>
-            <p>Here, you can <strong>adjust your email preferences</strong> for
-              Weekly Reports, Awards, or other notifications according to your
-              interests.</p>
-            <p><strong>Unsubscribe from Marketing Emails</strong>:</p>
-            <p>To stop receiving marketing newsletters, simply click the{" "}
-              <strong>‘unsubscribe’</strong> link found at the bottom of any
-              marketing email you receive from us. Clicking this link will
-              automatically remove you from our marketing email lists.</p>
-            <p><strong>Additional Email Preferences</strong>:</p>
-            <p>If you have specific preferences or wish to cease receiving other
-              types of email communications, please contact our support team. You
-              can email us at <a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.
-              We are committed to ensuring that you receive only the
-              communications that are most relevant and desired by you.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How can I track my child’s progress in the program?</summary>
-          <div>
-            <p>Tracking your child’s progress within MathsOnline is
-              straightforward and provides valuable insights into their academic
-              development:</p>
-            <p><strong>Log In to your account</strong>:</p>
-            <p>Access the parent or student portal by logging into your account.
-              This is your central hub for all tracking and reporting
-              features.</p>
-            <p><strong>Navigate to Progress Tracking</strong>:</p>
-            <p>Within the dashboard, go to the results section. Here, you’ll find
-              detailed insights into your child’s learning activities, including
-              their achievements and areas that may need improvement.</p>
-            <p><strong>Review Comprehensive Reports</strong>:</p>
-            <p>Utilize the available reports to gain a deeper understanding of
-              your child’s progress and performance across various mathematical
-              topics and skills.</p>
-            <p>By regularly engaging with the dashboard and its comprehensive
-              reports, you can effectively monitor your child’s educational
-              journey. This ongoing insight allows you to provide timely support
-              and guidance, helping them to maximize their learning potential and
-              succeed.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How often will I receive a report on my child's
-            progress?</summary>
-          <div>
-            <p>MathsOnline is committed to keeping all parents fully informed
-              about their child’s academic progress. You can choose to receive a
-              weekly progress report directly emailed to you.</p>
-            <p><strong>These reports include</strong>:</p>
-            <p><strong>Detailed Insights</strong>: Each report offers an in-depth
-              look at your child’s performance, highlighting the lessons they have
-              completed throughout the week.</p>
-            <p><strong>Weekly Overview</strong>: The reports summarize the week’s
-              achievements and progress, giving you a clear picture of how your
-              child is advancing in their studies.</p>
-            <p>Receiving these regular updates allows you to stay well-informed
-              about your child’s learning activities and supports your ability to
-              actively contribute to their ongoing academic growth and
-              development.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Can I identify specific areas where my child might be
-            struggling?</summary>
-          <div>
-            <p>Yes, MathsOnline provides comprehensive diagnostic tools and
-              detailed analytics designed to help you pinpoint specific areas
-              where your child may be encountering difficulties. Here’s how you
-              can use these tools:</p>
-            <p><strong>Access to Comprehensive Analytics</strong>: With a full
-              membership, you gain access to advanced diagnostic tools within the
-              platform. These tools analyze your child’s performance across all
-              course levels.</p>
-            <p><strong>Review of Problem Areas</strong>: You can review specific
-              sections where your child has struggled in the past, allowing you to
-              understand their challenges more deeply.</p>
-            <p><strong>Targeted Support</strong>: Identifying these problem areas
-              enables you to provide targeted support. This might include
-              revisiting difficult concepts or using supplementary resources
-              provided by our program to enhance understanding.</p>
-            <p>By leveraging these features, you can effectively support your
-              child’s academic journey, helping them to address and overcome any
-              challenges they face.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How does the program adjust to my child’s learning
-            progress?</summary>
-          <div>
-            <p>MathsOnline utilizes advanced adaptive learning technology to
-              customize the educational experience to fit your child’s unique
-              learning needs and pace. Here’s how this technology enhances their
-              learning journey:</p>
-            <p><strong>Dynamic Adjustment</strong>: The program automatically
-              adjusts the difficulty of questions and tests in response to your
-              child’s performance. This ensures that the learning challenges are
-              appropriately scaled to their current level of understanding.</p>
-            <p><strong>Enhanced Engagement and Outcomes</strong>: This
-              personalized approach helps maintain high levels of engagement by
-              presenting learning materials that are neither too easy nor too
-              difficult. It encourages consistent progress and improves overall
-              learning outcomes by keeping students motivated and challenged.</p>
-            <p>The adaptive nature of our program ensures that your child is
-              always engaged with content that is best suited to their evolving
-              educational needs, promoting effective learning and academic
-              growth.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What measures are in place to ensure my child’s online safety
-            and privacy?</summary>
-          <div>
-            <p>At MathsOnline, the privacy and security of our users, particularly
-              children, are of utmost importance. We have implemented several
-              robust measures to safeguard your child’s online experience:</p>
-            <p><strong>Data Encryption</strong>: We encrypt sensitive data to
-              protect your child’s personal information from unauthorized
-              access.</p>
-            <p><strong>Secure Data Storage Practices</strong>: Our systems use
-              secure data storage practices to ensure that all user information is
-              safely maintained.</p>
-            <p><strong>Strict Access Controls</strong>: We enforce strict access
-              controls to prevent any unauthorized access to personal
-              information.</p>
-            <p>For a comprehensive understanding of how we protect your child’s
-              privacy and our detailed security practices, we encourage you to
-              review our <strong>Privacy Policy</strong> available at <a
-              href="/privacy-policy"><strong>https://www.mathsonline.co/privacy-policy</strong></a>.</p>
-            <p>By adhering to these stringent security measures and privacy
-              standards, we are committed to providing a safe and secure learning
-              environment for all our users.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How is my child's data used, and who has access to
-            it?</summary>
-          <div>
-            <p>At MathsOnline, we take the confidentiality and security of your
-              child’s data very seriously. Here’s how we manage and protect this
-              vital information:</p>
-            <p><strong>Purpose of Data Use</strong>: Your child’s data is used
-              strictly for educational purposes within our platform. It helps us
-              tailor and improve the learning experience, ensuring that the
-              content and challenges are appropriate and beneficial for your
-              child’s educational progress.</p>
-            <p><strong>Data Sharing</strong>: We do not share your child’s data
-              with third parties without your explicit consent. Your child’s
-              privacy is our top priority, and any data sharing would only occur
-              under circumstances where you have been fully informed and have
-              agreed to it.</p>
-            <p><strong>Access to Data</strong>: Access to your child’s personal
-              information is strictly limited to authorized personnel. These
-              individuals are trained and required to follow strict
-              confidentiality protocols and robust access controls. This ensures
-              that every piece of data is handled with the utmost care and
-              security.</p>
-            <p>We are committed to maintaining the highest standards of privacy
-              and security to create a safe and supportive learning environment
-              for all students.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What happens to my child’s data if we stop using the
-            program?</summary>
-          <div>
-            <p>If you decide to discontinue using MathsOnline, we ensure that your
-              child’s data is managed with the utmost respect for privacy and
-              security:</p>
-            <p><strong>Data Archiving</strong>: Your child’s data will be securely
-              archived. We maintain the data with strict safeguards to ensure its
-              confidentiality and integrity, adhering to our data protection
-              policies.</p>
-            <p><strong>Use of Data</strong>: After you stop using our program, we
-              do not use your child’s data for any other purposes without your
-              explicit consent. There will be no further active use of the
-              information.</p>
-            <p><strong>Commitment to Data Protection</strong>: We are committed to
-              upholding the highest standards of data protection. Your child’s
-              privacy and data security remain our priorities, even after your
-              association with the program ends.</p>
-            <p>Rest assured, we take every step to ensure that all data is treated
-              in compliance with legal standards and ethical guidelines.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What resources are available for parents to help their children
-            learn?</summary>
-          <div>
-            <p>At MathsOnline, we understand the crucial role parents play in
-              their children’s education. To support this, we offer a range of
-              resources specifically designed to help parents assist their
-              children:</p>
-            <p><strong>Educational Guides and Tutorials</strong>: We provide
-              detailed guides and tutorials that explain the key concepts taught
-              in our program. These resources are designed to help parents
-              understand the material so they can better support their children’s
-              learning at home.</p>
-            <p><strong>Parental Support Materials</strong>: Our platform includes
-              various tools and materials aimed at helping parents reinforce the
-              lessons covered, ensuring a deeper understanding and more effective
-              learning.</p>
-            <p><strong>Dedicated Support Team</strong>: If you have specific
-              questions or need personalized advice regarding your child’s
-              educational journey, our dedicated team is ready to assist. We are
-              committed to empowering parents with the information and guidance
-              necessary to support their children’s academic achievements.</p>
-            <p>These resources are part of our commitment to fostering a
-              supportive learning environment that extends beyond the classroom,
-              enabling parents to actively participate in and enhance their
-              children’s educational experience.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How can I contact customer support for technical
-            issues?</summary>
-          <div>
-            <p>If you experience any technical difficulties while using
-              MathsOnline, our dedicated customer support team is readily
-              available to help you resolve them. Here’s how you can get in
-              touch:</p>
-            <p><strong>Email Us</strong>: Send your queries or issues to <a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.
-              Including a detailed description of the problem will help us
-              understand and address your concerns more effectively.</p>
-            <p>To ensure quick resolution, <strong>please include any relevant
-              details</strong> in your communication, such as:</p>
-            <p><strong>Screenshots, Photos, or Videos</strong>: These can
-              illustrate the issue clearly.</p>
-            <p><strong>Device and Browser Information</strong>: Knowing the device
-              and browser you are using helps us diagnose the problem more
-              accurately.</p>
-            <p>Our goal is to ensure that your experience with our program is as
-              smooth and seamless as possible. Our support team is committed to
-              assisting you promptly and efficiently every step of the way.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What are the options if more than one child in my family needs
-            the program?</summary>
-          <div>
-            <p>For families with multiple children, our Family Membership is the
-              ideal choice. This plan is specifically designed to accommodate two
-              or more children from the same family at a cost-effective price,
-              allowing everyone to benefit from our resources without any
-              additional charges per child.</p>
-            <p>Here are the pricing details for our Family Plans:</p>
-            <p><strong>Monthly Family Plan</strong>: £29.95 per month</p>
-            <p><strong>12-Month Family Plan</strong>: £199</p>
-            <p>Please note that these family plans are intended for your own
-              children within your immediate family. This arrangement ensures that
-              all your children can enjoy <strong>full access</strong> to our
-              educational resources under one unified plan.</p>
-            <p>For more detailed information and to explore all our{" "}
-              <strong>membership options</strong>, please visit our membership
-              page: <a
-              href="/purchase"><strong>https://www.mathsonline.co/purchase</strong></a>.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What should I do if I encounter IT or connection issues while
-            using the program?</summary>
-          <div>
-            <p>If you experience technical difficulties such as IT or connection
-              issues, here are some steps you can take to troubleshoot and
-              potentially resolve the problem:</p>
-            <p><strong>Check Your Internet Connection</strong>:</p>
-            <p>Ensure your internet connection is stable by visiting other
-              websites or using different applications. If you notice instability,
-              consider resetting your router or reaching out to your internet
-              service provider for further assistance.</p>
-            <p><strong>Restart Your Device</strong>:</p>
-            <p>Sometimes, technical issues can be resolved by simply restarting
-              your device. Turn it off, wait a few moments, then power it back on
-              to see if the issue persists.</p>
-            <p><strong>Retry Accessing the Program</strong>:</p>
-            <p>After ensuring your connection is stable and restarting your
-              device, try to access the program again to check if the issue has
-              been resolved.</p>
-            <p>If the problem continues, don’t hesitate to reach out to our
-              technical support team for additional assistance. You can send us an
-              email at&nbsp;<a
-              href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>&nbsp;with
-              a detailed description of the issue, including any error messages
-              you’re seeing.</p>
-            <p>We are dedicated to ensuring that your experience with our program
-              is seamless and productive. Our technical support team is here to
-              assist you every step of the way.</p>
-          </div>
-        </details>
-        <details>
-          <summary>What should I do if I'm having trouble running the program on
-            my computer?</summary>
-          <div>
-            <p>If you’re experiencing difficulties with the program on your
-              computer, follow these troubleshooting steps to address the
-              issue:</p>
-            <p><strong>Ensure Device and Browser Updates</strong>:</p>
-            <p>Check that your computer’s operating system and web browser are
-              up-to-date. Installing the latest updates can often resolve
-              compatibility issues that might be impacting the program’s
-              performance.</p>
-            <p><strong>Retry Running the Program</strong>:</p>
-            <p>After updating your device and browser, attempt to run the program
-              again. This can help verify if the updates have resolved the
-              issue.</p>
-            <p><strong>Contact Technical Support</strong>:</p>
-            <p>If the problem continues, don’t hesitate to reach out to our
-              technical support team for additional assistance. You can contact us
-              in two ways:</p>
-            <p><strong>Email</strong>: Send us an email at <strong><a
-              href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>.</strong>{" "}
-              with a detailed description of the issue, including any error
-              messages you’re seeing.</p>
-            <p>Our dedicated support team is here to ensure that your experience
-              is as smooth and efficient as possible. They are equipped to
-              diagnose the issue and provide tailored solutions to enable you to
-              successfully use our program on your computer.</p>
-          </div>
-        </details>
-        <details>
-          <summary>How do I clear my internet history and cache to improve
-            performance?</summary>
-          <div>
-            <p>Clearing your browser’s cache and history can enhance performance
-              and ensure you are viewing the most recent version of a webpage.
-              Here’s how to clear cache and history on various devices and
-              browsers:</p>
-            <p><strong>Android Browser:</strong></p>
-            <ol>
-              <li>Open the browser and select Menu &gt; More.</li>
-              <li>Go to Settings.</li>
-              <li>Under Privacy settings, choose to Clear cache, Clear history, or
-                Clear all cookie data as needed.</li>
-              <li>Confirm by selecting OK.</li>
-            </ol>
-            <p><strong>Chrome:</strong></p>
-            <ol>
-              <li>Click the three dots in the upper right corner.</li>
-              <li>Select Clear Browsing Data.</li>
-              <li>Choose the time range, with All Time as recommended.</li>
-              <li>Check all items such as Browsing history, Cookies and other site
-                data, Cached images and files.</li>
-              <li>Click Clear Data.</li>
-            </ol>
-            <p><strong>Edge:</strong></p>
-            <ol>
-              <li>Click the three dots in the upper right corner.</li>
-              <li>Navigate to Settings.</li>
-              <li>Under Clear Browsing Data, click Choose What To Clear.</li>
-              <li>Select desired items like Browsing History, Cookies, Cached Data
-                and Files.</li>
-              <li>Click Clear.</li>
-            </ol>
-            <p><strong>Firefox:</strong></p>
-            <ol>
-              <li>Click the hamburger menu in the upper right corner.</li>
-              <li>Go to Preferences/Options.</li>
-              <li>Select Privacy.</li>
-              <li>Click Clear Your Recent History.</li>
-              <li>Choose the time range to clear; select Everything for a full
-                clear.</li>
-              <li>Expand Details and select desired items (e.g., Browsing &amp;
-                Download History, Cookies, Cache).</li>
-              <li>Click Clear Now.</li>
-            </ol>
-            <p><strong>Safari for Mac:</strong></p>
-            <ol>
-              <li>Click Safari in the menu and select Clear History….</li>
-              <li>Choose All History from the Clear field.</li>
-              <li>Click Clear History.</li>
-            </ol>
-            <p><strong>Safari for PC:</strong></p>
-            <ol>
-              <li>Click the gear icon in the upper right corner.</li>
-              <li>Choose Reset Safari.</li>
-              <li>Select all items to clear.</li>
-              <li>Click Reset.</li>
-            </ol>
-            <p>These steps will help you clear unnecessary data from your browser,
-              potentially speeding up your browsing experience and resolving
-              issues caused by outdated content.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Are there specific instructions for using the program with
-            various browsers or operating systems?</summary>
-          <div>
-            <p>Our program is designed for universal compatibility, meaning it can
-              be accessed seamlessly on any device, using any browser or operating
-              system. There are no special instructions required for different
-              setups, allowing you to enjoy a flexible learning experience from
-              anywhere, at any time.</p>
-            <p>However, should you encounter any difficulties or need further
-              assistance, our dedicated support team is ready to help. Whether
-              it’s providing personalized instructions or troubleshooting tips for
-              specific browsers and operating systems, we are committed to
-              ensuring you have a smooth and efficient experience. You can reach
-              out for support by emailing us at<strong> <a
-              href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a></strong></p>
-            <p>We are here to support you and ensure that you can fully engage
-              with our program on your preferred device without any
-              complications.</p>
-            <h2>It’s Never too Late to Help Your Child Ditch the Math Anxiety and
-              Transform
-            Their Results</h2>
-            <p>Learning and understanding math <br/>happens over time, and while
-              it’s easy <br/>to fall behind, it’s just as easy to catch-up
-              <br/>again with the right teacher! MathOnline <br/>can help your
-              child rewrite their experience <br/>of math without stress or
-              pressure.</p>
-            <p><strong>Get started today and watch <br/>your child’s grades and
-              confidence<br/>grow fast!</strong></p>
-          </div>
-        </details>
-    </FaqList>
+    <div
+      class="divide-y divide-border [&_a]:wrap-anywhere [&_a]:text-brand-blue [&_a]:underline [&_details>div]:space-y-4 [&_details>div]:pb-8 [&_details>div]:pl-6 [&_details>div]:leading-relaxed [&_li]:mt-3 [&_ol]:list-decimal [&_ol]:pl-9 [&_summary]:relative [&_summary]:cursor-pointer [&_summary]:list-none [&_summary]:py-5 [&_summary]:pl-6 [&_summary]:text-lg [&_summary]:leading-tight [&_summary]:font-bold [&_summary]:before:absolute [&_summary]:before:left-0 [&_summary]:before:text-2xl [&_summary]:before:leading-none [&_summary]:before:font-light [&_summary]:before:text-brand-blue [&_summary]:before:content-['+'] [&_summary::-webkit-details-marker]:hidden [&_details[open]>summary]:before:content-['–'] [&_ul]:list-disc [&_ul]:pl-9 mx-auto max-w-210"
+    >
+      <details open>
+        <summary>How can my child join the MathsOnline programme?</summary>
+        <div>
+          <p>Enrolling your child in <strong>MathsOnline</strong> is a simple
+            process. Just follow these steps:</p>
+          <ol>
+            <li><strong>Head to the</strong> <strong>Registration</strong>{" "}
+              <strong>Page</strong> at <strong><a
+              href="/purchase">https://www.mathsonline.co/purchase</a></strong>{" "}
+              and select the membership plan that best fits your needs.</li>
+            <li><strong>Create Your Account</strong>. Follow the on-screen
+              instructions to set up your account. After registering, you’ll
+              receive an email containing your <strong>Membership
+              Details</strong>.</li>
+            <li><strong>Access the Parent Portal</strong>. Use the{" "}
+              <strong>Membership details</strong> sent to your email to log into
+              the <strong>Parent Portal</strong>. Here, you can create{" "}
+              <strong>Student Accounts</strong> for each of your children.</li>
+          </ol>
+          <p>Are you a <strong>teacher</strong> looking to register your
+            class?</p>
+          <p>Fill out our <strong>school account form</strong> at <strong><a
+            href="/trial">https://www.mathsonline.co/trial</a></strong> to take
+            advantage of our <strong>complimentary trial</strong> with no
+            obligations. Upon submitting the form, you’ll receive instructions
+            for setting up and getting started with your <strong>free trial
+            school account</strong>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does a MathsOnline membership provide my kids with access to
+          all grade-level content?</summary>
+        <div>
+          <p>Absolutely! Your membership offers you <strong>unlimited
+            access</strong> to the full and comprehensive range of educational
+            content, covering all levels from <strong>Reception to Year
+            13</strong>. With a full membership, you gain the flexibility to{" "}
+            <strong>explore lessons across any grade level</strong>. This
+            all-inclusive access supports your child’s needs. Allowing them to
+            review previous material, engage with your current grade-level
+            content, or even get challenged with more advanced topics. This
+            approach ensures that you can fully customise your child’s programme
+            to align with <strong>individual educational goals at exactly the
+            right pace</strong>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What is my investment in a MathsOnline membership?</summary>
+        <div>
+          <p>You have the option to choose from several flexible membership
+            plans.</p>
+          <p><strong>Monthly Memberships</strong></p>
+          <ul>
+            <li>Single Student Membership:&nbsp; £18.95&nbsp;per month.</li>
+            <li>Family Plan (for 2 or more students): £29.95 per month.</li>
+          </ul>
+          <p><strong>Longer Term</strong> <strong>Memberships (Best
+            Value)</strong></p>
+          <ul>
+            <li>12 Month Single Student Membership: £119</li>
+            <li>12 Month Family Plan (for 2 or more students): £199</li>
+          </ul>
+          <p>You can explore and compare all available <strong>membership
+            options</strong> on our website at <a
+            href="/purchase"><strong>https://www.mathsonline.co/purchase</strong></a>.
+            Additionally, we provide a <strong>12-month money-back
+            guarantee</strong> on all memberships, ensuring that you can invest
+            in your child’s education with absolute confidence.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I renew my MathsOnline membership?</summary>
+        <div>
+          <p>Renewing your <strong>MathsOnline membership</strong> is a
+            straightforward process which ensures you continue to have
+            uninterrupted access.</p>
+          <p><strong>Monthly Memberships</strong>: These are set to auto-renew
+            each month, providing you with continuous access without any action
+            required on your part. If you wish to discontinue, you can cancel
+            the auto-renewal at any time.</p>
+          <p><strong>Annual Memberships</strong>: About two weeks before your
+            membership expires, you will receive a renewal notice <strong>via
+            email</strong> with detailed instructions on how to renew. If you
+            prefer to renew earlier, you can do so at any time, and any
+            additional time will be added to your existing membership
+            period.</p>
+          <p>To <strong>renew your membership</strong>, simply visit our renewal
+            page at <a
+            href="/purchase/renew"><strong>https://www.mathsonline.co/purchase/renew</strong></a>{" "}
+            and follow the on-screen instructions. To ensure your child’s data
+            remains consistent and uninterrupted, please make sure to{" "}
+            <strong>use the</strong> <strong>same email address</strong> that
+            you originally used to register.</p>
+          <p>If you have any questions or need assistance with the renewal
+            process, our customer support team is ready to help you. You can
+            reach out by emailing <a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What if I need to cancel your membership?</summary>
+        <div>
+          <p><strong>Cancelling your MathsOnline membership</strong> is
+            straightforward and hassle-free.</p>
+          <p><strong>To cancel</strong>, send an email to us at <a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.
+            Please <strong>include the email address</strong> associated with{" "}
+            <strong>your membership</strong> to facilitate the process.</p>
+          <p>Once we receive your cancellation request, we will promptly cease
+            further payments. Your membership will continue to be active until
+            the end of the last paid period, after which it will not renew.</p>
+          <p>There are no fees for cancelling your membership. If you have any
+            questions or need help during the cancellation process, our customer
+            support team is readily available to provide you with prompt
+            assistance.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How can I change my MathsOnline membership type or upgrade to a
+          12-month plan?</summary>
+        <div>
+          <p>You can easily <strong>change your membership</strong> type{" "}
+            <strong>or upgrade to a 12-month plan</strong> at any time. To
+            initiate the change, please email us <a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
+          <p>Please include any relevant details about your current membership
+            to expedite the process.</p>
+          <p>Our dedicated customer support team is ready to assist you with
+            tailored advice based on your specific account needs. Whether you
+            want to switch to a different membership type or upgrade to a
+            12-month plan, we’re here to make sure the transition is smooth and
+            seamless.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How can I extend my membership, and what are the key details
+          about its expiration?</summary>
+        <div>
+          <p>Extending your MathsOnline membership is simple.</p>
+          <p><strong>Monthly Memberships:</strong> These auto-renew each month,
+            providing you with continuous, uninterrupted access. If you wish to
+            stop, you <strong>can cancel this auto-renewal anytime</strong>.</p>
+          <p><strong>Annual Memberships</strong>: About two weeks before your
+            membership is set to expire, you will receive a renewal notice via
+            email. This notice will provide you with simple instructions on how
+            to renew. If you prefer to renew earlier, you can do so at any time,
+            and we will add the additional time to your existing membership
+            duration.</p>
+          <p>To renew your membership at your convenience, visit our renewal
+            page at <strong><a
+            href="/purchase/renew">https://www.mathsonline.co/purchase/renew</a></strong>{" "}
+            and follow the prompts. To maintain continuity of your child’s
+            reports and progress, please use the same email address you
+            registered with.</p>
+          <p>If you have any questions or need assistance with the renewal
+            process, our customer support team is readily available. You can
+            contact them by emailing <a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What topics in mathematics does the programme cover?</summary>
+        <div>
+          <p>The programme offers you a <strong>comprehensive mathematics
+            curriculum</strong> thatspans from <strong>Reception to Year
+            13</strong>, covering all the essential topics your child needs to
+            fully master the concepts at each level. The curriculum is
+            meticulously designed to provide thorough instruction and extensive
+            practice in <strong>every key area of mathematics</strong>, ensuring
+            you to build a solid foundation and excel throughout your
+            mathematical journey. This broad coverage prepares your child for
+            academic success, and enhances their problem-solving skills across
+            various real-world scenarios.</p>
+          <p><a
+            href="https://cdn.mathsonline.com.au/lesson_lists/MathsOnline_United_Kingdom_Curriculum_Complete_Lesson_List.xlsx"><strong>Click
+            here</strong></a> to download our complete lesson list, including
+            outcome codes.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does the programme’s content align with national and state
+          educational standards?</summary>
+        <div>
+          <p>Yes, our content is aligned with educational standards. This
+            alignment guarantees that the material provided is of the highest
+            quality and adheres to the specific criteria set by educational
+            authorities. We continuously monitor and update our content to
+            incorporate any changes or new developments in these standards,
+            ensuring that your child receives the most relevant and current
+            educational outcomes. Our commitment to maintaining alignment with
+            these standards reflects our dedication to providing you with
+            educational excellence and best practices.</p>
+          <p>Click <strong><a
+            href="https://maths-avmh-s3-01.s3.ap-southeast-2.amazonaws.com/lesson_lists/ConquerMaths_United_Kingdom_Curriculum_Complete_Lesson_List.xlsx">here</a>
+            </strong>to download our complete lesson list.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How does the programme accommodate various learning styles and
+          paces?</summary>
+        <div>
+          <p>At MathsOnline, we understand that your child has unique learning
+            preferences and the need to progress at their own pace. Our programme
+            is specifically designed to be flexible, allowing your child to
+            learn in a way that best suits their individual needs.</p>
+          <p><strong>Self-Paced Learning</strong>: You can navigate through the
+            material at your own speed, taking the time you need to fully
+            understand each concept without feeling rushed.</p>
+          <p><strong>Diverse Instructional Methods</strong>: We offer a range of
+            teaching techniques to match different learning styles:</p>
+          <p><strong>Auditory Learners</strong>: Our video tutorials integrate
+            synchronised audio with animations, effectively engaging you if you
+            learn best by listening.</p>
+          <p><strong>Kinesthetic Learners</strong>: We provide interactive
+            questions and printable worksheets after each tutorial to support
+            hands-on learning, which is crucial if you learn best by doing.</p>
+          <p>By incorporating a variety of educational approaches and resources,
+            MathsOnline aims to deliver a personalised and effective learning
+            experience that helps you thrive.</p>
+          <p>If you require more personalised advice, please contact our
+            customer support team at <a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Does the programme provide practice exercises and
+          tests?</summary>
+        <div>
+          <p>Yes, MathsOnline offers an extensive array of practice exercises
+            and tests to both reinforce learning and effectively measure
+            progress. Our platform is equipped with diverse tools specifically
+            designed to support your child’s unique way of learning.</p>
+          <p><strong>Features include:</strong></p>
+          <p><strong>Interactive Questions</strong>: These are designed for
+            practice and to internalise new concepts.</p>
+          <p><strong>Diagnostic Tests</strong>: These assessments help identify
+            your child’s current proficiency levels and pinpoint areas for
+            improvement.</p>
+          <p><strong>Weekly Revision Tasks</strong>: Regular tasks ensure
+            continuous review and help your child retain previously learned
+            material.</p>
+          <p><strong>Customisable Exams and Question Sets</strong>: Easily
+            tailor tests and quizzes to focus on specific areas, providing
+            targeted practice where it’s needed most.</p>
+          <p><strong>Engaging Learning Games</strong>: These games make learning
+            fun and interactive, helping to maintain your engagement.</p>
+          <p>With these comprehensive tools, you will have ample opportunities
+            for targeted practice and assessment, enhancing your understanding
+            and mastery of mathematics.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What support is available if help is needed with a specific
+          question or lesson?</summary>
+        <div>
+          <p>At MathsOnline, we recognise that difficulties with certain maths
+            concepts often stem from gaps in foundational knowledge. Our
+            platform is designed to help build a strong mathematical foundation,
+            upon which your child can successfully learn more complex
+            concepts.</p>
+          <p><strong>Support options include:</strong></p>
+          <p><strong>Comprehensive Access</strong>: Lessons and content from any
+            previous grade level is available to reinforce fundamental concepts
+            that support your child’s current learning.</p>
+          <p><strong>Video Tutorials</strong>: Lessons can be rewatched as many
+            times as needed to ensure concepts are fully understood.</p>
+          <p><strong>Real-Time Feedback</strong>: Our system provides you with
+            immediate feedback and detailed solutions to help you understand
+            your mistakes and learn the correct approaches.</p>
+          <p><strong>Customer Support</strong>: Our dedicated customer support
+            team is always ready to answer any specific questions or address
+            your concerns.</p>
+          <p>By providing these varied support resources, MathsOnline aims to
+            empower your child with confidence and to achieve academic
+            success.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Are printable worksheets available for additional
+          practice?</summary>
+        <div>
+          <p>Yes, MathsOnline provides a <strong>range of printable
+            worksheets</strong> that complement and enhance your child’s
+            learning experience. These worksheets are crafted to reinforce the
+            concepts taught in the programme, offering further practice
+            opportunities that help consolidate understanding. Whether used for
+            homework, supplementary exercises, or extra practice sessions, you
+            will find the printable worksheets serve as an invaluable resource
+            to support your child.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What types of educational resources are available to support
+          learning?</summary>
+        <div>
+          <p>MathsOnline provides a rich array of educational resources tailored
+            to enrich learning. These resources include:</p>
+          <p><strong>Instructional Videos</strong>: Our engaging videos cover a
+            broad spectrum of mathematical concepts, providing clear and concise
+            explanations to help your child understand and master the basics
+            right up to more complex ideas.</p>
+          <p><strong>Interactive Online Questions</strong>: These dynamic
+            exercises provide hands-on practice with instant feedback,
+            identifying learning progress and areas needing improvement.</p>
+          <p><strong>Printable Worksheets</strong>: Specifically designed to
+            reinforce the lessons taught and offer additional practice.</p>
+          <p>Each of these resources is thoughtfully curated to support various
+            learning styles and enhance your child’s mastery of mathematical
+            concepts, ensuring a comprehensive and effective learning
+            journey.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Is the programme designed to be accessible to children with
+          disabilities?</summary>
+        <div>
+          <p>Yes, MathsOnline is committed to inclusivity and accessibility for
+            all students, including those with diverse learning needs and
+            abilities. Our platform is designed to create an inclusive learning
+            environment where every student can thrive. We offer:</p>
+          <p><strong>Personalised Support</strong>: Our dedicated support team
+            works closely with students to provide tailored accommodations that
+            meet their specific needs.</p>
+          <p><strong>Adaptive Resources</strong>: We ensure that all our
+            educational materials are accessible, supporting various learning
+            abilities and helping each child succeed in their mathematical
+            journey.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can I access the programme on multiple devices?</summary>
+        <div>
+          <p>Yes, MathsOnline is designed to maximise flexibility and
+            convenience, allowing you to access the programme across multiple
+            devices. You can seamlessly continue your learning on:</p>
+          <p><strong>Computers</strong>: Ideal for home study sessions.</p>
+          <p><strong>Tablets</strong>: Perfect for interactive learning and
+            on-the-go review.</p>
+          <p><strong>Smartphones</strong>: While not recommended for the best
+            user experience, they can be used for quick revisions or when other
+            devices are unavailable.</p>
+          <p>This multi-device access ensures that students can engage with the
+            educational content anytime and anywhere, adapting to their
+            preferred learning environments and schedules.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What are the minimum device or system requirements needed to
+          use the programme effectively?</summary>
+        <div>
+          <p>To ensure a smooth and effective learning experience with
+            MathsOnline, your device will need to meet the following
+            requirements:</p>
+          <p>Internet Access: A stable internet connection is essential for
+            accessing all features of the programme.</p>
+          <p>Updated System and Browser: We recommend using the latest system
+            updates and modern browsers to ensure optimal performance and
+            compatibility. This helps in maintaining a seamless learning
+            experience by taking advantage of the latest software enhancements
+            and security features.</p>
+          <p>Keeping your device up to date allows you to maximise the
+            educational tools and resources offered by MathsOnline, ensuring
+            that your learning experience is both productive and enjoyable.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How frequently is the programme updated, and will these updates
+          affect my current settings?</summary>
+        <div>
+          <p>MathsOnline is regularly updated to enhance functionality,
+            introduce new educational content, and improve the overall user
+            experience. We are committed to maintaining a platform that is both
+            current and effective for meeting the educational needs of our
+            users.</p>
+          <p>Typically, these updates do not impact your personal settings.
+            Should an update potentially affect how you use the programme or
+            require changes to your settings, we will provide advance notice to
+            help you prepare and make any necessary adjustments. Our primary
+            goal is to ensure that updates enhance your learning journey without
+            disrupting it.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How can I recover my password or resolve login
+          issues?</summary>
+        <div>
+          <p>If you encounter any difficulties with logging in or need to reset
+            your password, we’ve made the process straightforward and
+            secure:</p>
+          <p><strong>For Parents and Teachers</strong>: Visit our password reset
+            page <strong><a
+            href="https://www.mathsonline.com.au/login/reset_password_request/2">here</a></strong>{" "}
+            to begin the password reset procedure.</p>
+          <p><strong>For Parents Managing a Child’s Account</strong>: You can
+            update login credentials directly through the Parent Portal under
+            your child’s profile section.</p>
+          <p><strong>For School Accounts</strong>: Teachers can provide or
+            update login credentials as necessary via the Teachers Portal.</p>
+          <p>If you need further assistance, our dedicated support team is
+            readily available. Send an email to <a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How can I update my payment or billing information?</summary>
+        <div>
+          <p>Updating your payment or billing information is straightforward.
+            Please contact our customer support team directly at&nbsp;<a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>&nbsp;for
+            personalised assistance. Our dedicated team will guide you through
+            the process of updating your details to ensure that your access to
+            our programme remains uninterrupted.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What are the steps to add or remove a student from my
+          account?</summary>
+        <div>
+          <p>Managing student profiles within your account is simple and can be
+            done directly through the Parent Portal. Here’s how to proceed:</p>
+          <p><strong>Log In</strong>: Access the <strong>Parent Portal</strong>{" "}
+            using your login credentials.</p>
+          <p><strong>Navigate to Profiles</strong>: Go to the <strong>‘Student
+            Profile and Results’</strong> section to view existing student
+            profiles.</p>
+          <p><strong>Modify Profiles</strong>:</p>
+          <p><strong>To Add a Student</strong>: Click on the <strong>“Add
+            Student”</strong> icon. Follow the prompts to enter the necessary
+            information and <strong>create a new profile</strong>.</p>
+          <p><strong>To Remove a Student</strong>: Select the{" "}
+            <strong>“Edit”</strong> or <strong>“Delete”</strong> option next to
+            the student’s profile you wish to remove. Follow the prompts to{" "}
+            <strong>confirm the removal</strong>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I manage email subscriptions or unsubscribe from
+          newsletters?</summary>
+        <div>
+          <p>Managing your email preferences or opting out of newsletters is
+            straightforward with a few simple steps:</p>
+          <p><strong>Manage Specific Subscriptions</strong>:</p>
+          <p>Log into the <strong>Parent Portal</strong> using your
+            credentials.</p>
+          <p>Navigate to your <strong>account holder settings</strong>.</p>
+          <p>Here, you can <strong>adjust your email preferences</strong> for
+            Weekly Reports, Awards, or other notifications according to your
+            interests.</p>
+          <p><strong>Unsubscribe from Marketing Emails</strong>:</p>
+          <p>To stop receiving marketing newsletters, simply click the{" "}
+            <strong>‘unsubscribe’</strong> link found at the bottom of any
+            marketing email you receive from us. Clicking this link will
+            automatically remove you from our marketing email lists.</p>
+          <p><strong>Additional Email Preferences</strong>:</p>
+          <p>If you have specific preferences or wish to cease receiving other
+            types of email communications, please contact our support team. You
+            can email us at <a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.
+            We are committed to ensuring that you receive only the
+            communications that are most relevant and desired by you.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How can I track my child’s progress in the programme?</summary>
+        <div>
+          <p>Tracking your child’s progress within MathsOnline is
+            straightforward and provides valuable insights into their academic
+            development:</p>
+          <p><strong>Log In to your account</strong>:</p>
+          <p>Access the parent or student portal by logging into your account.
+            This is your central hub for all tracking and reporting
+            features.</p>
+          <p><strong>Navigate to Progress Tracking</strong>:</p>
+          <p>Within the dashboard, go to the results section. Here, you’ll find
+            detailed insights into your child’s learning activities, including
+            their achievements and areas that may need improvement.</p>
+          <p><strong>Review Comprehensive Reports</strong>:</p>
+          <p>Utilise the available reports to gain a deeper understanding of
+            your child’s progress and performance across various mathematical
+            topics and skills.</p>
+          <p>By regularly engaging with the dashboard and its comprehensive
+            reports, you can effectively monitor your child’s educational
+            journey. This ongoing insight allows you to provide timely support
+            and guidance, helping them to maximise their learning potential and
+            succeed.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How often will I receive a report on my child’s
+          progress?</summary>
+        <div>
+          <p>MathsOnline is committed to keeping all parents fully informed
+            about their child’s academic progress. You can choose to receive a
+            weekly progress report directly emailed to you.</p>
+          <p><strong>These reports include</strong>:</p>
+          <p><strong>Detailed Insights</strong>: Each report offers an in-depth
+            look at your child’s performance, highlighting the lessons they have
+            completed throughout the week.</p>
+          <p><strong>Weekly Overview</strong>: The reports summarise the week’s
+            achievements and progress, giving you a clear picture of how your
+            child is advancing in their studies.</p>
+          <p>Receiving these regular updates allows you to stay well-informed
+            about your child’s learning activities and supports your ability to
+            actively contribute to their ongoing academic growth and
+            development.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Can I identify specific areas where my child might be
+          struggling?</summary>
+        <div>
+          <p>Yes, MathsOnline provides comprehensive diagnostic tools and
+            detailed analytics designed to help you pinpoint specific areas
+            where your child may be encountering difficulties. Here’s how you
+            can use these tools:</p>
+          <p><strong>Access to Comprehensive Analytics</strong>: With a full
+            membership, you gain access to advanced diagnostic tools within the
+            platform. These tools analyse your child’s performance across all
+            course levels.</p>
+          <p><strong>Review of Problem Areas</strong>: You can review specific
+            sections where your child has struggled in the past, allowing you to
+            understand their challenges more deeply.</p>
+          <p><strong>Targeted Support</strong>: Identifying these problem areas
+            enables you to provide targeted support. This might include
+            revisiting difficult concepts or using supplementary resources
+            provided by our programme to enhance understanding.</p>
+          <p>By leveraging these features, you can effectively support your
+            child’s academic journey, helping them to address and overcome any
+            challenges they face.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How does the programme adjust to my child’s learning
+          progress?</summary>
+        <div>
+          <p>MathsOnline utilises advanced adaptive learning technology to
+            customise the educational experience to fit your child’s unique
+            learning needs and pace. Here’s how this technology enhances their
+            learning journey:</p>
+          <p><strong>Dynamic Adjustment</strong>: The programme automatically
+            adjusts the difficulty of questions and tests in response to your
+            child’s performance. This ensures that the learning challenges are
+            appropriately scaled to their current level of understanding.</p>
+          <p><strong>Enhanced Engagement and Outcomes</strong>: This
+            personalised approach helps maintain high levels of engagement by
+            presenting learning materials that are neither too easy nor too
+            difficult. It encourages consistent progress and improves overall
+            learning outcomes by keeping students motivated and challenged.</p>
+          <p>The adaptive nature of our programme ensures that your child is
+            always engaged with content that is best suited to their evolving
+            educational needs, promoting effective learning and academic
+            growth.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What measures are in place to ensure my child’s online safety
+          and privacy?</summary>
+        <div>
+          <p>At MathsOnline, the privacy and security of our users, particularly
+            children, are of utmost importance. We have implemented several
+            robust measures to safeguard your child’s online experience:</p>
+          <p><strong>Data Encryption</strong>: We encrypt sensitive data to
+            protect your child’s personal information from unauthorised
+            access.</p>
+          <p><strong>Secure Data Storage Practices</strong>: Our systems use
+            secure data storage practices to ensure that all user information is
+            safely maintained.</p>
+          <p><strong>Strict Access Controls</strong>: We enforce strict access
+            controls to prevent any unauthorised access to personal
+            information.</p>
+          <p>For a comprehensive understanding of how we protect your child’s
+            privacy and our detailed security practices, we encourage you to
+            review our <strong>Privacy Policy</strong> available at <a
+            href="/privacy-policy"><strong>https://www.mathsonline.co/privacy-policy</strong></a>.</p>
+          <p>By adhering to these stringent security measures and privacy
+            standards, we are committed to providing a safe and secure learning
+            environment for all our users.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How is my child’s data used, and who has access to
+          it?</summary>
+        <div>
+          <p>At MathsOnline, we take the confidentiality and security of your
+            child’s data very seriously. Here’s how we manage and protect this
+            vital information:</p>
+          <p><strong>Purpose of Data Use</strong>: Your child’s data is used
+            strictly for educational purposes within our platform. It helps us
+            tailor and improve the learning experience, ensuring that the
+            content and challenges are appropriate and beneficial for your
+            child’s educational progress.</p>
+          <p><strong>Data Sharing</strong>: We do not share your child’s data
+            with third parties without your explicit consent. Your child’s
+            privacy is our top priority, and any data sharing would only occur
+            under circumstances where you have been fully informed and have
+            agreed to it.</p>
+          <p><strong>Access to Data</strong>: Access to your child’s personal
+            information is strictly limited to authorised personnel. These
+            individuals are trained and required to follow strict
+            confidentiality protocols and robust access controls. This ensures
+            that every piece of data is handled with the utmost care and
+            security.</p>
+          <p>We are committed to maintaining the highest standards of privacy
+            and security to create a safe and supportive learning environment
+            for all students.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What happens to my child’s data if we stop using the
+          programme?</summary>
+        <div>
+          <p>If you decide to discontinue using MathsOnline, we ensure that your
+            child’s data is managed with the utmost respect for privacy and
+            security:</p>
+          <p><strong>Data Archiving</strong>: Your child’s data will be securely
+            archived. We maintain the data with strict safeguards to ensure its
+            confidentiality and integrity, adhering to our data protection
+            policies.</p>
+          <p><strong>Use of Data</strong>: After you stop using our programme, we
+            do not use your child’s data for any other purposes without your
+            explicit consent. There will be no further active use of the
+            information.</p>
+          <p><strong>Commitment to Data Protection</strong>: We are committed to
+            upholding the highest standards of data protection. Your child’s
+            privacy and data security remain our priorities, even after your
+            association with the programme ends.</p>
+          <p>Rest assured, we take every step to ensure that all data is treated
+            in compliance with legal standards and ethical guidelines.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What resources are available for parents to help their children
+          learn?</summary>
+        <div>
+          <p>At MathsOnline, we understand the crucial role parents play in
+            their children’s education. To support this, we offer a range of
+            resources specifically designed to help parents assist their
+            children:</p>
+          <p><strong>Educational Guides and Tutorials</strong>: We provide
+            detailed guides and tutorials that explain the key concepts taught
+            in our programme. These resources are designed to help parents
+            understand the material so they can better support their children’s
+            learning at home.</p>
+          <p><strong>Parental Support Materials</strong>: Our platform includes
+            various tools and materials aimed at helping parents reinforce the
+            lessons covered, ensuring a deeper understanding and more effective
+            learning.</p>
+          <p><strong>Dedicated Support Team</strong>: If you have specific
+            questions or need personalised advice regarding your child’s
+            educational journey, our dedicated team is ready to assist. We are
+            committed to empowering parents with the information and guidance
+            necessary to support their children’s academic achievements.</p>
+          <p>These resources are part of our commitment to fostering a
+            supportive learning environment that extends beyond the classroom,
+            enabling parents to actively participate in and enhance their
+            children’s educational experience.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How can I contact customer support for technical
+          issues?</summary>
+        <div>
+          <p>If you experience any technical difficulties while using
+            MathsOnline, our dedicated customer support team is readily
+            available to help you resolve them. Here’s how you can get in
+            touch:</p>
+          <p><strong>Email Us</strong>: Send your queries or issues to <a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>.
+            Including a detailed description of the problem will help us
+            understand and address your concerns more effectively.</p>
+          <p>To ensure quick resolution, <strong>please include any relevant
+            details</strong> in your communication, such as:</p>
+          <p><strong>Screenshots, Photos, or Videos</strong>: These can
+            illustrate the issue clearly.</p>
+          <p><strong>Device and Browser Information</strong>: Knowing the device
+            and browser you are using helps us diagnose the problem more
+            accurately.</p>
+          <p>Our goal is to ensure that your experience with our programme is as
+            smooth and seamless as possible. Our support team is committed to
+            assisting you promptly and efficiently every step of the way.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What are the options if more than one child in my family needs
+          the programme?</summary>
+        <div>
+          <p>For families with multiple children, our Family Membership is the
+            ideal choice. This plan is specifically designed to accommodate two
+            or more children from the same family at a cost-effective price,
+            allowing everyone to benefit from our resources without any
+            additional charges per child.</p>
+          <p>Here are the pricing details for our Family Plans:</p>
+          <p><strong>Monthly Family Plan</strong>: £29.95 per month</p>
+          <p><strong>12-Month Family Plan</strong>: £199</p>
+          <p>Please note that these family plans are intended for your own
+            children within your immediate family. This arrangement ensures that
+            all your children can enjoy <strong>full access</strong> to our
+            educational resources under one unified plan.</p>
+          <p>For more detailed information and to explore all our{" "}
+            <strong>membership options</strong>, please visit our membership
+            page: <a
+            href="/purchase"><strong>https://www.mathsonline.co/purchase</strong></a>.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What should I do if I encounter IT or connection issues while
+          using the programme?</summary>
+        <div>
+          <p>If you experience technical difficulties such as IT or connection
+            issues, here are some steps you can take to troubleshoot and
+            potentially resolve the problem:</p>
+          <p><strong>Check Your Internet Connection</strong>:</p>
+          <p>Ensure your internet connection is stable by visiting other
+            websites or using different applications. If you notice instability,
+            consider resetting your router or reaching out to your internet
+            service provider for further assistance.</p>
+          <p><strong>Restart Your Device</strong>:</p>
+          <p>Sometimes, technical issues can be resolved by simply restarting
+            your device. Turn it off, wait a few moments, then power it back on
+            to see if the issue persists.</p>
+          <p><strong>Retry Accessing the Programme</strong>:</p>
+          <p>After ensuring your connection is stable and restarting your
+            device, try to access the programme again to check if the issue has
+            been resolved.</p>
+          <p>If the problem continues, don’t hesitate to reach out to our
+            technical support team for additional assistance. You can send us an
+            email at&nbsp;<a
+            href={`mailto:${INFO_EMAIL}`}><strong>{INFO_EMAIL}</strong></a>&nbsp;with
+            a detailed description of the issue, including any error messages
+            you’re seeing.</p>
+          <p>We are dedicated to ensuring that your experience with our programme
+            is seamless and productive. Our technical support team is here to
+            assist you every step of the way.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What should I do if I’m having trouble running the programme on
+          my computer?</summary>
+        <div>
+          <p>If you’re experiencing difficulties with the programme on your
+            computer, follow these troubleshooting steps to address the
+            issue:</p>
+          <p><strong>Ensure Device and Browser Updates</strong>:</p>
+          <p>Check that your computer’s operating system and web browser are
+            up-to-date. Installing the latest updates can often resolve
+            compatibility issues that might be impacting the programme’s
+            performance.</p>
+          <p><strong>Retry Running the Programme</strong>:</p>
+          <p>After updating your device and browser, attempt to run the programme
+            again. This can help verify if the updates have resolved the
+            issue.</p>
+          <p><strong>Contact Technical Support</strong>:</p>
+          <p>If the problem continues, don’t hesitate to reach out to our
+            technical support team for additional assistance. You can contact us
+            in two ways:</p>
+          <p><strong>Email</strong>: Send us an email at <strong><a
+            href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a>.</strong>{" "}
+            with a detailed description of the issue, including any error
+            messages you’re seeing.</p>
+          <p>Our dedicated support team is here to ensure that your experience
+            is as smooth and efficient as possible. They are equipped to
+            diagnose the issue and provide tailored solutions to enable you to
+            successfully use our programme on your computer.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How do I clear my internet history and cache to improve
+          performance?</summary>
+        <div>
+          <p>Clearing your browser’s cache and history can enhance performance
+            and ensure you are viewing the most recent version of a webpage.
+            Here’s how to clear cache and history on various devices and
+            browsers:</p>
+          <p><strong>Android Browser:</strong></p>
+          <ol>
+            <li>Open the browser and select Menu &gt; More.</li>
+            <li>Go to Settings.</li>
+            <li>Under Privacy settings, choose to Clear cache, Clear history, or
+              Clear all cookie data as needed.</li>
+            <li>Confirm by selecting OK.</li>
+          </ol>
+          <p><strong>Chrome:</strong></p>
+          <ol>
+            <li>Click the three dots in the upper right corner.</li>
+            <li>Select Clear Browsing Data.</li>
+            <li>Choose the time range, with All Time as recommended.</li>
+            <li>Check all items such as Browsing history, Cookies and other site
+              data, Cached images and files.</li>
+            <li>Click Clear Data.</li>
+          </ol>
+          <p><strong>Edge:</strong></p>
+          <ol>
+            <li>Click the three dots in the upper right corner.</li>
+            <li>Navigate to Settings.</li>
+            <li>Under Clear Browsing Data, click Choose What To Clear.</li>
+            <li>Select desired items like Browsing History, Cookies, Cached Data
+              and Files.</li>
+            <li>Click Clear.</li>
+          </ol>
+          <p><strong>Firefox:</strong></p>
+          <ol>
+            <li>Click the hamburger menu in the upper right corner.</li>
+            <li>Go to Preferences/Options.</li>
+            <li>Select Privacy.</li>
+            <li>Click Clear Your Recent History.</li>
+            <li>Choose the time range to clear; select Everything for a full
+              clear.</li>
+            <li>Expand Details and select desired items (e.g., Browsing &amp;
+              Download History, Cookies, Cache).</li>
+            <li>Click Clear Now.</li>
+          </ol>
+          <p><strong>Safari for Mac:</strong></p>
+          <ol>
+            <li>Click Safari in the menu and select Clear History….</li>
+            <li>Choose All History from the Clear field.</li>
+            <li>Click Clear History.</li>
+          </ol>
+          <p><strong>Safari for PC:</strong></p>
+          <ol>
+            <li>Click the gear icon in the upper right corner.</li>
+            <li>Choose Reset Safari.</li>
+            <li>Select all items to clear.</li>
+            <li>Click Reset.</li>
+          </ol>
+          <p>These steps will help you clear unnecessary data from your browser,
+            potentially speeding up your browsing experience and resolving
+            issues caused by outdated content.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Are there specific instructions for using the programme with
+          various browsers or operating systems?</summary>
+        <div>
+          <p>Our programme is designed for universal compatibility, meaning it can
+            be accessed seamlessly on any device, using any browser or operating
+            system. There are no special instructions required for different
+            setups, allowing you to enjoy a flexible learning experience from
+            anywhere, at any time.</p>
+          <p>However, should you encounter any difficulties or need further
+            assistance, our dedicated support team is ready to help. Whether
+            it’s providing personalised instructions or troubleshooting tips for
+            specific browsers and operating systems, we are committed to
+            ensuring you have a smooth and efficient experience. You can reach
+            out for support by emailing us at<strong> <a
+            href={`mailto:${INFO_EMAIL}`}>{INFO_EMAIL}</a></strong></p>
+          <p>We are here to support you and ensure that you can fully engage
+            with our programme on your preferred device without any
+            complications.</p>
+          <h2>It’s Never too Late to Help Your Child Ditch the Maths Anxiety and
+            Transform
+          Their Results</h2>
+          <p>Learning and understanding maths <br/>happens over time, and while
+            it’s easy <br/>to fall behind, it’s just as easy to catch-up
+            <br/>again with the right teacher! MathsOnline <br/>can help your
+            child rewrite their experience <br/>of maths without stress or
+            pressure.</p>
+          <p><strong>Get started today and watch <br/>your child’s grades and
+            confidence<br/>grow fast!</strong></p>
+        </div>
+      </details>
+    </div>
   </section>
 
   <NeverTooLateCta commandfor="trial-type" command="show-modal" />

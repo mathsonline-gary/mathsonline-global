@@ -1,17 +1,30 @@
 ---
 import NeverTooLateCta from "@/components/NeverTooLateCta.astro";
-import PageHero from "@/components/PageHero.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import heroBackground from "@/assets/images/mathonline-testimonials-s1-hero-bg-img.jpg";
+import { Image } from "astro:assets";
 ---
 
 <BaseLayout
   title="MathsOnline - Speed Skills"
   description="Play Speed Skills, a free mental maths game from MathsOnline."
 >
-  <PageHero image={heroBackground}>
-    <h1>Speed Skills</h1>
-  </PageHero>
+  <section
+    class="relative isolate overflow-hidden bg-brand-blue-deep py-5 text-center text-white md:py-16"
+  >
+    <Image
+      src={heroBackground}
+      alt=""
+      layout="full-width"
+      priority
+      class="absolute inset-0 -z-10 size-full object-cover"
+    />
+    <div
+      class="section-container [&_h1]:text-title [&_h1]:font-bold [&_p]:mx-auto [&_p]:mt-4 [&_p]:max-w-3xl [&_p]:text-lg md:[&_p]:text-xl"
+    >
+      <h1>Speed Skills</h1>
+    </div>
+  </section>
 
   <section class="section-container py-12 md:py-16">
     <iframe

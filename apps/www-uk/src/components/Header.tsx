@@ -26,6 +26,8 @@ export interface HeaderImages {
   primaryHover: string;
   secondary: string;
   secondaryHover: string;
+  teacher: string;
+  teacherHover: string;
 }
 
 interface HeaderProps {
@@ -61,16 +63,22 @@ export default function Header({
 }: HeaderProps) {
   const audiences = [
     {
-      href: "/primary",
+      href: "/elementary-school",
       label: "Primary",
       image: images.primary,
       hoverImage: images.primaryHover,
     },
     {
-      href: "/secondary",
+      href: "/high-school",
       label: "Secondary",
       image: images.secondary,
       hoverImage: images.secondaryHover,
+    },
+    {
+      href: "/for-teachers",
+      label: "For Teachers",
+      image: images.teacher,
+      hoverImage: images.teacherHover,
     },
   ];
   const isCurrent = (href: string) => currentPath === href;
@@ -89,17 +97,14 @@ export default function Header({
 
           <NavigationMenu align="end" className="hidden lg:flex">
             <NavigationMenuList className="gap-4">
-              <NavigationMenuItem className="">
+              <NavigationMenuItem>
                 <NavigationMenuTrigger
-                  className={cn(
-                    linkStyle,
-                    "hover:bg-transparent! focus:bg-transparent! [&>svg]:hidden",
-                  )}
+                  className={cn(linkStyle, "[&>svg]:hidden")}
                 >
                   Who is it for?
                 </NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-96 grid-cols-2 gap-2 p-4">
+                  <ul className="grid w-120 grid-cols-3 gap-2 p-4">
                     {audiences.map((audience) => (
                       <li key={audience.href}>
                         <NavigationMenuLink

@@ -1,0 +1,30 @@
+---
+interface Props {
+  stats: { value: string; short?: string; label: string }[];
+}
+
+const { stats } = Astro.props;
+---
+
+<dl class="mt-12 flex flex-wrap justify-center gap-y-8 text-center lg:hidden">
+  {
+    stats.map((stat) => (
+      <div class="flex basis-1/3 flex-col px-1 md:basis-1/5">
+        <dt class="order-2 mt-1 text-sm">{stat.label}</dt>
+        <dd class="order-1 text-heading-sm font-bold">
+          {stat.short ?? stat.value}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+<dl class="mt-14 hidden divide-x divide-white/30 text-center lg:flex">
+  {
+    stats.map((stat) => (
+      <div class="flex flex-1 flex-col px-4">
+        <dt class="order-2 mt-3 text-lg">{stat.label}</dt>
+        <dd class="order-1 text-heading-lg font-bold">{stat.value}</dd>
+      </div>
+    ))
+  }
+</dl>

@@ -12,6 +12,8 @@ import primary from "@/assets/images/elem-bg-default2-1.jpg";
 import primaryHover from "@/assets/images/elem-bg-hover-2.jpg";
 import secondary from "@/assets/images/senior-bg-default-1.jpg";
 import secondaryHover from "@/assets/images/senior-bg-hover-1.jpg";
+import teacher from "@/assets/images/teacher-bg-default.png";
+import teacherHover from "@/assets/images/teacher-bg-hover.png";
 
 interface Props {
   title?: string;
@@ -36,7 +38,14 @@ const headerImages = {
   },
   ...Object.fromEntries(
     await Promise.all(
-      Object.entries({ primary, primaryHover, secondary, secondaryHover }).map(
+      Object.entries({
+        primary,
+        primaryHover,
+        secondary,
+        secondaryHover,
+        teacher,
+        teacherHover,
+      }).map(
         async ([key, src]) => [key, (await getImage({ src, width: 288 })).src],
       ),
     ),
