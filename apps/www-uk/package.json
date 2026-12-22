@@ -22,7 +22,7 @@
     "@workspace/ui": "workspace:*",
     "astro": "^7.5.2",
     "cn": "^0.5.2",
-    "lucide-react": "^1.92.0",
+    "lucide-react": "^1.94.0",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
@@ -31,7 +31,7 @@
     "@workspace/eslint-config": "workspace:*",
     "eslint": "catalog:",
     "eslint-plugin-astro": "^3.2.3",
-    "playwright": "^1.66.0",
+    "playwright": "^1.66.1",
     "typescript": "catalog:"
   }
 }
