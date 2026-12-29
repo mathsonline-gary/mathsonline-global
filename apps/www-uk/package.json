@@ -12,7 +12,7 @@
     "check-types": "astro check"
   },
   "dependencies": {
-    "@astrojs/react": "^7.1.10",
+    "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "^3.7.8",
     "@tailwindcss/vite": "catalog:",
     "@types/react": "catalog:",
@@ -20,9 +20,9 @@
     "@workspace/api-client": "workspace:*",
     "@workspace/purchase": "workspace:*",
     "@workspace/ui": "workspace:*",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "cn": "^0.5.2",
-    "lucide-react": "^1.92.0",
+    "lucide-react": "^1.96.0",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
@@ -31,7 +31,7 @@
     "@workspace/eslint-config": "workspace:*",
     "eslint": "catalog:",
     "eslint-plugin-astro": "^3.2.3",
-    "playwright": "^1.66.0",
+    "playwright": "^1.66.1",
     "typescript": "catalog:"
   }
 }
